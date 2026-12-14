@@ -1,0 +1,159 @@
+# 放置在 zzy-ac/zen-pm-source 的 main 分支
+# 路径：.github/workflows/sync-upstream.yml
+# 作用：每天把上游 xZenLabs/repo 的全部内容覆盖同步到本仓库，
+#       并把文本文件里的 https:// 改写成 https://r.m-l.cc/https://
+
+name: Sync upstream and rewrite https links
+
+on:
+  schedule:
+    - cron: "0 19 * * *"   # UTC 19:00 = 北京时间 03:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: xZenLabs/repo     # 上游 owner/name
+  UPSTREAM_REF: ""                 # 留空 = 自动用上游默认分支；也可写 main / v1.2.3
+  PROXY_PREFIX: https://r.m-l.cc/  # 要加的前缀
+  SELF_WORKFLOW: sync-upstream.yml # 本文件自己的文件名，改名了这里也要改
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # 想连上游 .github/workflows 一起镜像时，配一个带 Workflows: Read and write
+          # 权限的 PAT 存为 secret SYNC_TOKEN，即可绕过 App 令牌的 workflow 推送限制
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - name: Preflight - upstream reachable + resolve ref
+        run: |
+          set -euo pipefail
+          URL="https://github.com/${UPSTREAM_REPO}.git"
+
+          if ! git ls-remote "$URL" >/dev/null 2>&1; then
+            echo "::error::无法访问上游 ${UPSTREAM_REPO}：仓库名错误、私有库、或已被删除"
+            exit 1
+          fi
+
+          DEFAULT_REF=$(git ls-remote --symref "$URL" HEAD \
+            | awk '/^ref:/{sub("refs/heads/","",$2); print $2; exit}')
+          REF="${UPSTREAM_REF:-$DEFAULT_REF}"
+          if [ -z "$REF" ]; then
+            echo "::error::上游没有可用分支（仓库可能是空的）"
+            exit 1
+          fi
+
+          echo "REF=$REF" >> "$GITHUB_ENV"
+          echo "::notice::上游 ${UPSTREAM_REPO} 将同步 $REF"
+
+      - name: Clone upstream (shallow)
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/upstream
+          git clone --depth 1 --branch "$REF" \
+            "https://github.com/${UPSTREAM_REPO}.git" /tmp/upstream
+
+      - name: Rewrite https:// links
+        run: |
+          set -euo pipefail
+          cd /tmp/upstream
+          rm -rf .git
+
+          grep -rIlIZ 'https://' . \
+            --exclude-dir=node_modules \
+            --exclude-dir=vendor \
+            --exclude='*.lock' \
+            --exclude='*-lock.json' \
+            --exclude='go.sum' \
+            --exclude='*.min.js' \
+            --exclude='*.min.css' \
+            2>/dev/null > /tmp/files.z || true
+
+          TOTAL=$(tr -cd '\0' < /tmp/files.z | wc -c | tr -d ' ')
+          echo "命中文本文件数：${TOTAL}"
+          if [ "$TOTAL" -gt 0 ]; then
+            # 替换串里必须带原来的 https://，否则会丢掉协议头变成 r.m-l.cc/github.com
+            # 前后各一个断言：已带前缀的不重复叠加，保证重复执行幂等
+            xargs -0 -r perl -i -pe \
+              's{(?<!r\.m-l\.cc/)https://(?!r\.m-l\.cc/)}{https://r.m-l.cc/https://}g' \
+              < /tmp/files.z
+            AFTER=$(grep -rIlZ 'https://r\.m-l\.cc/' . | tr -cd '\0' | wc -c | tr -d ' ')
+            echo "改写后带前缀的文件数：${AFTER}"
+          fi
+
+      - name: Sync into this repo
+        run: |
+          set -euo pipefail
+
+          # 上游整棵 .github 都不进本仓库：GITHUB_TOKEN 无权推送 workflow 文件
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            /tmp/upstream/ ./
+
+          # 兜底硬清理：不管 rsync 排除是否按预期生效，
+          # 只要工作区里存在除本文件以外的 workflow，一律删除
+          mkdir -p .github/workflows
+          for f in .github/workflows/* .github/workflows/.[!.]*; do
+            [ -e "$f" ] || continue
+            if [ "$(basename "$f")" != "$SELF_WORKFLOW" ]; then
+              echo "移除非法 workflow：$f"
+              rm -rf "$f"
+            fi
+          done
+
+          echo "当前 workflow 目录："
+          ls -1 .github/workflows
+          echo "变更文件数：$(git status --porcelain | wc -l)"
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "上游无变化，跳过提交"
+            exit 0
+          fi
+
+          git add -A
+          git commit -m "chore: sync ${UPSTREAM_REPO}@${REF} ($(date -u +%Y-%m-%d))"
+
+          # 推送前自检：提交里若仍出现 .github/workflows 文件，直接失败并打印出来
+          BAD=$(git show --name-only --pretty=format: HEAD | grep -E '^\.github/workflows/' || true)
+          echo "提交内的 workflow 文件：${BAD:-<无>}"
+          if [ -n "$BAD" ]; then
+            echo "::error::提交里仍含 workflow 文件，推送必被 GitHub App 权限拦下：$(echo "$BAD" | tr '\n' ' ')"
+            exit 1
+          fi
+
+          if ! git push; then
+            echo "首次推送失败，rebase 后重试"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push || {
+              echo "::error::推送被拒绝：检查 Settings → Actions → General → Workflow permissions 是否为 Read and write，以及分支保护规则"
+              exit 1
+            }
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### 同步结果"
+            echo "- 上游：\`${UPSTREAM_REPO}@${REF:-<未解析>}\`"
+            echo "- 前缀：\`${PROXY_PREFIX}\`"
+            echo "- 时间：$(date -u '+%Y-%m-%d %H:%M UTC')"
+          } >> "$GITHUB_STEP_SUMMARY"
