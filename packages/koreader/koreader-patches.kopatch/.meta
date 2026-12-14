@@ -1,0 +1,45 @@
+# Koreader Patches patch for KOReader
+# https://r.m-l.cc/https://github.com/Craftwork2720/koreader-patches
+# zenpm:auto-scraped
+id=koreader-patches
+name=Koreader Patches
+version=source
+description=KOReader User Patches
+author=Craftwork2720
+category=patches
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/Craftwork2720/koreader-patches
+stars=36
+updated_at=2026-12-14T12:12:39Z
+readme_url=packages/koreader/koreader-patches.kopatch/README.md
+readme_hash=cfb42e9802c4a1700b513172c909c919198f3bba
+source_type=source
+assets.0.arch=any
+assets.0.asset=1-gettext-translate.lua
+assets.0.url=https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/koreader-patches/main/1-gettext-translate.lua
+assets.0.size=49890
+assets.1.arch=any
+assets.1.asset=2-exclude-folders.lua
+assets.1.url=https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/koreader-patches/main/2-exclude-folders.lua
+assets.1.size=20798
+assets.2.arch=any
+assets.2.asset=2-filemanager-subtitle-margin.lua
+assets.2.url=https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/koreader-patches/main/2-filemanager-subtitle-margin.lua
+assets.2.size=602
+assets.3.arch=any
+assets.3.asset=2-filemanager-title-hide.lua
+assets.3.url=https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/koreader-patches/main/2-filemanager-title-hide.lua
+assets.3.size=871
+assets.4.arch=any
+assets.4.asset=2-hide-status-bar.lua
+assets.4.url=https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/koreader-patches/main/2-hide-status-bar.lua
+assets.4.size=4176
+assets.5.arch=any
+assets.5.asset=2-incognito.lua
+assets.5.url=https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/koreader-patches/main/2-incognito.lua
+assets.5.size=7495
+assets.6.arch=any
+assets.6.asset=2-physical-page-count.lua
+assets.6.url=https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/koreader-patches/main/2-physical-page-count.lua
+assets.6.size=8329

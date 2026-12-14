@@ -1,0 +1,23 @@
+# Bookorbit Dashboard plugin for KOReader
+# https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin
+# zenpm:auto-scraped
+id=bookorbit-dashboard
+name=Bookorbit Dashboard
+version=1.3.0
+description=The Bookorbit Dashboard but stripped of everything related to Bookorbit
+author=ThePixelPro366
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin
+stars=10
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-10-25T21:38:54Z
+readme_url=packages/koreader/bookorbit-dashboard.koplugin/README.md
+readme_hash=7813470c9e305c7fb9990094b03237d5b0775db2
+release_notes_url=packages/koreader/bookorbit-dashboard.koplugin/RELEASE_NOTES.md
+release_notes_hash=f0beb90116ca010558b43ac939066664ff6c6c608737a9e66a5d6ca5b64d7778
+releases=[{"tag_name":"v1.3.0","assets":[{"name":"bookorbitdashboard.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin/releases/download/v1.3.0/bookorbitdashboard.koplugin.zip","size":173765,"digest":"sha256:0f0b7ef26095ac6fdf22e4c26a34380ddf4b5e1580acc8d5a2d878ad6bfb1989"}],"name":"Bookorbit Dashboard v1.3.0"},{"tag_name":"v1.2.4","assets":[{"name":"bookorbitdashboard.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin/releases/download/v1.2.4/bookorbitdashboard.koplugin.zip","size":169413,"digest":"sha256:b7fb12edbb482b17f624677a656029b5385118a93b80dba69a7ee51426ea7b03"}],"name":"Bookorbit Dashboard v1.2.4"},{"tag_name":"v1.2.3","assets":[{"name":"bookorbitdashboard.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin/releases/download/v1.2.3/bookorbitdashboard.koplugin.zip","size":167090,"digest":"sha256:eb4b627e1cbeba66716af3affcb2fa173c1214a17f4d793fe84caf78b5956b50"}],"name":"Bookorbit Dashboard v1.2.3"},{"tag_name":"v1.2.2","assets":[{"name":"bookorbitdashboard.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin/releases/download/v1.2.2/bookorbitdashboard.koplugin.zip","size":166941,"digest":"sha256:51b95b0add5e3a2e7836c248c7008663973f63fb5f93ac3f6851c2f40bdefdc6"}],"name":"Bookorbit Dashboard v1.2.2"},{"tag_name":"v1.2.1","assets":[{"name":"bookorbitdashboard.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin/releases/download/v1.2.1/bookorbitdashboard.koplugin.zip","size":166492,"digest":"sha256:7a7e429b0355da0b83005434024b817dce06ee4727baeaf7f905514dc046fe33"}],"name":"Bookorbit Dashboard v1.2.1"},{"tag_name":"v1.2.0","assets":[{"name":"bookorbitdashboard.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin/releases/download/v1.2.0/bookorbitdashboard.koplugin.zip","size":166008,"digest":"sha256:2797246be5df930016755f34ad1636edfe91be7a6f184e4745d0c5126b088c25"}],"name":"Bookorbit Dashboard v1.2.0"},{"tag_name":"v1.1.0","assets":[{"name":"bookorbitdashboard.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ThePixelPro366/bookorbit-dashboard.koplugin/releases/download/v1.1.0/bookorbitdashboard.koplugin.zip","size":163459,"digest":"sha256:15c59d1215791b2a12eb5cc3651311e41d5d216d1a457c6b96ae5717c456a115"}],"name":"Bookorbit Dashboard v1.1.0"}]
+source_type=release
+source_asset=bookorbitdashboard.koplugin.zip
+size=173765

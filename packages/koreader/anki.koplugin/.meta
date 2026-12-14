@@ -1,0 +1,18 @@
+# Anki plugin for KOReader
+# https://r.m-l.cc/https://github.com/Ajatt-Tools/anki.koplugin
+# zenpm:auto-scraped
+id=anki
+name=Anki
+version=source
+description=KOReader plugin enabling Anki card generations for words looked up in the internal dictionary.
+author=Ajatt-Tools
+category=productivity
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/Ajatt-Tools/anki.koplugin
+stars=256
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/anki.koplugin/README.md
+readme_hash=b6067eac25438e2316876b99e362d0679d93db98
+source_type=source
+source_url=https://r.m-l.cc/https://codeload.github.com/Ajatt-Tools/anki.koplugin/zip/refs/heads/master

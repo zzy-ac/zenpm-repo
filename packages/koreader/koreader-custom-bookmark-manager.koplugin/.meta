@@ -1,0 +1,23 @@
+# Koreader Custom Bookmark Manager plugin for KOReader
+# https://r.m-l.cc/https://github.com/sadke8465/Koreader-Custom-Bookmark-Manager
+# zenpm:auto-scraped
+id=koreader-custom-bookmark-manager
+name=Koreader Custom Bookmark Manager
+version=1.0.0
+description=
+author=sadke8465
+category=productivity
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/sadke8465/Koreader-Custom-Bookmark-Manager
+stars=36
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-03-19T18:10:05Z
+readme_url=packages/koreader/koreader-custom-bookmark-manager.koplugin/README.md
+readme_hash=d70ff4535be387880c5bd06722fc7bcfd4b65956
+release_notes_url=packages/koreader/koreader-custom-bookmark-manager.koplugin/RELEASE_NOTES.md
+release_notes_hash=82023ed293c8e0872c3573a4b851e15b6aacdec4589d6b0f6b8225c9ba0fd59c
+releases=[{"tag_name":"V1.0.0","assets":[{"name":"dogearmanager-V1.0.0.zip","url":"https://r.m-l.cc/https://github.com/sadke8465/Koreader-Custom-Bookmark-Manager/releases/download/V1.0.0/dogearmanager-V1.0.0.zip","size":14212,"digest":"sha256:668eea5c46222cfb8e55adaac1a6a32dcab6ef1ffbcf290120b9262a72693a5f"}],"name":"Dogear Manager V1.0.0"}]
+source_type=release
+source_asset=dogearmanager-V1.0.0.zip
+size=14212

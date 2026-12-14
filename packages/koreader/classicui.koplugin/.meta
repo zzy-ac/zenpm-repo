@@ -1,0 +1,29 @@
+# Classicui plugin for KOReader
+# https://r.m-l.cc/https://github.com/ManXiangTAS/classicui.koplugin
+# zenpm:auto-scraped
+id=classicui
+name=Classicui
+version=0.7.5
+description=ClassicUI：面向 KOReader 的电子墨水屏前端，Kobo 书库、Kindle 风格阅读与独立设置。开发预览版 0.3.6。
+author=ManXiangTAS
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/ManXiangTAS/classicui.koplugin
+stars=9
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-11-04T04:46:25Z
+readme_url=packages/koreader/classicui.koplugin/README.md
+readme_hash=10bf4c84c5a830fc719fe73b588caa0ee663199d
+release_notes_url=packages/koreader/classicui.koplugin/RELEASE_NOTES.md
+release_notes_hash=fa60438bac5b7b722bd706bb008f81af4b8c7d6a8556aefad37fb54ee455dc31
+releases=[{"tag_name":"v0.7.5","assets":[{"name":"ClassicUI_0.7.5_install.zip","url":"https://r.m-l.cc/https://github.com/ManXiangTAS/classicui.koplugin/releases/download/v0.7.5/ClassicUI_0.7.5_install.zip","size":626904,"digest":"sha256:8e4632c1c32cbef88453ff61ad96ffb5eeddb984356985b00c0b0eeb9a8ff6f3"},{"name":"ClassicUI_0.7.5_source.zip","url":"https://r.m-l.cc/https://github.com/ManXiangTAS/classicui.koplugin/releases/download/v0.7.5/ClassicUI_0.7.5_source.zip","size":1858600,"digest":"sha256:b1bdfa3b2e57e374392be86d1a70294ac9365c58a2a71484b246cd9a6bef1073"}],"name":"墨页 · ClassicUI 0.7.5"}]
+source_type=release
+assets.0.arch=any
+assets.0.asset=ClassicUI_0.7.5_install.zip
+assets.0.url=https://r.m-l.cc/https://github.com/ManXiangTAS/classicui.koplugin/releases/download/v0.7.5/ClassicUI_0.7.5_install.zip
+assets.0.size=626904
+assets.1.arch=any
+assets.1.asset=ClassicUI_0.7.5_source.zip
+assets.1.url=https://r.m-l.cc/https://github.com/ManXiangTAS/classicui.koplugin/releases/download/v0.7.5/ClassicUI_0.7.5_source.zip
+assets.1.size=1858600

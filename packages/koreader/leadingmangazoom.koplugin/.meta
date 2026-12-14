@@ -1,0 +1,23 @@
+# Leadingmangazoom plugin for KOReader
+# https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin
+# zenpm:auto-scraped
+id=leadingmangazoom
+name=Leadingmangazoom
+version=1.5.3
+description=KOReader manga/comic plugin - grid zoom, auto-rotate & page split. Forked from Maximum by @Shac0x
+author=Auri3l
+category=media
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin
+stars=34
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-10-29T10:29:04Z
+readme_url=packages/koreader/leadingmangazoom.koplugin/README.md
+readme_hash=00bb4e43a94479c57e899574f5980f8fd3d864e3
+release_notes_url=packages/koreader/leadingmangazoom.koplugin/RELEASE_NOTES.md
+release_notes_hash=1be2550c6612c7bf5813e604416740ee09965db678a8933b0174a2c2bc36678f
+releases=[{"tag_name":"v1.5.3","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.5.3/leadingmangazoom.koplugin.zip","size":85210,"digest":"sha256:77f4b0e5504ce2a1ce0ee1e1f9e4eabb99a9c4fe1b3e7074b3c1900c3e992f0f"}],"name":"v1.5.3 — Continuous view zooms what you see"},{"tag_name":"v1.5.2","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.5.2/leadingmangazoom.koplugin.zip","size":79975,"digest":"sha256:f741ec4db3edbe73a9f91cf5ac285eda02039e2e890fa6a50f576ba30ab447f4"}],"name":"v1.5.2 — Double-tap zoom stays on"},{"tag_name":"v1.5.1","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.5.1/leadingmangazoom.koplugin.zip","size":79624,"digest":"sha256:eec5ea0ebffcb103cc6761657c1e109c0036a2d63e711b2b91bd6b4427dfde13"}],"name":"v1.5.1 — Double tap to zoom"},{"tag_name":"v1.5.0","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.5.0/leadingmangazoom.koplugin.zip","size":74750,"digest":"sha256:daf73cb4ee503537de6e759effaf3eb58b100d5b6f17b931fdc1dd00f8dbf0d5"}],"name":"v1.5.0 — Update the plugin from inside KOReader"},{"tag_name":"v1.4.1","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.4.1/leadingmangazoom.koplugin.zip","size":57128,"digest":"sha256:e587a73e02851518abf718a030ee1d3d8068eeda753222a04061a5f46c68cb44"}],"name":"v1.4.1 — Desktop controls: Ctrl + wheel zoom at the pointer"},{"tag_name":"v1.3.1","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.3.1/leadingmangazoom.koplugin.zip","size":13422,"digest":"sha256:abf420b32e69293e350c3ccc112b3f338d9d91d41a6d1ffd80ab1680786906b2"}],"name":"v1.3.1 — Kindle fixes for quadrant swipes and zoom mode"},{"tag_name":"v1.3.0","assets":[{"name":"source-code.zip","url":"https://r.m-l.cc/https://api.github.com/repos/Auri3l/leadingmangazoom.koplugin/zipball/v1.3.0"}],"name":"v1.3.0 — Free zoom for newspapers & magazines"},{"tag_name":"v1.1.2","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.1.2/leadingmangazoom.koplugin.zip","size":9800,"digest":"sha256:c5075c0c0f264ecc476833dc2b0783128c68976e0bf4f1c595e46a5c0cdd7446"}],"name":"v1.1.2"},{"tag_name":"v1.1.1","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.1.1/leadingmangazoom.koplugin.zip","size":7977,"digest":"sha256:d38807cf50096720ba10123ac364db9458cc59b0035c0bf881deb42d612e5276"}],"name":"v1.1.1"},{"tag_name":"v1.1.0","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.1.0/leadingmangazoom.koplugin.zip","size":7431,"digest":"sha256:4f80520d867319e99218daeaee4de9a72ebc267c016b17e325b5fc27dec0eb17"}],"name":"v1.1.0"},{"tag_name":"v1.0.0","assets":[{"name":"leadingmangazoom.koplugin.zip","url":"https://r.m-l.cc/https://github.com/Auri3l/leadingmangazoom.koplugin/releases/download/v1.0.0/leadingmangazoom.koplugin.zip","size":7159,"digest":"sha256:1f168d8c40f03a17369822ec3faa39dd23f7fd3805dc19e2e2c06561a0fff717"}],"name":"v1.0.0"}]
+source_type=release
+source_asset=leadingmangazoom.koplugin.zip
+size=85210

@@ -1,0 +1,23 @@
+# Fingertips plugin for KOReader
+# https://r.m-l.cc/https://github.com/ironicsans/fingertips.koplugin
+# zenpm:auto-scraped
+id=fingertips
+name=Fingertips
+version=0.2.0
+description=Select text in KOReader without your finger covering what you're selecting, and get a popup that stays clear of your highlight.
+author=ironicsans
+category=productivity
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/ironicsans/fingertips.koplugin
+stars=21
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-11-21T17:43:35Z
+readme_url=packages/koreader/fingertips.koplugin/README.md
+readme_hash=9375cdb8f107ff5287363d04d51610e64382d7d8
+release_notes_url=packages/koreader/fingertips.koplugin/RELEASE_NOTES.md
+release_notes_hash=6da7871c5cfeab037428451487e13764bb8ce5eae0640892280e46791e2149b2
+releases=[{"tag_name":"v0.2.0","assets":[{"name":"fingertips.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ironicsans/fingertips.koplugin/releases/download/v0.2.0/fingertips.koplugin.zip","size":20885,"digest":"sha256:cbb917efc0cc8d41105757542a8a9aa40e9c3b2cd3cb8f7c636a6fd4e1be8259"}],"name":"FingerTips 0.2.0"},{"tag_name":"v0.1.0","assets":[{"name":"fingertips.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ironicsans/fingertips.koplugin/releases/download/v0.1.0/fingertips.koplugin.zip","size":20499,"digest":"sha256:62e9f4e34be3770a4e0a8146621938074e3c8be8ba3d59f09dd03c1758d87e9c"}],"name":"FingerTips 0.1.0"}]
+source_type=release
+source_asset=fingertips.koplugin.zip
+size=20885

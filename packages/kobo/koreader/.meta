@@ -1,0 +1,12 @@
+id=koreader-kobo
+name=KOReader (Kobo)
+version=2026.03.0
+description=Install KOReader and NickelMenu launch entry on Kobo
+author=KOReader Community
+category=media
+platforms=kobo
+dependencies=ZenPM-kobo
+launcher.kobo.type=nickelmenu
+launcher.kobo.entry_name=KOReader
+launcher.kobo.location=main
+size=0

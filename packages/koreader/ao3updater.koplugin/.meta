@@ -1,0 +1,18 @@
+# Ao3Updater plugin for KOReader
+# https://r.m-l.cc/https://github.com/ProfBlack/ao3updater.koplugin
+# zenpm:auto-scraped
+id=ao3updater
+name=Ao3Updater
+version=source
+description=Updates Archive of Our Own EPUBs automatically.
+author=ProfBlack
+category=media
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/ProfBlack/ao3updater.koplugin
+stars=33
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/ao3updater.koplugin/README.md
+readme_hash=7ee9eaaa6d994988dc0062330f424fbe0b6ee322
+source_type=source
+source_url=https://r.m-l.cc/https://codeload.github.com/ProfBlack/ao3updater.koplugin/zip/refs/heads/main

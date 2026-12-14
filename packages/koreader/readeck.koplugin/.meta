@@ -1,0 +1,18 @@
+# Readeck plugin for KOReader
+# https://r.m-l.cc/https://github.com/flip-rossi/readeck.koplugin
+# zenpm:auto-scraped
+id=readeck
+name=Readeck
+version=source
+description=An unofficial KOReader plugin to add integration with your Readeck instance.
+author=flip-rossi
+category=productivity
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/flip-rossi/readeck.koplugin
+stars=47
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/readeck.koplugin/README.md
+readme_hash=97a00ea9b8cf6eb8af244a9cfee5816215113905
+source_type=source
+source_url=https://r.m-l.cc/https://codeload.github.com/flip-rossi/readeck.koplugin/zip/refs/heads/master

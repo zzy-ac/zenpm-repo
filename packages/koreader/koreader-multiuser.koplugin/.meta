@@ -1,0 +1,18 @@
+# Koreader Multiuser plugin for KOReader
+# https://r.m-l.cc/https://github.com/artemartemenko/KOReader_MultiUser.koplugin
+# zenpm:auto-scraped
+id=koreader-multiuser
+name=Koreader Multiuser
+version=source
+description=KOReader plugin and patch for isolated user profiles — separate settings, history, and reading statistic per user
+author=artemartemenko
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/artemartemenko/KOReader_MultiUser.koplugin
+stars=56
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/koreader-multiuser.koplugin/README.md
+readme_hash=f97ea3be863c20304345825022d42a1ac40920ef
+source_type=source
+source_url=https://r.m-l.cc/https://codeload.github.com/artemartemenko/KOReader_MultiUser.koplugin/zip/refs/heads/main

@@ -1,0 +1,23 @@
+# Metaguiding plugin for KOReader
+# https://r.m-l.cc/https://github.com/luizcorreia/metaguiding.koplugin
+# zenpm:auto-scraped
+id=metaguiding
+name=Metaguiding
+version=0.1
+description=
+author=luizcorreia
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/luizcorreia/metaguiding.koplugin
+stars=14
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-05-29T20:15:38Z
+readme_url=packages/koreader/metaguiding.koplugin/README.md
+readme_hash=b04b46c45bc7d4dd69e865407d20be34fd3bb90e
+release_notes_url=packages/koreader/metaguiding.koplugin/RELEASE_NOTES.md
+release_notes_hash=3c00e2f4dd24ba144e5d4ee6ec286540e42ec521a6a99e0c1ae95c7f0c9ad0d5
+releases=[{"tag_name":"v0.1","assets":[{"name":"metaguiding.koplugin-0.1.zip","url":"https://r.m-l.cc/https://github.com/luizcorreia/metaguiding.koplugin/releases/download/v0.1/metaguiding.koplugin-0.1.zip","size":9339,"digest":"sha256:99b841ca00adb467bb734dd11e7481aa8e0ebd1c395cedafdc33cf0cdf7a68b1"}],"name":"metaguiding 0.1"}]
+source_type=release
+source_asset=metaguiding.koplugin-0.1.zip
+size=9339

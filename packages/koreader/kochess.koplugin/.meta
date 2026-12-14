@@ -1,0 +1,23 @@
+# Kochess plugin for KOReader
+# https://r.m-l.cc/https://github.com/coffman/kochess.koplugin
+# zenpm:auto-scraped
+id=kochess
+name=Kochess
+version=0.2.0
+description=Actively maintained chess plugin for KOReader. Play against Stockfish, analyze PGN games and enjoy chess on e-ink devices
+author=coffman
+category=games
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/coffman/kochess.koplugin
+stars=8
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-01-09T12:47:55Z
+readme_url=packages/koreader/kochess.koplugin/README.md
+readme_hash=d79c34d35766f5c4bff124dff821df317c097695
+release_notes_url=packages/koreader/kochess.koplugin/RELEASE_NOTES.md
+release_notes_hash=8da4302ef35b8264146b548e01158b06830d19a1e1721e6b82803e4456cc7727
+releases=[{"tag_name":"v0.2.0","assets":[{"name":"kochess.koplugin.zip","url":"https://r.m-l.cc/https://github.com/coffman/kochess.koplugin/releases/download/v0.2.0/kochess.koplugin.zip","size":1490029,"digest":"sha256:3a5e0c1dbca065a9df3a55a9f0cfe71309eaaf600bcd98d56a436b8136b7a16e"}],"name":"Kochess v0.2.0"},{"tag_name":"v0.1.0","assets":[{"name":"kochess.koplugin.zip","url":"https://r.m-l.cc/https://github.com/coffman/kochess.koplugin/releases/download/v0.1.0/kochess.koplugin.zip","size":28848567,"digest":"sha256:634b995031829e630ad86aac6cf0506fecb1c7f5299074835209e47d19b7ffda"}],"name":"v0.1.0 — First public release"}]
+source_type=release
+source_asset=kochess.koplugin.zip
+size=1490029

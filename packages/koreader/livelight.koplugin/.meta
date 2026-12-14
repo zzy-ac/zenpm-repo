@@ -1,0 +1,23 @@
+# Livelight plugin for KOReader
+# https://r.m-l.cc/https://github.com/ironicsans/livelight.koplugin
+# zenpm:auto-scraped
+id=livelight
+name=Livelight
+version=1.2.0
+description=Adjust brightness and warmth in realtime by dragging your finger on the screen edges in KOReader, similar to how it works in Kobo’s own software.
+author=ironicsans
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/ironicsans/livelight.koplugin
+stars=69
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-10-18T21:35:35Z
+readme_url=packages/koreader/livelight.koplugin/README.md
+readme_hash=4a59dbf26f876342c40342ed95515b7c457533f8
+release_notes_url=packages/koreader/livelight.koplugin/RELEASE_NOTES.md
+release_notes_hash=41e809aafa2f33f0b5a7574c73fd7a232dca8d991aa644b2be77f21548d5666e
+releases=[{"tag_name":"v1.2.0","assets":[{"name":"livelight.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ironicsans/livelight.koplugin/releases/download/v1.2.0/livelight.koplugin.zip","size":7250,"digest":"sha256:fbaff3639981b61d6b26242007d5351214d45cc67c4ab17b6c1e26d314dd9ee8"}],"name":"LiveLight 1.2.0"},{"tag_name":"v1.1.0","assets":[{"name":"livelight.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ironicsans/livelight.koplugin/releases/download/v1.1.0/livelight.koplugin.zip","size":6745,"digest":"sha256:06e567d4c8c66dc6bee42954f673a44aa1d5d1795dc7a481b8729a69dc9be07a"}],"name":"Live Light 1.1.0"},{"tag_name":"v1.0.0","assets":[{"name":"livelight.koplugin.zip","url":"https://r.m-l.cc/https://github.com/ironicsans/livelight.koplugin/releases/download/v1.0.0/livelight.koplugin.zip","size":6669,"digest":"sha256:68e1b3972ef3505a0933514bea300bcbefe231416233a0bf56f09984b222096e"}],"name":"Live Light 1.0.0"}]
+source_type=release
+source_asset=livelight.koplugin.zip
+size=7250

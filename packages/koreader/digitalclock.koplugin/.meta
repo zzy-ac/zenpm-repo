@@ -1,0 +1,18 @@
+# Digitalclock plugin for KOReader
+# https://r.m-l.cc/https://github.com/DucNg/digitalclock.koplugin
+# zenpm:auto-scraped
+id=digitalclock
+name=Digitalclock
+version=source
+description=A digital clock for koreader, display time, date and an image
+author=DucNg
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/DucNg/digitalclock.koplugin
+stars=32
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/digitalclock.koplugin/README.md
+readme_hash=60d295e97cc6d9063dd64b11d4bf422d380d860c
+source_type=source
+source_url=https://r.m-l.cc/https://codeload.github.com/DucNg/digitalclock.koplugin/zip/refs/heads/main

@@ -1,0 +1,18 @@
+# Pokemon plugin for KOReader
+# https://r.m-l.cc/https://github.com/Gracezou/pokemon.koplugin
+# zenpm:auto-scraped
+id=pokemon
+name=Pokemon
+version=source
+description=
+author=Gracezou
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/Gracezou/pokemon.koplugin
+stars=13
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/pokemon.koplugin/README.md
+readme_hash=46c514acc79f96b8cac18f57b08213a7eeec3564
+source_type=source
+source_url=https://r.m-l.cc/https://codeload.github.com/Gracezou/pokemon.koplugin/zip/refs/heads/master
