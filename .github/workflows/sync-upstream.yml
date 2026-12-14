@@ -1,7 +1,8 @@
 # 放置在 zzy-ac/zen-pm-source 的 main 分支
 # 路径：.github/workflows/sync-upstream.yml
 # 作用：每天把上游 xZenLabs/repo 的全部内容覆盖同步到本仓库，
-#       只把 https://github.com/ 改写成 https://r.m-l.cc/https://github.com/
+#       把 https://github.com/、https://codeload.github.com/、
+#       https://raw.githubusercontent.com/ 改写成 https://r.m-l.cc/<原地址>
 #       （其它 https:// 链接一律不动），
 #       再把 manifest 里 "source" 身份字段还原成 github.com 原样（否则客户端报
 #       "source is not a Github repository"，装插件失败），
@@ -75,14 +76,15 @@ jobs:
           git clone --depth 1 --branch "$REF" \
             "https://github.com/${UPSTREAM_REPO}.git" /tmp/upstream
 
-      - name: Rewrite github.com links
+      - name: Rewrite github host links
         run: |
           set -euo pipefail
           cd /tmp/upstream
           rm -rf .git
 
-          # 只动 https://github.com/ 这一种链接，别的 https:// 原样保留
-          grep -rIlIZ 'https://github\.com/' . \
+          # 只动 github.com / codeload.github.com / raw.githubusercontent.com 三种 host，
+          # 其它 https:// 链接（自建域名、别的代理等）原样保留
+          grep -rIlIZ -E 'https://(codeload\.github\.com|raw\.githubusercontent\.com|github\.com)/' . \
             --exclude-dir=node_modules \
             --exclude-dir=vendor \
             --exclude='*.lock' \
@@ -93,15 +95,16 @@ jobs:
             2>/dev/null > /tmp/files.z || true
 
           TOTAL=$(tr -cd '\0' < /tmp/files.z | wc -c | tr -d ' ')
-          echo "命中含 github.com 链接的文本文件数：${TOTAL}"
+          echo "命中含 github 系链接的文本文件数：${TOTAL}"
           if [ "$TOTAL" -gt 0 ]; then
-            # 只匹配 host 恰好是 github.com（后面紧跟 /）的地址；
-            # 替换串里必须带原来的 https://，否则会丢掉协议头变成 r.m-l.cc/github.com；
-            # 前面的断言保证已带 r.m-l.cc/ 前缀的不重复叠加，重复执行幂等
+            # host 必须完整匹配（后面紧跟 /），避免 github.com.evil 这类近似域被改写；
+            # 替换串里带捕获到的 host 和原来的 https://，否则会丢掉协议头
+            # 变成 r.m-l.cc/github.com；前面紧跟 / 说明这层地址已被某个代理包过
+            # （r.m-l.cc 自己或 ghproxy 之类），不再重复叠加，重复执行幂等
             xargs -0 -r perl -i -pe \
-              's{(?<!r\.m-l\.cc/)https://github\.com/}{https://r.m-l.cc/https://github.com/}g' \
+              's{(?<!/)https://((?:codeload\.github\.com|raw\.githubusercontent\.com|github\.com))/}{https://r.m-l.cc/https://$1/}g' \
               < /tmp/files.z
-            AFTER=$(grep -rIlZ 'https://r\.m-l\.cc/https://github\.com/' . | tr -cd '\0' | wc -c | tr -d ' ')
+            AFTER=$(grep -rIlZ 'https://r\.m-l\.cc/https://' . | tr -cd '\0' | wc -c | tr -d ' ')
             echo "改写后带前缀的文件数：${AFTER}"
           fi
 
