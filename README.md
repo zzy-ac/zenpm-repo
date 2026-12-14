@@ -1,3 +1,5 @@
+Add the https://r.m-l.cc/ reverse proxy to all packages from the official source for acceleration, to fix the issue of GitHub being inaccessible from networks in China.
+
 # ZenPM Default Package Repository
 
 [Add to ZenPM](zenpm://add-repo?name=ZenLabs%20Repo&url=https://xzenlabs.github.io/repo/)
