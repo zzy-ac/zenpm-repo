@@ -76,7 +76,7 @@ resolves `bookorbit.tab.svg` and its Launcher entry `bookorbit.svg`. All use pxl
 
 ## Install with ZenPM
 
-1. Open [ZenPM](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm) in KOReader. If it isn't installed, use **Zen Settings → Extras → Install ZenPM** on supported devices, or follow the [ZenPM installation guide](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm/blob/main/docs/installation.md).
+1. Open [ZenPM](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm) in KOReader. If it isn't installed, use **Zen Settings → Extras → Install ZenPM** on supported devices, or follow the [ZenPM installation guide](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/blob/main/docs/installation.md).
 2. Refresh ZenPM's sources, then open **Categories → Icon Packs** and select the Solar icon pack.
 3. Choose `zen-solar-colour.zip` or `zen-solar-mono.zip`, select **Install**, and confirm any queued changes in **Queue**.
 4. If ZenPM offers to activate the pack, choose **Use icon pack** (or your preferred pack if you installed both), then restart KOReader. You can also select it under **Zen Settings → Interface → Custom icons → Custom icon pack**, with **Custom icons** enabled.

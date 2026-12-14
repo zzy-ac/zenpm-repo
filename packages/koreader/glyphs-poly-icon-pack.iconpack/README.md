@@ -62,7 +62,7 @@ resolves `bookorbit.tab.svg` and its Launcher entry `bookorbit.svg`. BookOrbit u
 
 ## Install with ZenPM
 
-1. Open [ZenPM](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm) in KOReader and refresh sources.
+1. Open [ZenPM](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm) in KOReader and refresh sources.
 2. If Glyphs Poly appears under **Categories → Icon Packs**, select
    `zen-glyphs-poly.zip`, choose **Install**, and confirm queued changes.
 3. Choose **Use icon pack** if offered, or select **Glyphs Poly for ZenOS** under

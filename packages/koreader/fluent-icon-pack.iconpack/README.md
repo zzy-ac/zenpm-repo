@@ -80,7 +80,7 @@ resolves `bookorbit.tab.svg` and its Launcher entry `bookorbit.svg`. BookOrbit u
 
 ## Install with ZenPM
 
-1. Open [ZenPM](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm) in KOReader and refresh sources.
+1. Open [ZenPM](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm) in KOReader and refresh sources.
 2. If Fluent appears under **Categories → Icon Packs**, select
    `zen-fluent-color.zip` or `zen-fluent-mono.zip`, choose **Install**, and
    confirm queued changes.

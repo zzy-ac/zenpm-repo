@@ -27,7 +27,7 @@ A KOReader plugin to sync your reading progress with [AniList](https://anilist.c
 
 ZenPM is a package manager for KOReader plugins. It is the recommended way to install Kanisync because adding the custom repository ensures you receive new versions as soon as they are released.
 
-1. Install [ZenPM](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm) if you have not already.
+1. Install [ZenPM](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm) if you have not already.
 2. Open ZenPM's **Sources** screen and add `https://zenpm-repo.saterz.dev`.
 3. Refresh the sources, then find and install **Kanisync**.
 

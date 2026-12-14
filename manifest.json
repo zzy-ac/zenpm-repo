@@ -13525,7 +13525,7 @@
       "category": "utility",
       "platforms": ["koreader"],
       "dependencies": [],
-      "source": "https://r.m-l.cc/https://github.com/xZenLabs/zen-pm",
+      "source": "https://r.m-l.cc/https://github.com/zzy-ac/zen-pm",
       "source_type": "release",
       "stars": "119",
       "updated_at": "2026-12-14T13:01:07Z",
@@ -13543,31 +13543,31 @@
         {
           "arch": "kindle",
           "asset": "ZenPM-kindle-standalone-1.7.5.zip",
-          "url": "https://r.m-l.cc/https://github.com/xZenLabs/zen-pm/releases/download/v1.7.5/ZenPM-kindle-standalone-1.7.5.zip",
+          "url": "https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/releases/download/v1.7.5/ZenPM-kindle-standalone-1.7.5.zip",
           "size": "10279179"
         },
         {
           "arch": "any",
           "asset": "ZenPM-koreader-android-1.7.5.zip",
-          "url": "https://r.m-l.cc/https://github.com/xZenLabs/zen-pm/releases/download/v1.7.5/ZenPM-koreader-android-1.7.5.zip",
+          "url": "https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/releases/download/v1.7.5/ZenPM-koreader-android-1.7.5.zip",
           "size": "315348"
         },
         {
           "arch": "any",
           "asset": "ZenPM-koreader-ereader-1.7.5.zip",
-          "url": "https://r.m-l.cc/https://github.com/xZenLabs/zen-pm/releases/download/v1.7.5/ZenPM-koreader-ereader-1.7.5.zip",
+          "url": "https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/releases/download/v1.7.5/ZenPM-koreader-ereader-1.7.5.zip",
           "size": "10056489"
         },
         {
           "arch": "any",
           "asset": "ZenPM-koreader-linux-1.7.5.zip",
-          "url": "https://r.m-l.cc/https://github.com/xZenLabs/zen-pm/releases/download/v1.7.5/ZenPM-koreader-linux-1.7.5.zip",
+          "url": "https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/releases/download/v1.7.5/ZenPM-koreader-linux-1.7.5.zip",
           "size": "7740167"
         },
         {
           "arch": "any",
           "asset": "ZenPM-koreader-macos-1.7.5.zip",
-          "url": "https://r.m-l.cc/https://github.com/xZenLabs/zen-pm/releases/download/v1.7.5/ZenPM-koreader-macos-1.7.5.zip",
+          "url": "https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/releases/download/v1.7.5/ZenPM-koreader-macos-1.7.5.zip",
           "size": "10360232"
         }
       ]

@@ -140,7 +140,7 @@ openssl pkeyutl -sign -inkey zenpm-key -in manifest.json -rawin -out manifest.js
 - `zenpm-key.pub` — public key distributed with ZenPM
 
 
-Default package repository for [xZenLabs/zen-pm](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm) — the package manager for jailbroken Kindle and Kobo devices.
+Default package repository for [xZenLabs/zen-pm](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm) — the package manager for jailbroken Kindle and Kobo devices.
 
 ## How to use
 
@@ -176,7 +176,7 @@ The manifest is then available at `http://localhost:8000/manifest.json`.
 
 ## Repository format
 
-This repo follows the [ZenPM repository format](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm#repository-format) (schema v1).
+This repo follows the [ZenPM repository format](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm#repository-format) (schema v1).
 
 - `manifest.json` — package catalog with all metadata (machine-readable)
 - `packages/<platform>/<id>/versions.json` — generated version-picker data for one package

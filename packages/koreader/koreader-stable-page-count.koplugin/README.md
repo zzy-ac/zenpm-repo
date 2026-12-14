@@ -12,7 +12,7 @@ Early development version. It currently supports reflowable documents handled by
 
 ## Install with ZenPM
 
-Add the following custom source in [ZenPM](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm)'s **Sources** screen:
+Add the following custom source in [ZenPM](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm)'s **Sources** screen:
 
 ```text
 https://zenpm.treetrum.com/
