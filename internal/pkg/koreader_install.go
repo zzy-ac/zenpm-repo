@@ -1,0 +1,1031 @@
+package pkg
+
+import (
+	"archive/zip"
+	"bytes"
+	"errors"
+	"fmt"
+	"image"
+	"image/jpeg"
+	"image/png"
+	"io"
+	"io/fs"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/xZenLabs/zen-pm/internal/releases"
+	"github.com/xZenLabs/zen-pm/internal/repo"
+)
+
+const (
+	genericPluginInstaller      = "plugin"
+	genericPatchInstaller       = "patch"
+	genericFontInstaller        = "font"
+	genericIconPackInstaller    = "iconpack"
+	genericWallpaperInstaller   = "wallpapers"
+	genericScreensaverInstaller = "screensavers"
+	maxKOReaderImagePixels      = 12 * 1024 * 1024
+)
+
+func validKOReaderPluginName(name string) bool {
+	return filepath.Base(name) == name &&
+		strings.HasSuffix(name, ".koplugin") &&
+		strings.TrimSuffix(name, ".koplugin") != ""
+}
+
+func validKOReaderPatchFileName(name string) bool {
+	name = strings.TrimSpace(name)
+	if name == "" || name == "." || name == ".." {
+		return false
+	}
+	if filepath.Base(name) != name {
+		return false
+	}
+	if strings.Contains(name, "/") || strings.Contains(name, "\\") || strings.Contains(name, "..") {
+		return false
+	}
+	if !strings.HasSuffix(strings.ToLower(name), ".lua") {
+		return false
+	}
+	return strings.TrimSuffix(name, ".lua") != ""
+}
+
+var chmodInstallStage = os.Chmod
+
+func genericKOReaderInstaller(entry *repo.CatalogEntry) string {
+	if !packageHasPlatform(entry, "koreader") {
+		return ""
+	}
+	if isPatchPackage(entry) {
+		return genericPatchInstaller
+	}
+	if IsIconPackPackage(entry) {
+		return genericIconPackInstaller
+	}
+	if isFontPackage(entry) {
+		return genericFontInstaller
+	}
+	if kind := imagePackageKind(entry); kind != "" {
+		return kind
+	}
+	return genericPluginInstaller
+}
+
+// nativeKOReaderInstaller handles KOReader packages in-process.
+func (m *Manager) nativeKOReaderInstaller(entry *repo.CatalogEntry, override string) string {
+	return genericKOReaderInstaller(entry)
+}
+
+// installGenericKOReader performs the work of the repository's generic shell
+// installers in-process, so it does not depend on curl, wget, or BusyBox.
+func (m *Manager) installGenericKOReader(entry *repo.CatalogEntry, override, releaseTag, kind string, directGitHub bool) (string, string, error) {
+	assetName, assetURL, err := m.resolveInstallAssetURL(entry, override, releaseTag, directGitHub)
+	if err != nil {
+		return "", "", err
+	}
+	asset, err := os.CreateTemp(m.st.TmpDir, "koreader-asset-*")
+	if err != nil {
+		return "", "", err
+	}
+	defer os.Remove(asset.Name())
+	defer asset.Close()
+	if err := m.repos.FetchPackageFile(entry, assetURL, asset); err != nil {
+		return "", "", fmt.Errorf("fetch %s: %w", assetURL, err)
+	}
+	root, err := m.koreaderRoot()
+	if err != nil {
+		return "", "", err
+	}
+
+	switch kind {
+	case genericPluginInstaller:
+		version, path, err := m.installKOReaderPlugin(entry, root, assetName, asset)
+		return version, path, err
+	case genericPatchInstaller:
+		path, err := m.installKOReaderPatch(entry, root, assetName, asset)
+		return "", path, err
+	case genericFontInstaller:
+		path, err := m.installKOReaderFont(entry, root, assetName, asset)
+		return "", path, err
+	case genericIconPackInstaller:
+		path, err := m.installKOReaderIconPack(entry, root, assetName, asset)
+		return "", path, err
+	case genericWallpaperInstaller, genericScreensaverInstaller:
+		data, err := os.ReadFile(asset.Name())
+		if err != nil {
+			return "", "", err
+		}
+		path, err := installKOReaderImage(root, assetName, data, kind)
+		return "", path, err
+	default:
+		return "", "", fmt.Errorf("unknown generic KOReader installer %q", kind)
+	}
+}
+
+func (m *Manager) resolveInstallAssetURL(entry *repo.CatalogEntry, override, releaseTag string, directGitHub bool) (string, string, error) {
+	assetName := m.installAssetName(entry, override)
+	assetURL := ""
+	if assetName == "" {
+		assetName = strings.TrimSpace(entry.SourceAsset)
+	}
+	if assetName == "" && genericKOReaderInstaller(entry) == genericPluginInstaller {
+		assetName = ".koplugin.zip"
+	}
+	if directGitHub && !isDirectKOReaderAssetPackage(entry) {
+		_, asset, err := releases.ResolveGitHubReleaseAsset(entry.Source, releaseTag, assetName)
+		if err != nil {
+			return "", "", err
+		}
+		return asset.Name, asset.URL, nil
+	}
+	if isDirectKOReaderAssetPackage(entry) {
+		selected, selectedOK := selectedAsset(entry.Assets, assetName)
+		if selectedOK && strings.TrimSpace(selected.URL) != "" {
+			assetURL = strings.TrimSpace(selected.URL)
+		} else {
+			return "", "", fmt.Errorf("package %q requires an explicit asset URL", entry.ID)
+		}
+	} else if releaseTag == "" {
+		selected, selectedOK := selectedAsset(entry.Assets, assetName)
+		if selectedOK {
+			assetURL = strings.TrimSpace(selected.URL)
+		}
+	}
+	if assetURL == "" && usesSourcePackage(entry) && strings.TrimSpace(releaseTag) != "" && strings.TrimSpace(entry.VersionsURL) != "" {
+		items, err := releases.FetchVersions(entry.VersionsURL)
+		if err != nil {
+			return "", "", err
+		}
+		if _, releaseAsset, err := releases.FindVersionsAsset(items, releaseTag, assetName); err == nil {
+			assetName = releaseAsset.Name
+			assetURL = releaseAsset.URL
+		}
+	}
+	if assetURL == "" && usesSourcePackage(entry) {
+		if strings.TrimSpace(releaseTag) == "" && strings.HasSuffix(strings.ToLower(assetName), ".lua") {
+			if repository, ok := releases.GitHubRepository(entry.Source); ok {
+				assetURL = "https://raw.githubusercontent.com/" + repository + "/HEAD/" + url.PathEscape(assetName)
+			}
+		}
+		if assetURL == "" {
+			assetURL = strings.TrimSpace(entry.SourceURL)
+			if assetURL == "" {
+				assetURL = strings.TrimSpace(entry.Source)
+			}
+		}
+	}
+	if assetURL == "" {
+		versionsURL := strings.TrimSpace(entry.VersionsURL)
+		if versionsURL == "" {
+			return "", "", fmt.Errorf("package %q has no versions metadata", entry.ID)
+		}
+		_, releaseAsset, err := releases.ResolveVersionsAsset(versionsURL, releaseTag, assetName)
+		if err != nil {
+			return "", "", err
+		}
+		assetName = releaseAsset.Name
+		assetURL = releaseAsset.URL
+	}
+	return assetName, assetURL, nil
+}
+
+func (m *Manager) koreaderRoot() (string, error) {
+	for _, root := range koreaderRootCandidates(m.plat) {
+		if isKOReaderRoot(root) || isKOReaderPluginRoot(root) {
+			return root, nil
+		}
+	}
+	return "", fmt.Errorf("KOReader installation not found")
+}
+
+func isKOReaderRoot(root string) bool {
+	if root == "" {
+		return false
+	}
+	if _, err := os.Stat(filepath.Join(root, "koreader.sh")); err == nil {
+		return true
+	}
+	_, err := os.Stat(filepath.Join(root, "reader.lua"))
+	return err == nil
+}
+
+// Some KOReader platforms keep runnable files separately from the user data
+// directory, which contains plugins and patches.
+func isKOReaderPluginRoot(root string) bool {
+	info, err := os.Stat(filepath.Join(root, "plugins"))
+	return err == nil && info.IsDir()
+}
+
+func koreaderPluginDir(root string) string {
+	if path := strings.TrimSpace(os.Getenv("ZENPM_KOREADER_PLUGIN_DIR")); path != "" {
+		if filepath.IsAbs(path) {
+			return filepath.Clean(path)
+		}
+		return filepath.Join(root, path)
+	}
+	return filepath.Join(root, "plugins")
+}
+
+func koreaderPatchDir(root string) string {
+	if path := strings.TrimSpace(os.Getenv("ZENPM_KOREADER_PATCH_DIR")); path != "" {
+		return filepath.Clean(path)
+	}
+	return filepath.Join(root, "patches")
+}
+
+func (m *Manager) installKOReaderPlugin(entry *repo.CatalogEntry, root, assetName string, asset *os.File) (string, string, error) {
+	pluginsDir := koreaderPluginDir(root)
+	var identityPluginDirs []string
+	var existingRoot *koreaderPluginRootMatch
+	if len(koreaderPluginModules(entry)) > 0 {
+		var err error
+		identityPluginDirs, err = m.koreaderPluginDirs(pluginsDir)
+		if err != nil {
+			return "", "", err
+		}
+		existingRoot, err = findKOReaderPluginIdentityRoot(entry, identityPluginDirs)
+		if err != nil {
+			return "", "", err
+		}
+		if existingRoot != nil {
+			pluginsDir = filepath.Dir(existingRoot.path)
+		}
+	}
+	if info, err := os.Stat(pluginsDir); err != nil || !info.IsDir() {
+		return "", "", fmt.Errorf("KOReader plugins directory not found at %s", pluginsDir)
+	}
+	stage, sourceDir, err := m.extractArchive(asset)
+	if err != nil {
+		return "", "", err
+	}
+	defer os.RemoveAll(stage)
+	sourceDir = pluginArchiveSource(sourceDir)
+
+	name := pluginTrackingName(entry, assetName)
+	archiveRoot := filepath.Base(sourceDir)
+	if len(koreaderPluginModules(entry)) > 1 {
+		module, ok := koreaderPluginModuleForAsset(entry, assetName)
+		if !ok {
+			return "", "", fmt.Errorf("selected asset %q does not map to a configured plugin identity", assetName)
+		}
+		expectedRoot := module + ".koplugin"
+		if archiveRoot != expectedRoot {
+			return "", "", fmt.Errorf("archive root %q does not match selected asset root %q", archiveRoot, expectedRoot)
+		}
+		if existingRoot != nil && existingRoot.module != module {
+			return "", "", fmt.Errorf("selected asset root %q conflicts with existing plugin root %s", expectedRoot, existingRoot.path)
+		}
+		name = expectedRoot
+	} else if strings.HasSuffix(archiveRoot, ".koplugin") {
+		name = archiveRoot
+	}
+	if !validKOReaderPluginName(name) {
+		return "", "", fmt.Errorf("invalid KOReader plugin directory %q", name)
+	}
+	destination := filepath.Join(pluginsDir, name)
+	if existingRoot != nil {
+		destination = existingRoot.path
+	}
+	if len(identityPluginDirs) > 0 {
+		if err := validateKOReaderPluginIdentityPath(entry, identityPluginDirs, destination); err != nil {
+			return "", "", err
+		}
+	} else if filepath.Clean(filepath.Dir(destination)) != filepath.Clean(pluginsDir) {
+		return "", "", fmt.Errorf("invalid KOReader plugin path %q", destination)
+	}
+	if err := replaceTree(sourceDir, destination); err != nil {
+		return "", "", err
+	}
+	_ = os.RemoveAll(filepath.Join(destination, "__MACOSX"))
+	version, _ := koreaderPluginVersion(destination)
+	return version, destination, nil
+}
+
+func pluginArchiveSource(sourceDir string) string {
+	if strings.HasSuffix(filepath.Base(sourceDir), ".koplugin") {
+		return sourceDir
+	}
+	entries, err := os.ReadDir(sourceDir)
+	if err != nil {
+		return sourceDir
+	}
+	pluginDir := ""
+	for _, entry := range entries {
+		if !entry.IsDir() || !strings.HasSuffix(entry.Name(), ".koplugin") {
+			continue
+		}
+		if pluginDir != "" {
+			return sourceDir
+		}
+		pluginDir = filepath.Join(sourceDir, entry.Name())
+	}
+	if pluginDir != "" {
+		return pluginDir
+	}
+	return sourceDir
+}
+
+func (m *Manager) installKOReaderPatch(entry *repo.CatalogEntry, root, assetName string, asset *os.File) (string, error) {
+	if !validKOReaderResourceID(entry.ID) {
+		return "", fmt.Errorf("invalid KOReader patch package %q", entry.ID)
+	}
+	patchesDir := koreaderPatchDir(root)
+	if err := os.MkdirAll(patchesDir, 0755); err != nil {
+		return "", fmt.Errorf("create KOReader patches directory: %w", err)
+	}
+	if strings.HasSuffix(strings.ToLower(assetName), ".lua") {
+		name := strings.TrimSpace(assetName)
+		if !validKOReaderPatchFileName(name) {
+			return "", fmt.Errorf("invalid KOReader patch file name %q", assetName)
+		}
+		path := filepath.Join(patchesDir, name)
+		if _, err := asset.Seek(0, io.SeekStart); err != nil {
+			return "", err
+		}
+		patchesRoot, err := os.OpenRoot(patchesDir)
+		if err != nil {
+			return "", fmt.Errorf("open KOReader patches directory: %w", err)
+		}
+		defer patchesRoot.Close()
+		output, err := patchesRoot.OpenFile(assetName, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0644)
+		if err != nil {
+			return "", fmt.Errorf("write patch %s: %w", path, err)
+		}
+		_, err = io.Copy(output, asset)
+		if closeErr := output.Close(); err == nil {
+			err = closeErr
+		}
+		if err != nil {
+			return "", fmt.Errorf("write patch %s: %w", path, err)
+		}
+		return path, nil
+	}
+
+	stage, sourceDir, err := m.extractArchive(asset)
+	if err != nil {
+		return "", err
+	}
+	defer os.RemoveAll(stage)
+	destination := filepath.Join(patchesDir, entry.ID)
+	if err := replaceTree(sourceDir, destination); err != nil {
+		return "", err
+	}
+	_ = os.RemoveAll(filepath.Join(destination, "__MACOSX"))
+	return destination, nil
+}
+
+func (m *Manager) installKOReaderFont(entry *repo.CatalogEntry, root, assetName string, asset *os.File) (string, error) {
+	if !strings.HasSuffix(strings.ToLower(assetName), ".zip") {
+		return "", fmt.Errorf("font asset %q must be a ZIP archive", assetName)
+	}
+	if !validKOReaderResourceID(entry.ID) {
+		return "", fmt.Errorf("invalid font package %q", entry.ID)
+	}
+	fontsDir := filepath.Join(root, "fonts")
+	if err := os.MkdirAll(fontsDir, 0755); err != nil {
+		return "", fmt.Errorf("create KOReader fonts directory: %w", err)
+	}
+	stage, sourceDir, err := m.extractArchive(asset)
+	if err != nil {
+		return "", err
+	}
+	defer os.RemoveAll(stage)
+
+	directory := filepath.Base(sourceDir)
+	if sourceDir == stage {
+		directory = entry.ID
+	}
+	if directory == "." || directory == "" || filepath.Base(directory) != directory {
+		return "", fmt.Errorf("invalid font directory %q", directory)
+	}
+	destination := filepath.Join(fontsDir, directory)
+	if !pathWithinRoot(root, destination) {
+		return "", fmt.Errorf("invalid KOReader font path %q", destination)
+	}
+	if err := replaceTree(sourceDir, destination); err != nil {
+		return "", fmt.Errorf("install font directory: %w", err)
+	}
+	_ = os.RemoveAll(filepath.Join(destination, "__MACOSX"))
+	return destination, nil
+}
+
+func installKOReaderImage(root, assetName string, data []byte, kind string) (string, error) {
+	assetName = strings.TrimSpace(assetName)
+	if assetName == "" ||
+		filepath.Base(assetName) != assetName ||
+		strings.Contains(assetName, "..") ||
+		strings.ContainsAny(assetName, `/\`) {
+		return "", fmt.Errorf("invalid %s asset %q", strings.TrimSuffix(kind, "s"), assetName)
+	}
+	config, format, err := image.DecodeConfig(bytes.NewReader(data))
+	if err != nil {
+		return "", fmt.Errorf("decode %s asset %q: %w", strings.TrimSuffix(kind, "s"), assetName, err)
+	}
+	if config.Width < 1 || config.Height < 1 || int64(config.Width)*int64(config.Height) > maxKOReaderImagePixels {
+		return "", fmt.Errorf("unsafe image dimensions %dx%d", config.Width, config.Height)
+	}
+	extension := strings.ToLower(filepath.Ext(assetName))
+	if extension == "" {
+		switch format {
+		case "jpeg":
+			extension = ".jpg"
+		case "png":
+			extension = ".png"
+		}
+		assetName += extension
+	}
+	validFormat := extension == ".jpg" && format == "jpeg"
+	formats := "JPG"
+	if kind == genericScreensaverInstaller {
+		validFormat = validFormat || extension == ".png" && format == "png"
+		formats = "JPG or PNG"
+	}
+	if !validFormat {
+		return "", fmt.Errorf("%s asset %q must be a %s image", strings.TrimSuffix(kind, "s"), assetName, formats)
+	}
+	decoded, _, err := image.Decode(bytes.NewReader(data))
+	if err != nil {
+		return "", fmt.Errorf("decode %s asset %q: %w", strings.TrimSuffix(kind, "s"), assetName, err)
+	}
+	var clean bytes.Buffer
+	if extension == ".jpg" {
+		err = jpeg.Encode(&clean, decoded, &jpeg.Options{Quality: 90})
+	} else {
+		err = png.Encode(&clean, decoded)
+	}
+	if err != nil {
+		return "", fmt.Errorf("encode %s asset %q: %w", strings.TrimSuffix(kind, "s"), assetName, err)
+	}
+	data = clean.Bytes()
+	directory := filepath.Join(root, "resources", kind)
+	if err := os.MkdirAll(directory, 0755); err != nil {
+		return "", fmt.Errorf("create KOReader %s directory: %w", kind, err)
+	}
+	destination := filepath.Join(directory, assetName)
+	temporary, err := os.CreateTemp(directory, ".zenpm-image-*")
+	if err != nil {
+		return "", fmt.Errorf("write KOReader %s: %w", strings.TrimSuffix(kind, "s"), err)
+	}
+	temporaryPath := temporary.Name()
+	defer os.Remove(temporaryPath)
+	_, err = temporary.Write(data)
+	if closeErr := temporary.Close(); err == nil {
+		err = closeErr
+	}
+	if err == nil {
+		err = os.Rename(temporaryPath, destination)
+	}
+	if err != nil {
+		return "", fmt.Errorf("write KOReader %s: %w", strings.TrimSuffix(kind, "s"), err)
+	}
+	return destination, nil
+}
+
+func (m *Manager) uninstallGenericKOReader(entry *repo.CatalogEntry, asset, kind string) error {
+	root, err := m.koreaderRoot()
+	if err != nil {
+		return err
+	}
+	switch kind {
+	case genericPluginInstaller:
+		if len(koreaderPluginModules(entry)) > 0 {
+			return m.removeResolvedKOReaderPlugin(entry)
+		}
+		return removeKOReaderPlugin(root, pluginTrackingName(entry, asset))
+	case genericPatchInstaller:
+		path, err := m.installedPatchPath(entry.ID, asset)
+		if err != nil {
+			return err
+		}
+		return removeKOReaderPatch(root, entry.ID, asset, path)
+	case genericIconPackInstaller:
+		path, err := m.installedPatchPath(entry.ID, asset)
+		if err != nil {
+			return err
+		}
+		return removeKOReaderIconPack(root, path)
+	case genericFontInstaller:
+		path, err := m.installedPackagePath(entry.ID)
+		if err != nil {
+			return err
+		}
+		return removeKOReaderFont(root, entry.ID, path)
+	case genericWallpaperInstaller, genericScreensaverInstaller:
+		path, err := m.installedPackagePath(entry.ID)
+		if err != nil {
+			return err
+		}
+		return removeKOReaderImage(root, path, kind)
+	default:
+		return fmt.Errorf("unknown generic KOReader installer %q", kind)
+	}
+}
+
+func removeKOReaderImage(root, path, kind string) error {
+	directory := filepath.Join(root, "resources", kind)
+	path = filepath.Clean(path)
+	if filepath.Dir(path) != directory || !pathWithinRoot(directory, path) {
+		return fmt.Errorf("invalid tracked KOReader %s path %q", strings.TrimSuffix(kind, "s"), path)
+	}
+	if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+		return fmt.Errorf("remove KOReader %s %s: %w", strings.TrimSuffix(kind, "s"), path, err)
+	}
+	return nil
+}
+
+func (m *Manager) installedPackagePath(id string) (string, error) {
+	installed, err := m.st.ReadInstalled()
+	if err != nil {
+		return "", err
+	}
+	for _, entry := range installed {
+		if entry.ID == id {
+			return entry.InstallPath, nil
+		}
+	}
+	return "", nil
+}
+
+func (m *Manager) installedPatchPath(id, asset string) (string, error) {
+	installed, err := m.st.ReadInstalledPatchFiles()
+	if err != nil {
+		return "", err
+	}
+	for _, entry := range installed {
+		if entry.PackageID == id && entry.Asset == asset {
+			return entry.InstallPath, nil
+		}
+	}
+	return "", nil
+}
+
+func removeKOReaderFont(root, id, fontDir string) error {
+	if !validKOReaderResourceID(id) {
+		return fmt.Errorf("invalid KOReader font package %q", id)
+	}
+	if fontDir == "" {
+		var err error
+		fontDir, err = legacyKOReaderFontPath(root, id)
+		if err != nil {
+			return err
+		}
+	}
+	if fontDir != "" {
+		fontsDir := filepath.Join(root, "fonts")
+		fontDir = filepath.Clean(fontDir)
+		if filepath.Dir(fontDir) != fontsDir || !pathWithinRoot(fontsDir, fontDir) {
+			return fmt.Errorf("invalid tracked KOReader font directory %q", fontDir)
+		}
+		if err := os.RemoveAll(fontDir); err != nil {
+			return fmt.Errorf("remove KOReader font directory %s: %w", fontDir, err)
+		}
+	}
+	return removeLegacyKOReaderFontTracking(root, id)
+}
+
+func removeKOReaderPlugin(root, name string) error {
+	pluginsDir := koreaderPluginDir(root)
+	if !validKOReaderPluginName(name) {
+		return fmt.Errorf("invalid KOReader plugin name %q", name)
+	}
+	destination := filepath.Join(pluginsDir, name)
+	if filepath.Clean(filepath.Dir(destination)) != filepath.Clean(pluginsDir) {
+		return fmt.Errorf("invalid KOReader plugin path %q", destination)
+	}
+	return removeKOReaderPluginPath(destination)
+}
+
+func (m *Manager) removeTrackedKOReaderPlugin(pluginPath string) error {
+	pluginPath = filepath.Clean(pluginPath)
+	if !strings.HasSuffix(filepath.Base(pluginPath), ".koplugin") {
+		return fmt.Errorf("invalid tracked KOReader plugin path %q", pluginPath)
+	}
+	pluginDirs, err := m.koreaderPluginDirs()
+	if err != nil {
+		return err
+	}
+	for _, pluginDir := range pluginDirs {
+		if filepath.Clean(filepath.Dir(pluginPath)) != filepath.Clean(pluginDir) {
+			continue
+		}
+		return removeKOReaderPluginPath(pluginPath)
+	}
+	return fmt.Errorf("tracked KOReader plugin path is outside the plugins directories: %q", pluginPath)
+}
+
+func (m *Manager) removeResolvedKOReaderPlugin(entry *repo.CatalogEntry) error {
+	pluginDirs, err := m.koreaderPluginDirs()
+	if err != nil {
+		return err
+	}
+	trackedPath, err := m.installedPackagePath(entry.ID)
+	if err != nil {
+		return err
+	}
+	if strings.TrimSpace(trackedPath) != "" {
+		if err := validateKOReaderPluginIdentityPath(entry, pluginDirs, trackedPath); err != nil {
+			return err
+		}
+	}
+	found, err := findKOReaderPluginIdentityRoot(entry, pluginDirs)
+	if err != nil {
+		return err
+	}
+	if found == nil {
+		return nil
+	}
+	return removeKOReaderPluginPath(found.path)
+}
+
+func removeKOReaderPluginPath(path string) error {
+	info, err := os.Lstat(path)
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("inspect KOReader plugin path %s: %w", path, err)
+	}
+	if info.Mode()&os.ModeSymlink != 0 {
+		if err := os.Remove(path); err != nil {
+			return fmt.Errorf("unlink KOReader plugin %s: %w", path, err)
+		}
+		return nil
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("KOReader plugin path conflict at %s", path)
+	}
+	if err := os.RemoveAll(path); err != nil {
+		return fmt.Errorf("remove KOReader plugin %s: %w", path, err)
+	}
+	return nil
+}
+
+func removeKOReaderPatch(root, id, asset, patchPath string) error {
+	if !validKOReaderResourceID(id) {
+		return fmt.Errorf("invalid KOReader patch package %q", id)
+	}
+	asset = filepath.Base(strings.TrimSpace(asset))
+	if !filepath.IsLocal(asset) || filepath.Base(asset) != asset {
+		return fmt.Errorf("KOReader patch asset is required")
+	}
+	if patchPath == "" {
+		var err error
+		patchPath, err = legacyKOReaderPatchPath(root, id, asset)
+		if err != nil {
+			return err
+		}
+	}
+	if patchPath != "" {
+		patchesDir := koreaderPatchDir(root)
+		patchPath = filepath.Clean(patchPath)
+		if filepath.Dir(patchPath) != filepath.Clean(patchesDir) || !pathWithinRoot(patchesDir, patchPath) {
+			return fmt.Errorf("invalid tracked KOReader patch path %q", patchPath)
+		}
+		if err := os.RemoveAll(patchPath); err != nil {
+			return fmt.Errorf("remove KOReader patch %s: %w", patchPath, err)
+		}
+		if strings.HasSuffix(strings.ToLower(asset), ".lua") {
+			if err := os.Remove(patchPath + ".disabled"); err != nil && !os.IsNotExist(err) {
+				return fmt.Errorf("remove disabled KOReader patch %s: %w", patchPath, err)
+			}
+		}
+	} else {
+		for _, name := range []string{asset, asset + ".disabled"} {
+			path := filepath.Join(koreaderPatchDir(root), name)
+			if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+				return fmt.Errorf("remove KOReader patch %s: %w", path, err)
+			}
+		}
+	}
+	return removeLegacyKOReaderPatchTracking(root, id, asset)
+}
+
+func legacyKOReaderFontPath(root, id string) (string, error) {
+	tracking := filepath.Join(root, ".zenpm-fonts", filepath.Base(id))
+	return legacyTrackingValue(tracking, "font_dir")
+}
+
+func legacyKOReaderPatchPath(root, id, asset string) (string, error) {
+	for _, name := range legacyPatchTrackingNames(id, asset) {
+		tracking := filepath.Join(root, ".zenpm-patches", name)
+		for _, key := range []string{"patch_dir", "patch_file"} {
+			path, err := legacyTrackingValue(tracking, key)
+			if err != nil && !os.IsNotExist(err) {
+				return "", err
+			}
+			if path != "" {
+				return path, nil
+			}
+		}
+	}
+	return "", nil
+}
+
+func legacyPatchTrackingNames(id, asset string) []string {
+	names := []string{asset}
+	if id != "" && id != asset {
+		names = append(names, id)
+	}
+	return names
+}
+
+func removeLegacyKOReaderFontTracking(root, id string) error {
+	tracking := filepath.Join(root, ".zenpm-fonts", filepath.Base(id))
+	if err := os.Remove(tracking); err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	return removeEmptyDir(filepath.Dir(tracking))
+}
+
+func removeLegacyKOReaderPatchTracking(root, id, asset string) error {
+	trackingDir := filepath.Join(root, ".zenpm-patches")
+	for _, name := range legacyPatchTrackingNames(id, asset) {
+		if err := os.Remove(filepath.Join(trackingDir, name)); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
+	return removeEmptyDir(trackingDir)
+}
+
+func legacyTrackingValue(path, key string) (string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	prefix := key + "="
+	for _, line := range strings.Split(string(data), "\n") {
+		if strings.HasPrefix(line, prefix) {
+			return strings.TrimSpace(strings.TrimPrefix(line, prefix)), nil
+		}
+	}
+	return "", nil
+}
+
+func removeEmptyDir(path string) error {
+	if err := os.Remove(path); err != nil && !os.IsNotExist(err) && !os.IsExist(err) {
+		return err
+	}
+	return nil
+}
+
+func (m *Manager) migrateLegacyKOReaderTracking() error {
+	if m.st == nil {
+		return nil
+	}
+	root, err := m.koreaderRoot()
+	if err != nil {
+		return nil
+	}
+	if err := os.RemoveAll(filepath.Join(root, ".zenpm-plugins")); err != nil {
+		return err
+	}
+	installed, err := m.st.ReadInstalled()
+	if err != nil {
+		return err
+	}
+	for _, entry := range installed {
+		if entry.InstallPath != "" || !validKOReaderResourceID(entry.ID) {
+			continue
+		}
+		path, err := legacyKOReaderFontPath(root, entry.ID)
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		if path == "" {
+			continue
+		}
+		path = filepath.Clean(path)
+		fontsDir := filepath.Join(root, "fonts")
+		if filepath.Dir(path) != fontsDir || !pathWithinRoot(fontsDir, path) {
+			continue
+		}
+		entry.InstallPath = path
+		if err := m.st.AppendInstalled(entry); err != nil {
+			return err
+		}
+		if err := removeLegacyKOReaderFontTracking(root, entry.ID); err != nil {
+			return err
+		}
+	}
+
+	patches, err := m.st.ReadInstalledPatchFiles()
+	if err != nil {
+		return err
+	}
+	for _, entry := range patches {
+		if entry.InstallPath != "" || !validKOReaderResourceID(entry.PackageID) || !validKOReaderResourceID(entry.Asset) {
+			continue
+		}
+		path, err := legacyKOReaderPatchPath(root, entry.PackageID, entry.Asset)
+		if err != nil {
+			return err
+		}
+		if path == "" {
+			continue
+		}
+		patchesDir := koreaderPatchDir(root)
+		path = filepath.Clean(path)
+		if filepath.Dir(path) != filepath.Clean(patchesDir) || !pathWithinRoot(patchesDir, path) {
+			continue
+		}
+		entry.InstallPath = path
+		if err := m.st.AppendInstalledPatchFile(entry); err != nil {
+			return err
+		}
+		if err := removeLegacyKOReaderPatchTracking(root, entry.PackageID, entry.Asset); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func pathWithinRoot(root, path string) bool {
+	rel, err := filepath.Rel(root, path)
+	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
+}
+
+func validKOReaderResourceID(id string) bool {
+	return filepath.IsLocal(id) && filepath.Base(id) == id
+}
+
+func pluginTrackingName(entry *repo.CatalogEntry, assetName string) string {
+	name := strings.TrimSuffix(filepath.Base(assetName), ".zip")
+	if !validKOReaderPluginName(name) {
+		name = strings.TrimSpace(entry.PluginModule)
+		if name == "" {
+			name = strings.TrimSpace(entry.ID)
+		}
+		name = strings.TrimSuffix(name, ".zip")
+		if name == "" {
+			return ""
+		}
+		if !strings.HasSuffix(name, ".koplugin") {
+			name += ".koplugin"
+		}
+	}
+	return name
+}
+
+func (m *Manager) extractArchive(asset *os.File) (string, string, error) {
+	stage, err := os.MkdirTemp(m.st.TmpDir, "koreader-install-*")
+	if err != nil {
+		return "", "", fmt.Errorf("create extraction directory: %w", err)
+	}
+	if err := extractZip(asset, stage); err != nil {
+		os.RemoveAll(stage)
+		return "", "", err
+	}
+	entries, err := os.ReadDir(stage)
+	if err != nil {
+		os.RemoveAll(stage)
+		return "", "", err
+	}
+	if len(entries) == 1 && entries[0].IsDir() {
+		return stage, filepath.Join(stage, entries[0].Name()), nil
+	}
+	return stage, stage, nil
+}
+
+func extractZip(asset *os.File, destination string) error {
+	info, err := asset.Stat()
+	if err != nil {
+		return err
+	}
+	reader, err := zip.NewReader(asset, info.Size())
+	if err != nil {
+		return fmt.Errorf("read ZIP archive: %w", err)
+	}
+	for _, file := range reader.File {
+		entryName := strings.TrimPrefix(file.Name, "./")
+		if file.FileInfo().IsDir() {
+			entryName = strings.TrimSuffix(entryName, "/")
+		}
+		name, err := filepath.Localize(entryName)
+		if err != nil {
+			return fmt.Errorf("ZIP contains unsafe path %q: %w", file.Name, err)
+		}
+		path := filepath.Join(destination, name)
+		if file.FileInfo().IsDir() {
+			if err := os.MkdirAll(path, 0755); err != nil {
+				return err
+			}
+			continue
+		}
+		if file.Mode()&fs.ModeSymlink != 0 {
+			return fmt.Errorf("ZIP contains unsupported symlink %q", file.Name)
+		}
+		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+			return err
+		}
+		input, err := file.Open()
+		if err != nil {
+			return err
+		}
+		mode := file.Mode().Perm()
+		if mode == 0 {
+			mode = 0644
+		}
+		output, err := os.OpenFile(path, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, mode)
+		if err == nil {
+			_, err = io.Copy(output, input)
+			closeErr := output.Close()
+			if err == nil {
+				err = closeErr
+			}
+		}
+		input.Close()
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func replaceTree(source, destination string) error {
+	stage, err := os.MkdirTemp(filepath.Dir(destination), ".zenpm-install-*")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(stage)
+	// PocketBook's storage mount does not support changing Unix mode bits.
+	if err := chmodInstallStage(stage, 0755); err != nil && !errors.Is(err, fs.ErrPermission) {
+		return err
+	}
+	backup := stage + ".backup"
+
+	if err := copyTree(source, stage); err != nil {
+		return err
+	}
+
+	hadDestination := false
+	if err := os.Rename(destination, backup); err != nil {
+		if !os.IsNotExist(err) {
+			return err
+		}
+	} else {
+		hadDestination = true
+	}
+	if err := os.Rename(stage, destination); err != nil {
+		if hadDestination {
+			if restoreErr := os.Rename(backup, destination); restoreErr != nil {
+				return fmt.Errorf("replace tree: %v; restore previous tree: %w", err, restoreErr)
+			}
+		}
+		return err
+	}
+	_ = os.RemoveAll(backup)
+	return nil
+}
+
+func copyTree(source, destination string) error {
+	return filepath.WalkDir(source, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+
+		rel, err := filepath.Rel(source, path)
+		if err != nil {
+			return err
+		}
+
+		target := filepath.Join(destination, rel)
+
+		if entry.IsDir() {
+			return os.MkdirAll(target, 0755)
+		}
+
+		info, err := entry.Info()
+		if err != nil {
+			return err
+		}
+
+		input, err := os.Open(path)
+		if err != nil {
+			return err
+		}
+		defer input.Close()
+
+		output, err := os.OpenFile(
+			target,
+			os.O_CREATE|os.O_TRUNC|os.O_WRONLY,
+			info.Mode().Perm(),
+		)
+		if err != nil {
+			return err
+		}
+
+		_, copyErr := io.Copy(output, input)
+		closeErr := output.Close()
+
+		if copyErr != nil {
+			return copyErr
+		}
+
+		return closeErr
+	})
+}

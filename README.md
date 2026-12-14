@@ -1,290 +1,315 @@
-# ZenPM Default Package Repository
+# ZenPM
 
-[Add to ZenPM](zenpm://add-repo?name=ZenLabs%20Repo&url=https://r.m-l.cc/https://xzenlabs.github.io/repo/)
+**A package manager for jailbroken Kindles and KOReader.** Browse trusted
+package repositories and install, update, reinstall, or remove packages from
+one interface.
 
-## Requirements for automatic inclusion
+![ZenPM banner](docs/images/zen_banner_zenpm.png)
 
-KOReader plugins, user patches, and ZenOS icon packs are discovered from GitHub every hour.
-To get a new package added automatically, meet **all the common requirements**
-and the **plugin, patch, or icon pack requirements** below. No pull request to this repo is
-needed for automatic discovery. Other package types are outside this process.
+[Website](https://zen-labs.org/zen-pm) · [Releases](https://github.com/xZenLabs/zen-pm/releases) · [Installation guide](docs/installation.md) · [Discord](https://discord.gg/Tv2PhrCPQ8)
 
-### Common requirements
+ZenPM is available as a standalone Kindle app and as a KOReader plugin. The
+same package model supports KOReader on Kindle, Kobo, Android, Linux, and
+macOS.
 
-- **Public GitHub repository.** Plugins and patches require at least 5 stars;
-  repositories tagged `zen-icon-pack` have no star minimum. Forks are eligible too.
-- **Not archived.**
-- **Recent activity:** the scraper rejects repositories whose GitHub
-  `pushed_at` timestamp is more than 730 whole days old. It does not reject a
-  repository if that timestamp is missing or cannot be parsed.
-- **Not a duplicate:** the repository must not already be cataloged, its
-  generated package ID must not already be taken, and its normalized
-  owner/repository identity must not match an existing package. Package IDs
-  are derived from repository names, so a name collision can prevent addition
-  even when the repositories have different owners. Icon packs receive a numeric
-  suffix when their generated ID is already taken, allowing a converted pack
-  to coexist with its original plugin.
+## What it does
 
-### Plugin requirements
+ZenPM brings package discovery and lifecycle management to e-readers:
 
-Your repository must match **at least one** of these discovery signals:
+| Capability | What you can do |
+| --- | --- |
+| Browse packages | Explore featured packages, categories, and individual sources. |
+| Search and inspect | Search the available catalog and open package details before acting. |
+| Manage installs | Install, update, reinstall, or remove packages. |
+| Track your setup | See installed packages and available updates in one place. |
+| Manage sources | Review the built-in repositories or add your own compatible repository. |
+| Queue changes | In the KOReader plugin, review several install, update, or removal actions before confirming them. |
+| Work safely | Operations are serialized and performed by a local daemon bound only to the device. |
 
-- Its **repository name contains `koplugin`**, such as `example.koplugin`.
-- Its **GitHub topics include `koplugin`, `koreader-plugin`, or
-  `koreader-plugins`**.
+On Kindle, ZenPM has a native WAF interface. In KOReader, ZenPM appears in the
+KOReader menu and keeps its managed backend and state in KOReader's settings
+directory.
 
-A `.koplugin` folder inside a larger repository does **not** qualify by itself.
+The KOReader **Icon Packs** category lists ZenOS packs. Open a package's
+**Icon Packs** tab to install or remove each release ZIP independently. After
+installation, ZenPM offers to use an installed pack, enables Custom Icons,
+saves your selection, and prompts you to restart KOReader. Packs install under
+`koreader/icons/zen/<pack-id>/`.
 
-Repository name and topic checks are case-insensitive for plugins and patches.
+## ZenPM in action
 
-Plugin discovery skips repositories tagged `koreader-user-patch` or whose
-name contains `KOReader.patches`; those go through patch discovery instead.
+<p align="center">
+  <img src="docs/images/zenpm_featured.png" alt="ZenPM featured packages" width="31%">
+  <img src="docs/images/zenpm_categories.png" alt="ZenPM package categories" width="31%">
+  <img src="docs/images/zenpm_details.png" alt="ZenPM package details" width="31%">
+</p>
+<p align="center">
+  <img src="docs/images/zenpm_version.png" alt="ZenPM version information" width="31%">
+  <img src="docs/images/zenpm_source.png" alt="ZenPM package source" width="31%">
+  <img src="docs/images/zenpm_discover.png" alt="ZenPM package discover" width="31%">
+</p>
+<p align="center">
+  <img src="docs/images/zenpm_installed.png" alt="ZenPM installed packages" width="31%">
+  <img src="docs/images/zenpm_queue.png" alt="ZenPM package queue" width="31%">
+  <img src="docs/images/zenpm_kindle.png" alt="ZenPM Kindle app" width="31%">
+</p>
 
-**A GitHub release is not required.** The scraper uses ZIP assets from the
-newest stable release when available; otherwise it uses the default-branch
-source ZIP. Authors must still provide a layout that ZenPM can install;
-catalog discovery does not validate the plugin's archive layout or functionality.
+## Install
 
-### User patch requirements
+If you have ZenOS, install ZenPM from **Extras > Install ZenPM**.
 
-Your repository must match **at least one** of these discovery signals:
+Otherwise:
 
-- Its **GitHub topics include `koreader-user-patch`**.
-- Its **repository name contains `KOReader.patches`**.
+Download files from the [latest release](https://github.com/xZenLabs/zen-pm/releases).
+Use files from the same release. Beta releases are prereleases; enable **Beta
+updates** in ZenPM only if you want in-app beta updates.
 
-It must also contain at least one file on the default branch whose filename
-**starts with a digit and ends with `.lua`**, such as `2-example.lua`.
-Subdirectories are scanned. Matching Lua files are installed directly, so
-no release or ZIP is required.
+### Kindle standalone
 
-Patch discovery rejects repositories containing a directory ending in
-`.koplugin`; mixed plugin/patch repositories are not supported by that scanner.
+This option requires a Kindle jailbreak that provides root access. It also
+needs a script launcher such as KUAL. Do not install the standalone package on
+any setup without root access.
 
-### ZenOS icon pack requirements
+> [!WARNING]
+> As with KindleForge, using ZenPM Kindle Standalone on WinterBreak, SpringBreak, Sanctuary, or
+> similar devices—anything with a `JAILBREAK` booklet—is strongly discouraged
+> to prevent future conflicts and other issues with KPM. This will be resolved
+> in a future update.
 
-- Add the **`zen-icon-pack` GitHub topic** to your repository. This topic
-  classifies the package as **Icon Packs** (`category=iconpacks`), including
-  repositories whose names contain `koplugin`.
-- Publish a **stable GitHub release with at least one uploaded `.zip` asset**.
-  Each ZIP is listed separately for installation, like individual user patches.
-  Source-code archives are not used for icon packs.
-  Packs without a stable release ZIP are excluded from the catalog; an existing
-  scraped entry is removed when a successful refresh confirms it has none.
-- Each ZIP must contain one `<pack-id>/` folder with a schema version 1
-  `pack.json` whose `id` matches the folder, and root-level SVG or PNG icons.
-  ZenPM validates the pack before installing it under
-  `koreader/icons/zen/<pack-id>/`. Restart KOReader and select the pack in ZenOS.
-- Set `color` in each ZIP's `pack.json` to the boolean `true` for color icons
-  or `false` for monochrome icons. The scraper copies it to `assets.N.color`
-  in `.meta` and each asset's `color` field in the manifest and `versions.json`.
-  Missing or invalid flags remain unspecified; filenames are not used to infer color.
-  Results are cached in `.meta` as `icon_pack_colors`, keyed by download URL and
-  asset digest (or GitHub's asset update timestamp), so unchanged ZIPs are not downloaded again.
+Most of the Kindle standalone frontend is based on work from the
+[KindleForge project](https://github.com/KindleTweaks/KindleForge).
 
-### Exceptions and scan results
+1. Download ZenPM-kindle-standalone-<version>.zip.
+2. Extract it to the Kindle USB-storage root (/mnt/us). It creates
+   documents/ZenPM.sh and ZenPM/.
+3. Safely eject the Kindle and run documents/ZenPM.sh from KUAL or another
+   script launcher.
+4. Open ZenPM from the Kindle launcher.
 
-ZenFM (`xzenlabs/zen-fm`) and ZenPM (`xzenlabs/zen-pm`) are explicitly listed in
-`EXTRA_PLUGIN_REPOS` in [scrape_koplugins.py](.github/scripts/scrape_koplugins.py).
-They bypass the star minimum and plugin name/topic requirement. The other
-eligibility checks still apply.
+To launch it again from an SSH session:
 
-These rules govern **new additions**. Already scraped packages continue to be
-refreshed without rechecking the star or inactivity threshold; blacklisted
-repositories are excluded from refreshes too. GitHub API failures or rate
-limits can delay discovery or addition, even when a repository qualifies.
+~~~sh
+lipc-set-prop com.lab126.appmgrd start app://com.zenpm.waf
+~~~
 
-## Key Generation
+### KOReader plugin
 
-Generate an ed25519 key pair:
+1. Download the ZenPM KOReader ZIP that matches your device.
+2. Extract it. The result must be a folder named zenpm.koplugin, not a ZIP
+   inside another zenpm.koplugin folder.
+3. Copy that folder into KOReader's plugins/ directory.
+4. Restart KOReader and open **ZenPM** from the KOReader menu.
 
-```sh
-openssl genpkey -algorithm ed25519 -out zenpm-key
-openssl pkey -in zenpm-key -pubout -out zenpm-key.pub
-```
+The plugin selects and manages its bundled backend automatically. Its files
+live under KOReader's settings directory in ZenPM/, so they survive plugin
+updates.
 
-- `zenpm-key` — private key (keep secret, add to `.gitignore`)
-- `zenpm-key.pub` — public key (commit to repo, distributed with ZenPM)
+| Device or runtime | Download |
+| --- | --- |
+| KOReader on a 32-bit Kindle or Kobo | ZenPM-koreader-ereader-<version>.zip |
+| KOReader on ARM64 Kobo, including (some) Kobo Libra Colour | ZenPM-koreader-linux-<version>.zip |
+| KOReader on Android | ZenPM-koreader-android-<version>.zip and ZenPM-android-<version>.apk |
+| KOReader on macOS | ZenPM-koreader-macos-<version>.zip |
+| KOReader on Linux desktop | ZenPM-koreader-linux-<version>.zip |
 
-Add the private key as a GitHub Actions secret named `ZENPM_PRIVATE_KEY` so the deploy workflow can sign `manifest.json` automatically:
+Android needs both the companion APK and the KOReader plugin: Android does not
+allow the plugin to run its bundled backend directly. Install the APK with
+Android's package installer (or adb install -r), then install the plugin and
+grant the requested storage access when KOReader starts it.
 
-```sh
-gh secret set ZENPM_PRIVATE_KEY --body "$(cat zenpm-key)"
-```
+The e-reader ZIP includes both ARM hard-float and soft-float backends. If you
+need to identify a device:
 
-The signing is handled automatically on every push to `main` — no manual re-signing needed.
+~~~sh
+if [ "$(uname -m)" = aarch64 ] || [ "$(uname -m)" = arm64 ]; then
+  echo arm64
+elif [ -f /lib/ld-linux-armhf.so.3 ]; then
+  echo hf
+else
+  echo sf
+fi
+~~~
 
-## Signature Verification
+Use the Linux ZIP when the result is arm64; use the e-reader ZIP for either
+32-bit ABI.
 
-All package manifests in this repository are signed with an ed25519 key. Verify `manifest.json` with the public key below:
+## Use ZenPM
 
-```
------BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAsWdhAiVzFSIr8yYgFRHWWwAp2NAh/WKXMqaOkYXVN3k=
------END PUBLIC KEY-----
-```
+Start by letting ZenPM refresh its sources. The user interface then gives you:
 
-**Verification command:**
-```sh
-openssl pkeyutl -verify -pubin -inkey zenpm-key.pub -in manifest.json -rawin -sigfile manifest.json.sig
-```
+- **Featured** for highlighted packages.
+- **Categories** and **Search** to find packages.
+- **Changes** in KOReader for up to 40 packages. Actionable installed updates
+  appear first, followed by uninstalled packages published in the last 14
+  days. If that window is empty, it falls back to the most recently published
+  uninstalled packages.
+- **Sources** to inspect repositories and add compatible ones.
+- **Installed** to see what is present and update it.
+- **Package details** to review package metadata, assets, and the available
+  action.
+- **Queue** in KOReader to stage multiple changes and confirm them together.
 
-**Manual re-signing (if needed):**
+Select a package to install it. For an installed package, choose **Update**,
+**Reinstall**, or **Remove** as appropriate. ZenPM resolves the compatible
+asset before it runs the operation. The KOReader plugin also offers automatic
+update checks, a beta-update switch, an installable-package filter, and an
+installed-plugin scan. When ZenOS is installed, newly installed KOReader
+plugins with a launchable menu are added to its Launcher after restart. Existing
+or scan-discovered plugins and ordinary package updates are left unchanged.
 
-```sh
-openssl pkeyutl -sign -inkey zenpm-key -in manifest.json -rawin -out manifest.json.sig
-```
+### Command line
 
-**Files:**
-- `manifest.json` — package manifest
-- `manifest.json.sig` — ed25519 signature of the manifest
-- `zenpm-key.pub` — public key distributed with ZenPM
+The zenpm binary can also be used through SSH, an on-device terminal, or the
+terminal that launches the KOReader emulator.
+The `zpm` alias is also available and accepts the same commands.
 
+~~~sh
+# Check the device and inspect logs.
+zenpm doctor
+zenpm logs --tail 200
 
-Default package repository for [xZenLabs/zen-pm](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm) — the package manager for jailbroken Kindle and Kobo devices.
-
-## How to use
-
-Add this repo to your ZenPM instance:
-
-```sh
-zenpm repo add default https://r.m-l.cc/https://xzenlabs.github.io/repo/
+# Manage repositories. Refresh after changing them.
+zenpm repo list
+zenpm repo add my-repo https://example.com/my-repo/
 zenpm repo refresh
-```
+zenpm repo remove my-repo
 
-Or via the ZenPM Sources page: enter the URL `https://r.m-l.cc/https://xzenlabs.github.io/repo/`.
+# Browse the refreshed catalog.
+zenpm list
+zenpm list koreader
+zenpm list installed
+zenpm info <package-id>
 
-## Local development
+# Change packages.
+zenpm install <package-id>
+zenpm uninstall <package-id> [patch-file]
+zenpm update
+zenpm update <package-id>
+~~~
+OR using `zpm` command
+~~~sh
+# All the same commands for zenpm work
+zpm doctor
+zpm list
+~~~
 
-Serve the repository, including `manifest.json` and its relative package files,
-with Python's standard library:
+The first launch seeds the ZenLabs repository. In the KOReader plugin on a
+compatible Kindle, **Show Kindle Scriptlets** adds KindleForge as an opt-in
+source. User-added repositories are refreshed from their URL and assigned
+trust automatically.
 
-```sh
-python3 .github/scripts/dev.py
-```
+ReaderBackdrop is an opt-in source: it is not added on new installs, and updates
+remove the copy that older versions added automatically. Opening **Wallpapers**
+or **Screensavers** without an image source offers to add ReaderBackdrop or a
+custom repository, and ReaderBackdrop can be removed again from **Sources**.
+Scroll past the bottom to load another page; searching within Wallpapers or
+Screensavers also searches ReaderBackdrop. Wallpapers use its `zen-wallpaper`
+tag. In Screensavers, **Tags** lists ReaderBackdrop's tags, most used first or
+by name, and **Collections** opens its collections, most liked first, most
+followed first or newest first; both can be searched.
 
-The manifest is then available at `http://localhost:8000/manifest.json`.
+### Updates and removal
 
-## Packages
+On Kindle, use **Update** from ZenPM's three-dot system menu. It checks the
+release metadata, validates the selected download, replaces the payload, and
+keeps persistent settings. The equivalent manual command is:
 
-| Package | Version | Platform | Dependencies |
-|---|---|---|---|
-| KUAL | 2.7.37 | Kindle | — |
-| Zen Reader | 1.0.0 | Kindle | kual |
-| NickelMenu | 0.6.0 | Kobo | — |
-| ZenPM (Kobo Launcher) | 0.1.0 | Kobo | nickelmenu |
-| KOReader (Kobo) | 2026.03.0 | Kobo | ZenPM-kobo |
+~~~sh
+sh /mnt/us/ZenPM/update.sh
+~~~
 
-## Repository format
+To remove the Kindle standalone installation, call POST /uninstall on the
+local daemon. Add ?remove_settings=true only when you also want to delete
+/mnt/us/.ZenPM/.
 
-This repo follows the [ZenPM repository format](https://r.m-l.cc/https://github.com/xZenLabs/zen-pm#repository-format) (schema v1).
+## Troubleshooting and data
 
-- `manifest.json` — package catalog with all metadata (machine-readable)
-- `packages/<platform>/<id>/versions.json` — generated version-picker data for one package
-- `packages/<platform>/<id>/scripts/install.sh` — install script
-- `packages/<platform>/<id>/scripts/uninstall.sh` — uninstall script
-- `packages/<platform>/<id>/assets/` — optional icon (`icon.png`) and featured image (`featured.png`)
+To report a bug from the app, open the three-dot menu and select **Report a
+Bug**. This will include all the necessary information to help quickly solve your issue by uploading the ZenPM logs. You can also ask the community in [Discord](https://discord.gg/Tv2PhrCPQ8).
 
-### Package fields
+Run zenpm doctor first: it reports the active platform, state home, cache,
+database, log, and relevant device prerequisites.
 
-Each package metadata file must include a `category` set to one of:
+| Installation | Log location |
+| --- | --- |
+| Kindle standalone | /mnt/us/ZenPM/ZenPM.log |
+| KOReader plugin | KOReader settings directory / ZenPM / ZenPM.log |
+| Kobo standalone | /mnt/onboard/.adds/ZenPM/ZenPM.log |
+| Host development | ~/.zenpm/ZenPM.log |
 
-- `utility`
-- `games`
-- `productivity`
-- `reference`
-- `media`
-- `theme`
-- `patches`
-- `fonts`
-- `wallpapers`
-- `screensavers`
-- `iconpacks`
+For Kindle, live-tail the log with:
 
-### Plain KOReader images
+~~~sh
+tail -f /mnt/us/ZenPM/ZenPM.log
+~~~
 
-Add each wallpaper under `packages/koreader/wallpapers/<slug>/` as a `.jpg`
-file, or each screensaver under `packages/koreader/screensavers/<slug>/` as a
-`.png` or `.jpg` file. Each image directory also needs a `.meta` file; copy the
-template from the category's README. Images are hosted and installed directly,
-without wrapping them in a ZIP archive.
+Persistent repositories, installed-package records, and the merged catalog are
+stored in a SQLite database outside the Kindle/Kobo payload directory, so they
+survive application updates. KOReader uses its own database inside its ZenPM
+settings directory.
 
-### Optional package fields
+## Repository authors
 
-Each package in `manifest.json` may include:
+ZenPM accepts two static repository formats and detects them automatically:
 
-| Field | Type | Description |
-|---|---|---|
-| `icon_url` | string | Path to package icon (e.g. `packages/<id>/assets/icon.png`) |
-| `featured_image` | string | Path to a larger preview/featured image (e.g. `packages/<id>/assets/featured.png`) |
-| `featured` | boolean | Marks a package for the featured section. |
-| `featured_order` | non-negative integer | Display priority within featured packages; lower values appear first. Requires `featured=true`. |
-| `updated_at` | string | Timestamp when ZenPM's scraper last refreshed the package, in UTC ISO 8601 format. |
-| `published_at` | string | Timestamp of the upstream package's most recent GitHub release, in UTC ISO 8601 format. |
-| `readme_url` | string | Path to the cached package README. |
-| `readme_hash` | string | Git blob SHA of the cached README; changes when its source README changes. |
-| `release_notes_url` | string | Path to the cached notes for the package's five latest stable releases. |
-| `release_notes_hash` | string | SHA-256 hash of the cached stable release notes; changes when their source content changes. |
-| `prerelease_version` | string | Version of the package's newest non-alpha prerelease. |
-| `prerelease_published_at` | string | Publication timestamp of the package's newest non-alpha prerelease, in UTC ISO 8601 format. |
-| `alpha_version` | string | Version of ZenOS's newest alpha prerelease. |
-| `alpha_published_at` | string | Publication timestamp of ZenOS's newest alpha prerelease, in UTC ISO 8601 format. |
-| `prerelease_notes_url` | string | Path to the cached notes for the package's five latest non-alpha prereleases. |
-| `prerelease_notes_hash` | string | SHA-256 hash of the cached prerelease notes; changes when their source content changes. |
-| `versions_url` | string | Path to the package's generated `versions.json`. The file contains up to 100 cached, non-draft GitHub releases with uploaded ZIP assets or source-code ZIP fallbacks. |
-| `conflicts` | array of strings | Package IDs that must not be installed together. |
-| `incompatible_platforms` | array of strings | Platforms on which a package cannot be installed. |
+- ZenPM native: manifest.json at the repository root.
+- KindleForge compatibility: registry.json at the repository root.
 
-Each `versions.json` has a top-level `releases` array. Release entries use the
-same `tag_name`, `name`, `prerelease`, and `assets` fields returned by ZenPM's
-existing package-releases endpoint.
+A native repository is ordinary static hosting. It describes package metadata
+in manifest.json and points to package install and uninstall scripts. Host it
+on GitHub Pages, raw GitHub, or any HTTPS static host, then users can add the
+repository from **Sources** or with zenpm repo add.
 
-Install and uninstall behavior is handled by the client unless a platform-specific package declares script URLs.
+Use HTTPS. ZenPM can verify a manifest.json.sig Ed25519 signature and labels
+unsigned or plain-HTTP repositories accordingly. See the
+[repository-index contract](docs/architecture/repository-index.md) and the
+[local API reference](docs/api/openapi.yaml) for the complete schema and API.
 
-These fields are optional. Release history may be empty when no downloadable
-archive is available.
+## Build and develop
 
-## Hosting
+Building requires Go 1.26.12+. The 32-bit ARM e-reader binaries use a
+separately bootstrapped, patched Go 1.26.12 toolchain for old-kernel
+compatibility. Builds use the SemVer version already in
+`VERSION` and overwrite the prior `dist/` artifacts. Update `VERSION` and
+`frontend/koreader/zenpm.koplugin/_meta.lua` together only when preparing a new
+release, then run:
 
-This repository is hosted via **GitHub Pages** at:
+~~~sh
+./build.sh
+~~~
 
-```
-https://r.m-l.cc/https://xzenlabs.github.io/repo/
-```
+Build artifacts are written to dist/. For local CLI and frontend development:
 
-All files are served as static content — no server-side logic required. ZenPM clients fetch `manifest.json` and resolve package scripts relative to this base URL.
+~~~sh
+go build -o zenpm ./cmd/zenpm
+export ZENPM_HOME="$PWD/.zenpm-dev"
+export ZENPM_PLATFORM=host
+./zenpm serve --port 18765
+~~~
 
-## Contributing
+Use a separate emulator state while testing package changes:
 
-### KOReader plugins, patches, and ZenOS icon packs
+~~~sh
+export ZENPM_HOME="$PWD/.zenpm-emulator"
+export ZENPM_PLATFORM=host
+ZENPM_DRY_RUN=1 ./zenpm install <script-backed-package-id>
+~~~
 
-See [Requirements for automatic inclusion](#requirements-for-automatic-inclusion)
-for the exact rules for getting a new KOReader plugin, patch, or icon pack added.
+Dry-run skips shell package scripts. Generic KOReader plugin installs run
+in-process, so point ZENPM_KOREADER_ROOT at a disposable KOReader profile
+before testing them.
 
-During each scan, the
-repository README, the five latest stable and non-alpha prerelease notes, and up
-to 100 installable releases are cached in the repository metadata.
-`generate-manifest.sh` writes each release list to the package's `versions.json`
-and keeps only its `versions_url` in the catalog. Documentation content hashes
-are included in the manifest, allowing clients to refresh only when the
-corresponding content changes. Cached releases let clients populate their
-version pickers without calling the GitHub API. When a release has no uploaded
-ZIP asset, its automatically generated GitHub source-code ZIP is cached instead.
+## Safety
 
-When an upstream repository is renamed or transferred, the next scan follows
-GitHub's redirect and updates the package's `source` and download URLs. The
-display `name` follows too, unless it was set by hand (it differs from the name
-the scraper derives from the repository name). The package `id` and directory
-never change, because ZenPM tracks installed packages by ID.
+- KOReader connects to the daemon through a local Unix-domain socket, except
+  on Android, where the separately installed companion uses a loopback-only
+  HTTP listener. Neither is exposed on the network.
+- Package scripts execute on the device; review the source and package details
+  before installing software from an unfamiliar repository.
+- Do not run package installs without dry-run on a non-Kindle/Kobo host.
 
-### Refreshing KOReader packages locally
+## License and contribution
 
-Run both scrapers with a GitHub token, then regenerate the manifest:
-
-```sh
-GITHUB_TOKEN=your_github_token python3 .github/scripts/scrape_koplugins.py
-GITHUB_TOKEN=your_github_token python3 .github/scripts/scrape_kopatches.py
-sh generate-manifest.sh
-```
-
-The token avoids GitHub's unauthenticated API limit and is required for a full
-README cache refresh. GitHub Pages signs the generated manifest during deploy.
+ZenPM is released under the repository's [GPL-3.0 license](LICENSE). Read
+[CONTRIBUTING.md](CONTRIBUTING.md) before opening a change, and use
+[GitHub Issues](https://github.com/xZenLabs/zen-pm/issues) for bugs or ideas.

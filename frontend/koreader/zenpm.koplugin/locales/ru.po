@@ -1,0 +1,1051 @@
+# ZenPM translations
+# Locale: ru
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "\nABI: "
+msgstr "\nЭБИ: "
+
+msgid " did not complete.\n\nCheck the debug log for details."
+msgstr " не завершился.\n\nПодробности проверьте в журнале отладки."
+
+msgid " is available. Update now?"
+msgstr " доступен. Обновить сейчас?"
+
+msgid " returned HTTP "
+msgstr " вернул HTTP "
+
+msgid " successfully."
+msgstr " успешно."
+
+msgid " successfully.\n\nRemove plugin settings?"
+msgstr " успешно.\n\nУдалить настройки плагина?"
+
+msgid " successfully.\n\nRestart KOReader to apply the change."
+msgstr " успешно.\n\nПерезапустите KOReader, чтобы применить изменения."
+
+msgid " successfully.\n\nRestart KOReader to load the plugin."
+msgstr " успешно.\n\nПерезапустите KOReader, чтобы загрузить плагин."
+
+msgid " was copied to the Kindle homepage."
+msgstr " был скопирован на домашнюю страницу Kindle."
+
+msgid "%d days ago"
+msgstr "%d дней назад"
+
+msgid "%d packages queued"
+msgstr "Пакеты %d поставлены в очередь"
+
+msgid "%s conflicts with %s. They should not be used together. Install anyway?"
+msgstr "%s конфликтует с %s. Их не следует использовать вместе. Все равно установить?"
+
+msgid "(installed)"
+msgstr "(установлен)"
+
+msgid ".\n\nRestart KOReader to use the new version."
+msgstr ".\n\nПерезапустите KOReader, чтобы использовать новую версию."
+
+msgid "... Please wait."
+msgstr "... Пожалуйста, подождите."
+
+msgid "1 package queued"
+msgstr "1 пакет в очереди"
+
+msgid "[Image: %s]"
+msgstr "[Изображение: %s]"
+
+msgid "[Image]"
+msgstr "[Изображение]"
+
+msgid "A short summary of what went wrong"
+msgstr "Краткое описание того, что пошло не так"
+
+msgid "About"
+msgstr "О программе"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Add Source"
+msgstr "Добавить источник"
+
+msgid "Added to Queue"
+msgstr "Добавлено в очередь"
+
+msgid "Advanced"
+msgstr "Передовой"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "Allow updates"
+msgstr "Разрешить обновления"
+
+msgid "Always ignore"
+msgstr "Всегда игнорировать"
+
+msgid "Always manually pick version"
+msgstr "Всегда выбирать версию вручную"
+
+msgid "Another operation is in progress. Please wait."
+msgstr "Другая операция уже выполняется. Подождите."
+
+msgid "Are you sure you want to clear the queue?"
+msgstr "Вы уверены, что хотите очистить очередь?"
+
+msgid "Are you sure you want to perform all queued actions?"
+msgstr "Вы уверены, что хотите выполнить все действия в очереди?"
+
+msgid "Are you sure you want to remove "
+msgstr "Вы уверены, что хотите удалить "
+
+msgid "Ascending"
+msgstr "восходящий"
+
+msgid "Author: Anthony Gress (ZenLabs)"
+msgstr "Автор: Anthony Gress (ZenLabs)"
+
+msgid "Beta updates"
+msgstr "Бета-обновления"
+
+msgid "Brief description of the bug"
+msgstr "Краткое описание ошибки"
+
+msgid "Bug description (optional)"
+msgstr "Описание ошибки (необязательно)"
+
+msgid "Bug report submitted!"
+msgstr "Отчет об ошибке отправлен!"
+
+msgid "Bug report title"
+msgstr "Название отчета об ошибке"
+
+msgid "By "
+msgstr "Автор: "
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Category not found."
+msgstr "Категория не найдена."
+
+msgid "Change version"
+msgstr "Изменить версию"
+
+msgid "Changes"
+msgstr "Изменения"
+
+msgid "Check the debug log for details."
+msgstr "Подробности проверьте в журнале отладки."
+
+msgid "Checking for update..."
+msgstr "Проверяем наличие обновлений..."
+
+msgid "Choose a build for "
+msgstr "Выберите сборку для "
+
+msgid "Choose a patch for "
+msgstr "Выберите патч для "
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Companion update failed to start: "
+msgstr "Не удалось запустить обновление Companion: "
+
+msgid "Confirm"
+msgstr "Подтверждать"
+
+msgid "connect: "
+msgstr "соединять: "
+
+msgid "Continue"
+msgstr "Продолжать"
+
+msgid "Continue?"
+msgstr "Продолжать?"
+
+msgid "Copying ZenPM to Kindle homepage..."
+msgstr "Копирование ZenPM на домашнюю страницу Kindle..."
+
+msgid "Could not "
+msgstr "Не мог "
+
+msgid "Could not add source: "
+msgstr "Не удалось добавить источник: "
+
+msgid "Could not back up the existing Kindle homepage script: "
+msgstr "Не удалось создать резервную копию существующего сценария домашней страницы Kindle: "
+
+msgid "Could not back up the existing standalone ZenPM installation: "
+msgstr "Не удалось создать резервную копию существующей автономной установки ZenPM: "
+
+msgid "Could not connect to "
+msgstr "Не удалось подключиться к "
+
+msgid "Could not connect to GitHub: "
+msgstr "Не удалось подключиться к GitHub: "
+
+msgid "Could not connect to GitHub: HTTPS support is unavailable in this KOReader build."
+msgstr "Не удалось подключиться к GitHub: поддержка HTTPS недоступна в этой сборке KOReader."
+
+msgid "Could not create ZenPM directory: "
+msgstr "Не удалось создать каталог ZenPM: "
+
+msgid "Could not create ZenPM settings directory: "
+msgstr "Не удалось создать каталог настроек ZenPM: "
+
+msgid "Could not detect repo format."
+msgstr "Не удалось определить формат репозитория."
+
+msgid "Could not determine which build to install: "
+msgstr "Не удалось определить, какую сборку установить: "
+
+msgid "Could not find KOReader's plugins directory."
+msgstr "Не удалось найти каталог плагинов KOReader."
+
+msgid "Could not install bundled ZenPM backend to: "
+msgstr "Не удалось установить встроенный бэкэнд ZenPM в: "
+
+msgid "Could not install the Kindle homepage script: rename failed: %s; copy failed: %s"
+msgstr "Не удалось установить сценарий домашней страницы Kindle: ошибка переименования: %s; копирование не удалось: %s"
+
+msgid "Could not install the standalone ZenPM payload: "
+msgstr "Не удалось установить автономную полезную нагрузку ZenPM: "
+
+msgid "Could not install the updated ZenPM plugin."
+msgstr "Не удалось установить обновленный плагин ZenPM."
+
+msgid "Could not install the ZenPM command-line wrapper."
+msgstr "Не удалось установить оболочку командной строки ZenPM."
+
+msgid "Could not load available versions: "
+msgstr "Не удалось загрузить доступные версии: "
+
+msgid "Could not move the old ZenPM plugin."
+msgstr "Не удалось переместить старый плагин ZenPM."
+
+msgid "Could not open standalone archive."
+msgstr "Не удалось открыть автономный архив."
+
+msgid "Could not open update archive."
+msgstr "Не удалось открыть архив обновлений."
+
+msgid "Could not prepare the Kindle USB storage."
+msgstr "Не удалось подготовить USB-накопитель Kindle."
+
+msgid "Could not prepare the standalone installation directory."
+msgstr "Не удалось подготовить каталог для автономной установки."
+
+msgid "Could not prepare the update directory."
+msgstr "Не удалось подготовить каталог обновления."
+
+msgid "Could not read GitHub release information."
+msgstr "Не удалось прочитать информацию о выпуске GitHub."
+
+msgid "Could not read log: "
+msgstr "Не удалось прочитать журнал: "
+
+msgid "Could not remove patch: "
+msgstr "Не удалось удалить патч: "
+
+msgid "Could not remove source: "
+msgstr "Не удалось удалить источник: "
+
+msgid "Could not resolve patch file."
+msgstr "Не удалось разрешить файл исправления."
+
+msgid "Could not resolve plugin name."
+msgstr "Не удалось разрешить имя плагина."
+
+msgid "Could not unpack standalone archive."
+msgstr "Не удалось распаковать отдельный архив."
+
+msgid "Could not unpack update archive."
+msgstr "Не удалось распаковать архив обновлений."
+
+msgid "Could not update the package preference: "
+msgstr "Не удалось обновить настройки пакета: "
+
+msgid "Could not verify the update download."
+msgstr "Не удалось проверить загрузку обновления."
+
+msgid "Debug"
+msgstr "Отладка"
+
+msgid "Descending"
+msgstr "По убыванию"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Detected ABI: "
+msgstr "Обнаруженный ABI: "
+
+msgid "Detecting repo..."
+msgstr "Определение репозитория..."
+
+msgid "Disable"
+msgstr "Запрещать"
+
+msgid "disable"
+msgstr "запрещать"
+
+msgid "Discover"
+msgstr "Обнаружить"
+
+msgid "downgrade"
+msgstr "понизить рейтинг"
+
+msgid "Downgrade"
+msgstr "Понизить версию"
+
+msgid "downgraded"
+msgstr "понижен в рейтинге"
+
+msgid "Downgrading"
+msgstr "Понижение"
+
+msgid "Download and copy the latest standalone ZenPM release to the Kindle homepage? This adds a ZenPM scriptlet (book) to the Kindle Home/Library"
+msgstr "Загрузить и скопировать последнюю версию ZenPM на домашнюю страницу Kindle? Это добавит скриптлет (книгу) ZenPM в домашнюю страницу/библиотеку Kindle."
+
+msgid "download failed"
+msgstr "загрузка не удалась"
+
+msgid "Download failed with HTTP "
+msgstr "Загрузка не удалась по HTTP "
+
+msgid "Download support is unavailable in this KOReader build."
+msgstr "Поддержка загрузки недоступна в этой сборке KOReader."
+
+msgid "Download this asset: "
+msgstr "Загрузите этот ресурс: "
+
+msgid "Downloaded update checksum did not match."
+msgstr "Контрольная сумма загруженного обновления не совпадает."
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "enable"
+msgstr "давать возможность"
+
+msgid "Enable"
+msgstr "Давать возможность"
+
+msgid "Enter your GitHub username to be tagged in the issue"
+msgstr "Введите свое имя пользователя GitHub, чтобы вас отметили в задаче."
+
+msgid "Error code: "
+msgstr "Код ошибки: "
+
+msgid "Failed to load package: "
+msgstr "Не удалось загрузить пакет: "
+
+msgid "Failed to load packages: "
+msgstr "Не удалось загрузить пакеты: "
+
+msgid "Failed to load source: "
+msgstr "Не удалось загрузить источник: "
+
+msgid "Failed to load sources: "
+msgstr "Не удалось загрузить источники: "
+
+msgid "Failed to start package action: "
+msgstr "Не удалось запустить действие пакета: "
+
+msgid "Failed to submit report: "
+msgstr "Не удалось отправить отчет: "
+
+msgid "Featured"
+msgstr "Рекомендуемые"
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Filter by category"
+msgstr "Фильтровать по категории"
+
+msgid "Font preview"
+msgstr "Предварительный просмотр шрифта"
+
+msgid "Font size"
+msgstr "Размер шрифта"
+
+msgid "Fonts"
+msgstr "Шрифты"
+
+msgid "Found %d installed plugins"
+msgstr "Найдены установленные плагины %d."
+
+msgid "Games"
+msgstr "Игры"
+
+msgid "Get"
+msgstr "Получить"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "GitHub download redirected too many times."
+msgstr "Загрузка GitHub перенаправлялась слишком много раз."
+
+msgid "GitHub download returned HTTP "
+msgstr "Загрузка GitHub вернула HTTP "
+
+msgid "GitHub returned HTTP "
+msgstr "GitHub вернул HTTP "
+
+msgid "GitHub supplied an invalid download redirect."
+msgstr "GitHub предоставил недопустимое перенаправление загрузки."
+
+msgid "GitHub supplied an untrusted download URL."
+msgstr "GitHub предоставил ненадежный URL-адрес для загрузки."
+
+msgid "GitHub username (optional)"
+msgstr "Имя пользователя GitHub (необязательно)"
+
+msgid "HTTPS support is unavailable in this KOReader build."
+msgstr "Поддержка HTTPS недоступна в этой сборке KOReader."
+
+msgid "Ignore updates"
+msgstr "Игнорировать обновления"
+
+msgid "Ignore updates for %s?"
+msgstr "Игнорировать обновления для %s?"
+
+msgid "incomplete HTTP response"
+msgstr "неполный HTTP-ответ"
+
+msgid "install"
+msgstr "установка"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Install anyway"
+msgstr "Все равно установить"
+
+msgid "Install anyway?"
+msgstr "Все равно установить?"
+
+msgid "Install command-line interface"
+msgstr "Установить интерфейс командной строки"
+
+msgid "Install to Kindle homepage"
+msgstr "Установить на домашнюю страницу Kindle"
+
+msgid "installed"
+msgstr "установлен"
+
+msgid "Installed"
+msgstr "Установлено"
+
+msgid "Installed date (newest first)"
+msgstr "Дата установки (сначала самые новые)"
+
+msgid "Installed date (oldest first)"
+msgstr "Дата установки (сначала самая старая)"
+
+msgid "Installing"
+msgstr "Установка"
+
+msgid "invalid HTTP request path"
+msgstr "неверный путь HTTP-запроса"
+
+msgid "invalid HTTP response"
+msgstr "неверный ответ HTTP"
+
+msgid "Keep settings"
+msgstr "Сохранить настройки"
+
+msgid "Kindle homepage installation failed: "
+msgstr "Не удалось установить домашнюю страницу Kindle: "
+
+msgid "Kindle homepage installation was cancelled."
+msgstr "Установка домашней страницы Kindle была отменена."
+
+msgid "Kindle standalone is not supported on this device."
+msgstr "Автономный режим Kindle не поддерживается на этом устройстве."
+
+msgid "KOReader settings are unavailable."
+msgstr "Настройки KOReader недоступны."
+
+msgid "KOReader's plugins directory is not writable."
+msgstr "Каталог плагинов KOReader недоступен для записи."
+
+msgid "Latest"
+msgstr "Последний"
+
+msgid "Loading available versions..."
+msgstr "Загрузка доступных версий..."
+
+msgid "Loading categories..."
+msgstr "Загрузка категорий..."
+
+msgid "Loading category..."
+msgstr "Загрузка категории..."
+
+msgid "Loading featured packages..."
+msgstr "Загрузка рекомендуемых пакетов..."
+
+msgid "Loading installed packages..."
+msgstr "Загрузка установленных пакетов..."
+
+msgid "Loading log..."
+msgstr "Загрузка журнала..."
+
+msgid "Loading packages, please wait"
+msgstr "Загрузка пакетов, пожалуйста, подождите"
+
+msgid "Loading packages..."
+msgstr "Загрузка пакетов..."
+
+msgid "Loading release notes..."
+msgstr "Загрузка примечаний к выпуску..."
+
+msgid "Loading source..."
+msgstr "Загрузка источника..."
+
+msgid "Loading sources..."
+msgstr "Загрузка источников..."
+
+msgid "Log is empty."
+msgstr "Журнал пуст."
+
+msgid "Media"
+msgstr "СМИ"
+
+msgid "Modify"
+msgstr "Изменить"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Name (A-Z)"
+msgstr "Название (А-Я)"
+
+msgid "Name (Z-A)"
+msgstr "Название (Я-А)"
+
+msgid "network error"
+msgstr "сетевая ошибка"
+
+msgid "Next"
+msgstr "Следующий"
+
+msgid "No categories found."
+msgstr "Категории не найдены."
+
+msgid "No categories match the filter."
+msgstr "Ни одна категория не соответствует фильтру."
+
+msgid "No compatible ZenPM release is available for this platform (expected %s)."
+msgstr "Для этой платформы не существует совместимой версии ZenPM (ожидается %s)."
+
+msgid "No compatible ZenPM release is available for this platform."
+msgstr "Для этой платформы не существует совместимой версии ZenPM."
+
+msgid "No description"
+msgstr "Нет описания"
+
+msgid "No description available."
+msgstr "Описание недоступно."
+
+msgid "No installable versions were found."
+msgstr "Устанавливаемых версий не обнаружено."
+
+msgid "No installed packages match the filter."
+msgstr "Нет установленных пакетов, подходящих под фильтр."
+
+msgid "No network connection. Please connect to Wi-Fi and try again."
+msgstr "Нет подключения к сети. Пожалуйста, подключитесь к Wi-Fi и повторите попытку."
+
+msgid "No packages found for this category."
+msgstr "Для этой категории пакетов не найдено."
+
+msgid "No packages found for this source."
+msgstr "Для этого источника пакеты не найдены."
+
+msgid "No packages found. Try Refresh."
+msgstr "Пакеты не найдены. Попробуйте обновить."
+
+msgid "No packages installed. Browse Search to find packages."
+msgstr "Пакеты не установлены. Используйте Поиск, чтобы найти пакеты."
+
+msgid "No packages match the filter."
+msgstr "Нет пакетов, подходящих под фильтр."
+
+msgid "No queued operations."
+msgstr "Никаких операций в очереди."
+
+msgid "No README available."
+msgstr "README отсутствует."
+
+msgid "No release notes available."
+msgstr "Примечания к выпуску отсутствуют."
+
+msgid "No repositories configured."
+msgstr "Репозитории не настроены."
+
+msgid "No standalone Kindle ZenPM release is available."
+msgstr "Автономная версия Kindle ZenPM недоступна."
+
+msgid "None"
+msgstr "Нет"
+
+msgid "of"
+msgstr "для"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Only show installable packages"
+msgstr "Показывать только устанавливаемые пакеты"
+
+msgid "Only this version"
+msgstr "Только эта версия"
+
+msgid "Open ZenPM after restart"
+msgstr "Откройте ZenPM после перезагрузки"
+
+msgid "Package"
+msgstr "Пакет"
+
+msgid "Package Details"
+msgstr "Сведения о пакете"
+
+msgid "Package has no id."
+msgstr "У пакета нет id."
+
+msgid "Package not found."
+msgstr "Пакет не найден."
+
+msgid "Package operation status could not be checked. See Debug log."
+msgstr "Не удалось проверить статус работы пакета. См. журнал отладки."
+
+msgid "packages"
+msgstr "пакеты"
+
+msgid "Packages updated"
+msgstr "Пакеты обновлены"
+
+msgid "patch"
+msgstr "пластырь"
+
+msgid "Patch file not found."
+msgstr "Файл патча не найден."
+
+msgid "Patch has no file name."
+msgstr "Патч не имеет имени файла."
+
+msgid "Patches"
+msgstr "Патчи"
+
+msgid "Platform: "
+msgstr "Платформа: "
+
+msgid "Please enter a URL."
+msgstr "Введите URL."
+
+msgid "Plugin scan failed: "
+msgstr "Сканирование плагина не удалось: "
+
+msgid "poll: "
+msgstr "голосование: "
+
+msgid "prerelease"
+msgstr "предварительный выпуск"
+
+msgid "Productivity"
+msgstr "Производительность"
+
+msgid "Queue"
+msgstr "Очередь"
+
+msgid "Queue %d/%d: "
+msgstr "Очередь %d/%d: "
+
+msgid "Queue completed: %d succeeded, %d failed."
+msgstr "Очередь завершена: %d успешно, %d не удалось."
+
+msgid "Queue completed: %d succeeded."
+msgstr "Очередь завершена: %d выполнен успешно."
+
+msgid "Queue is running. Please wait."
+msgstr "Очередь работает. Пожалуйста, подождите."
+
+msgid "Queued"
+msgstr "В очереди"
+
+msgid "Quit"
+msgstr "Выйти"
+
+msgid "README"
+msgstr "ЧИТАЙТЕ"
+
+msgid "Recently updated"
+msgstr "Недавно обновлено"
+
+msgid "recv: "
+msgstr "получение: "
+
+msgid "Refresh"
+msgstr "Перезагрузить"
+
+msgid "Refresh failed"
+msgstr "Обновить не удалось"
+
+msgid "Refreshing repositories..."
+msgstr "Обновление репозиториев..."
+
+msgid "reinstall"
+msgstr "переустановка"
+
+msgid "Reinstall"
+msgstr "Переустановить"
+
+msgid "reinstalled"
+msgstr "переустановлен"
+
+msgid "Reinstalling"
+msgstr "Переустановка"
+
+msgid "Reinstalling ZenPM..."
+msgstr "Переустановка ZenPM..."
+
+msgid "Release Notes"
+msgstr "Примечания к выпуску"
+
+msgid "remote server"
+msgstr "удаленный сервер"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Remove %s from queue?"
+msgstr "Удалить %s из очереди?"
+
+msgid "Remove from queue"
+msgstr "Удалить из очереди"
+
+msgid "Remove settings"
+msgstr "Удалить настройки"
+
+msgid "Remove source "
+msgstr "Удалить источник "
+
+msgid "rename failed"
+msgstr "переименовать не удалось"
+
+msgid "Report a Bug"
+msgstr "Сообщить об ошибке"
+
+msgid "request failed"
+msgstr "запрос не выполнен"
+
+msgid "Restart KOReader to apply the changes."
+msgstr "Перезапустите KOReader, чтобы применить изменения."
+
+msgid "Restart later"
+msgstr "Перезагрузить позже"
+
+msgid "Restart now"
+msgstr "Перезагрузить сейчас"
+
+msgid "Restarting..."
+msgstr "Перезапуск..."
+
+msgid "Retry"
+msgstr "Повторить попытку"
+
+msgid "Scan installed plugins"
+msgstr "Сканировать установленные плагины"
+
+msgid "Scanning installed plugins..."
+msgstr "Сканирование установленных плагинов..."
+
+msgid "Screensavers"
+msgstr "Заставки"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search categories"
+msgstr "Категории поиска"
+
+msgid "Search categories..."
+msgstr "Категории поиска..."
+
+msgid "Search category"
+msgstr "Категория поиска"
+
+msgid "Search category..."
+msgstr "Категория поиска..."
+
+msgid "Search packages"
+msgstr "Искать пакеты"
+
+msgid "Search source"
+msgstr "Источник поиска"
+
+msgid "Search source..."
+msgstr "Искать источник..."
+
+msgid "Search..."
+msgstr "Поиск..."
+
+msgid "send: "
+msgstr "отправлять: "
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Show all builds"
+msgstr "Показать все сборки"
+
+msgid "Show more"
+msgstr "Показать больше"
+
+msgid "Show README images"
+msgstr "Показать изображения README"
+
+msgid "Skip"
+msgstr "Пропускать"
+
+msgid "socket closed while sending"
+msgstr "сокет закрыт во время отправки"
+
+msgid "socket error"
+msgstr "ошибка сокета"
+
+msgid "Sort"
+msgstr "Сортировать"
+
+msgid "Sort packages"
+msgstr "Сортировать пакеты"
+
+msgid "Sort sources"
+msgstr "Сортировать источники"
+
+msgid "Source"
+msgstr "Источник"
+
+msgid "Source not found."
+msgstr "Источник не найден."
+
+msgid "Sources"
+msgstr "Источники"
+
+msgid "Standalone archive does not contain a complete Kindle installation."
+msgstr "Автономный архив не содержит полной установки Kindle."
+
+msgid "Standalone archive has an invalid layout."
+msgstr "Автономный архив имеет недопустимый макет."
+
+msgid "Standalone archive is empty."
+msgstr "Автономный архив пуст."
+
+msgid "Stars"
+msgstr "Звезды"
+
+msgid "Steps to reproduce, expected vs. actual behavior"
+msgstr "Шаги по воспроизведению ожидаемого и фактического поведения"
+
+msgid "Submit"
+msgstr "Представлять на рассмотрение"
+
+msgid "Submitting report…"
+msgstr "Отправка отчета…"
+
+msgid "The selected ZenPM version is not available for this platform."
+msgstr "Выбранная версия ZenPM недоступна для этой платформы."
+
+msgid "The standalone payload was installed, but its Kindle setup script failed. See %s or run %s from KUAL to retry."
+msgstr "Автономная полезная нагрузка была установлена, но сценарий установки Kindle завершился неудачно. См. %s или запустите %s из KUAL, чтобы повторить попытку."
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "This release has no ZIP assets."
+msgstr "В этом выпуске нет ZIP-ресурсов."
+
+msgid "This will install as a \"book\" on the Kindle homescreen."
+msgstr "Это будет установлено как «книга» на главном экране Kindle."
+
+msgid "timeout"
+msgstr "тайм-аут"
+
+msgid "to"
+msgstr "к"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "uninstall"
+msgstr "удаление"
+
+msgid "Uninstall"
+msgstr "Удалить"
+
+msgid "uninstalled"
+msgstr "удален"
+
+msgid "uninstalled successfully.\n\nRemove plugin settings?"
+msgstr "удален успешно.\n\nУдалить настройки плагина?"
+
+msgid "Uninstalling"
+msgstr "Удаление"
+
+msgid "Unix socket path is too long"
+msgstr "Путь сокета Unix слишком длинный"
+
+msgid "Unix socket support is unavailable."
+msgstr "Поддержка сокетов Unix недоступна."
+
+msgid "unknown error"
+msgstr "неизвестная ошибка"
+
+msgid "Unknown package"
+msgstr "Неизвестный пакет"
+
+msgid "update"
+msgstr "обновлять"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Update All"
+msgstr "Обновить все"
+
+msgid "Update archive does not contain a ZenPM plugin."
+msgstr "Архив обновления не содержит плагина ZenPM."
+
+msgid "Update archive has an invalid layout."
+msgstr "Архив обновлений имеет неверный макет."
+
+msgid "Update archive is empty."
+msgstr "Архив обновлений пуст."
+
+msgid "Update available"
+msgstr "Доступно обновление"
+
+msgid "Update check was cancelled."
+msgstr "Проверка обновлений отменена."
+
+msgid "Update failed: "
+msgstr "Обновление не удалось: "
+
+msgid "Update was cancelled."
+msgstr "Обновление было отменено."
+
+msgid "updated"
+msgstr "обновлено"
+
+msgid "Updated: %d packages"
+msgstr "Обновлено: пакеты %d."
+
+msgid "Updating"
+msgstr "Обновление"
+
+msgid "Updating ZenPM..."
+msgstr "Обновление ZenPM..."
+
+msgid "username"
+msgstr "имя пользователя"
+
+msgid "Utility"
+msgstr "Утилита"
+
+msgid "Version: "
+msgstr "Версия: "
+
+msgid "Versions"
+msgstr "Версии"
+
+msgid "Wallpapers"
+msgstr "Обои"
+
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Zen Package Manager frontend for KOReader."
+msgstr "Интерфейс Zen Package Manager для KOReader."
+
+msgid "ZenLabs Repo"
+msgstr "Репозиторий ZenLabs"
+
+msgid "ZenOS is installed. Most patches should not be used with ZenOS."
+msgstr "ZenOS установлен. Большинство патчей не следует использовать с ZenOS."
+
+msgid "ZenPM"
+msgstr "ZenPM"
+
+msgid "ZenPM Android companion could not start its updater."
+msgstr "ZenPM Android-компаньон не смог запустить программу обновления."
+
+msgid "ZenPM Android companion is not available."
+msgstr "Компаньон ZenPM для Android недоступен."
+
+msgid "ZenPM Android companion is not installed or could not start. See "
+msgstr "ZenPM Android-компаньон не установлен или не может запуститься. Видеть "
+
+msgid "ZenPM backend"
+msgstr "Серверная часть ZenPM"
+
+msgid "ZenPM backend did not start. Ensure you used the correct ZenPM version for this device."
+msgstr "Серверная часть ZenPM не запустилась. Убедитесь, что вы использовали правильную версию ZenPM для этого устройства."
+
+msgid "ZenPM bug reporter"
+msgstr "Репортер об ошибках ZenPM"
+
+msgid "ZenPM command-line interface installed."
+msgstr "Установлен интерфейс командной строки ZenPM."
+
+msgid "ZenPM Companion is checking for an update."
+msgstr "ZenPM Companion проверяет наличие обновлений."
+
+msgid "ZenPM companion update failed."
+msgstr "Обновление компаньона ZenPM не удалось."
+
+msgid "ZenPM daemon not reachable. Re-run ZenPM installer if it is not running."
+msgstr "Демон ZenPM недоступен. Перезапустите установщик ZenPM, если он не запущен."
+
+msgid "ZenPM font size"
+msgstr "Размер шрифта ЗенПМ"
+
+msgid "ZenPM is up to date."
+msgstr "ZenPM обновлен."
+
+msgid "ZenPM update v"
+msgstr "Обновление ZenPM v."
+
+msgid "ZenPM updated to v"
+msgstr "ZenPM обновлен до v"
+
+msgid "ZenPM v"
+msgstr "ЗенПМ v"
+
+msgid "ZenPM.log and KOReader's crash.log (if present) will be attached to a public GitHub issue. They may contain package names, repository URLs, and file paths."
+msgstr "ZenPM.log и Crash.log KOReader (если есть) будут прикреплены к общедоступной проблеме GitHub. Они могут содержать имена пакетов, URL-адреса репозитория и пути к файлам."
+
+msgid "ZenPM: Open"
+msgstr "ЗенПМ: Открыть"
+
+msgid "ZenPM: Update All"
+msgstr "ZenPM: обновить все"
