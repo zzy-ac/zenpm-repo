@@ -3,9 +3,7 @@
 # 作用：每天把上游 xZenLabs/repo 的全部内容覆盖同步到本仓库，
 #       把 https://github.com/、https://codeload.github.com/、
 #       https://raw.githubusercontent.com/ 改写成 https://r.m-l.cc/<原地址>
-#       （其它 https:// 链接一律不动），
-#       再把 manifest 里 "source" 身份字段还原成 github.com 原样（否则客户端报
-#       "source is not a Github repository"，装插件失败），
+#       （其它 https:// 链接一律不动；manifest 里的 "source" 也一起改写，不做例外），
 #       然后补上 .nojekyll（让 Pages 原生托管静态文件），
 #       并把 manifest.json 里的 repo 段改成自建镜像仓库 ZenLabs-mg
 
@@ -132,49 +130,6 @@ jobs:
           echo "当前 workflow 目录："
           ls -1 .github/workflows
           echo "变更文件数：$(git status --porcelain | wc -l)"
-
-      # 必须在上面那步之后：先让 https 改写跑完，再把身份字段还原成规范地址。
-      # 原因见步骤内注释：manifest 里 "source" 被加上代理前缀后，
-      # 客户端校验会报 "source is not a Github repository"，装插件直接失败。
-      - name: Restore canonical github.com in package source fields
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import os, re
-
-          # r.m-l.cc 前缀只适合"给人点、给机器拉的下载链接"；
-          # manifest 里的 "source" 是身份字段，客户端要靠它认出上游仓库
-          # （校验 host 是 github.com，再从中拆 owner/repo 去查 release），
-          # 变成 https://r.m-l.cc/https://github.com/... 后 host 就成了 r.m-l.cc，
-          # 于是报 "source is not a Github repository"。
-          #
-          # 因此这里只还原 "source" 这一个键，其它一律保持代理：
-          #   - "source_url"（source_type=source 时真正下载的 codeload 直链）要继续走代理
-          #   - assets[].url / versions.json 里的下载链接也要继续走代理
-          PAT = re.compile(r'("source"\s*:\s*")https://r\.m-l\.cc/https://')
-
-          scanned = changed = 0
-          for dp, dn, fn in os.walk('.'):
-              dn[:] = [d for d in dn if d not in ('.git', 'node_modules', '.github')]
-              for f in fn:
-                  if not f.endswith('.json'):
-                      continue
-                  p = os.path.join(dp, f)
-                  try:
-                      raw = open(p, encoding='utf-8').read()
-                  except Exception:
-                      continue
-                  if 'r.m-l.cc' not in raw:
-                      continue
-                  scanned += 1
-                  out, n = PAT.subn(r'\1https://', raw)
-                  if n:
-                      open(p, 'w', encoding='utf-8').write(out)
-                      changed += n
-                      print('  + %s：还原 %d 处 source' % (p, n))
-
-          print('扫描 %d 个含代理前缀的 JSON，还原 %d 处 source' % (scanned, changed))
-          PY
 
       # 必须放在 rsync --delete 之后：否则上游没有、被清掉的 .nojekyll / manifest.json
       # 改写会在下一次同步前被覆盖回来
