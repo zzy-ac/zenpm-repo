@@ -257,6 +257,31 @@ jobs:
 
           echo "变更文件数：$(git status --porcelain | wc -l)"
 
+      # 放在 repo 工作区里做，不参与前面的反代改写；首行已是说明就不重复加
+      - name: Prepend notice to root README.md
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+
+          NOTICE = ('Add the https://r.m-l.cc/ reverse proxy to all packages from the official '
+                    'source for acceleration, to fix the issue of GitHub being inaccessible '
+                    'from networks in China.')
+          path = 'README.md'
+
+          body = ''
+          if os.path.exists(path):
+              raw = open(path, encoding='utf-8', errors='replace').read().lstrip('\ufeff')
+              if raw.split('\n', 1)[0].rstrip('\r') == NOTICE:
+                  print('README.md 首行已是说明，跳过')
+                  raise SystemExit(0)
+              body = raw.lstrip('\n')
+
+          out = NOTICE + '\n' + (('\n' + body) if body else '')
+          open(path, 'w', encoding='utf-8').write(out)
+          print('README.md 首行已写入说明')
+          PY
+
       - name: Commit and push
         run: |
           set -euo pipefail
