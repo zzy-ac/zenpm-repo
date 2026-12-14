@@ -1,0 +1,22 @@
+# Sake plugin for KOReader
+# https://r.m-l.cc/https://github.com/Sudashiii/Sake
+# zenpm:auto-scraped
+id=sake
+name=Sake
+version=webapp/v2026.07.10.1
+description=Self-hosted ebook library with KOReader sync, progress and notes synchronization, OPDS, WebDAV, and automatic book delivery.
+author=Sudashiii
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/Sudashiii/Sake
+stars=117
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-07-10T07:57:32Z
+readme_url=packages/koreader/sake.koplugin/README.md
+readme_hash=cd25841bc7b96ec07eb998343632f897a9fb3c84
+release_notes_url=packages/koreader/sake.koplugin/RELEASE_NOTES.md
+release_notes_hash=4a6770b32ee33f2acf628b937f7a1e5ce00f1f7fe330a149c18eef607b95292e
+releases=[{"tag_name":"webapp/v2026.07.10.1","assets":[{"name":"source-code.zip","url":"https://api.github.com/repos/Sudashiii/Sake/zipball/webapp/v2026.07.10.1"}],"name":"1.1"},{"tag_name":"webapp/v2026.04.04.4","assets":[{"name":"source-code.zip","url":"https://api.github.com/repos/Sudashiii/Sake/zipball/webapp/v2026.04.04.4"}],"name":"1.0"}]
+source_type=source
+source_url=https://codeload.github.com/Sudashiii/Sake/zip/refs/heads/master

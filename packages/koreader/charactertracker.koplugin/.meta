@@ -1,0 +1,18 @@
+# Charactertracker plugin for KOReader
+# https://r.m-l.cc/https://github.com/Shac0x/charactertracker.koplugin
+# zenpm:auto-scraped
+id=charactertracker
+name=Charactertracker
+version=source
+description=KOReader character tracker for tracking reading progress and stats.
+author=Shac0x
+category=productivity
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/Shac0x/charactertracker.koplugin
+stars=59
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/charactertracker.koplugin/README.md
+readme_hash=a006fcd4f68972d229cdef24adf21336491aa624
+source_type=source
+source_url=https://codeload.github.com/Shac0x/charactertracker.koplugin/zip/refs/heads/main

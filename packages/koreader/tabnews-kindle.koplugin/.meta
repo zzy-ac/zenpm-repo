@@ -1,0 +1,23 @@
+# Tabnews Kindle plugin for KOReader
+# https://r.m-l.cc/https://github.com/DougNeo/tabnews_kindle
+# zenpm:auto-scraped
+id=tabnews-kindle
+name=Tabnews Kindle
+version=0.9.2
+description=KOReader plugin for TabNews (tabnews.com.br) · Leia o TabNews no Kindle com leitura offline, busca e tabcoins.
+author=DougNeo
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/DougNeo/tabnews_kindle
+stars=5
+updated_at=2026-12-14T12:01:05Z
+published_at=2026-10-19T03:34:08Z
+readme_url=packages/koreader/tabnews-kindle.koplugin/README.md
+readme_hash=51e17ee8d5dc73fc98cd5845f0d6180f87773f77
+release_notes_url=packages/koreader/tabnews-kindle.koplugin/RELEASE_NOTES.md
+release_notes_hash=4389b01cb1b8139ee6f2799b0abaad315ae8f8071843ba28d847b86340a17bdf
+releases=[{"tag_name":"v0.9.2","assets":[{"name":"tabnews.koplugin.zip","url":"https://r.m-l.cc/https://github.com/DougNeo/tabnews_kindle/releases/download/v0.9.2/tabnews.koplugin.zip","size":20915,"digest":"sha256:331479f4ca961e6b8ba4a03c77118feee8013eac788e33f518ce93d0b5136ac5"}],"name":"v0.9.2"},{"tag_name":"v0.9.1","assets":[{"name":"tabnews.koplugin.zip","url":"https://r.m-l.cc/https://github.com/DougNeo/tabnews_kindle/releases/download/v0.9.1/tabnews.koplugin.zip","size":20625,"digest":"sha256:7f7511fa83b47b1f2e092778a0aee6a38b9196b0985dc0fa49a669d2d274c4cb"}],"name":"v0.9.1"},{"tag_name":"v0.9","assets":[{"name":"tabnews.koplugin.zip","url":"https://r.m-l.cc/https://github.com/DougNeo/tabnews_kindle/releases/download/v0.9/tabnews.koplugin.zip","size":20405,"digest":"sha256:fa2d8dce45390c01a466275fcc9a976ad44efc4be881d39981726bec218278e0"}],"name":"v0.9"},{"tag_name":"v0.7","assets":[{"name":"tabnews.koplugin.zip","url":"https://r.m-l.cc/https://github.com/DougNeo/tabnews_kindle/releases/download/v0.7/tabnews.koplugin.zip","size":15797,"digest":"sha256:ed5541bb51188c27223ebf6b7cf0b37fe57ad0f9e29584f7357e6a8e7d76adb5"}],"name":"v0.7"}]
+source_type=release
+source_asset=tabnews.koplugin.zip
+size=20915

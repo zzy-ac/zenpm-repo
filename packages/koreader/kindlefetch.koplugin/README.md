@@ -1,0 +1,189 @@
+# KindleFetch
+
+<a href="https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin"><img src="https://img.shields.io/github/stars/william-spongberg/KindleFetch.koplugin" height="25px" alt="Github star tracker"></a> <a href="https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin"><img src="https://img.shields.io/github/downloads/william-spongberg/KindleFetch.koplugin/total.svg" height="25px" alt="Github downloads tracker"></a> <a href="https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin"><img src="https://img.shields.io/github/v/release/william-spongberg/KindleFetch.koplugin" height="25px" alt="Github release version tracker"></a>
+
+<a href="https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin/actions/workflows/site-status.yml"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwilliam-spongberg%2FKindleFetch.koplugin%2Fbadges%2Flibgen.json&cacheSeconds=3600" height="25px" alt="Whether Library Genesis is up"></a> <a href="https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin/actions/workflows/site-status.yml"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwilliam-spongberg%2FKindleFetch.koplugin%2Fbadges%2Fzlib.json&cacheSeconds=3600" height="25px" alt="Whether Z-Library is up"></a> <a href="https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin/actions/workflows/site-status.yml"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwilliam-spongberg%2FKindleFetch.koplugin%2Fbadges%2Farchive.json&cacheSeconds=3600" height="25px" alt="Whether Internet Archive is up"></a> <a href="https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin/actions/workflows/site-status.yml"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwilliam-spongberg%2FKindleFetch.koplugin%2Fbadges%2Fgutenberg.json&cacheSeconds=3600" height="25px" alt="Whether Project Gutenberg is up"></a>
+
+A KOReader plugin for searching and downloading books straight to your Kindle, Kobo or any other e-reader running KOReader. It searches Library Genesis, Z-Library, Internet Archive, Project Gutenberg and your own Calibre or OPDS libraries, all at once.
+
+Want to contribute or see how it works? Read [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## Installation
+
+1. Install the latest **stable** KOReader (nightly builds have been known to cause problems).
+2. Download `kindlefetch.koplugin.zip` from [Releases](https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin/releases).
+3. Unzip it into KOReader's `plugins` folder (e.g. `/mnt/us/koreader/plugins` on a Kindle) and restart KOReader.
+
+KindleFetch then appears under **Search → Kindle Fetch**. You can also bind it to a gesture in KOReader's gesture manager, either for the sites you used last or for one site.
+
+<img width="350" alt="Kindle Fetch in KOReader's search menu" src="docs/screenshots/01-search-menu.png" /> <img width="350" alt="Kindle Fetch's menu" src="docs/screenshots/02-kindlefetch-menu.png" />
+
+## Features
+
+- **Search several sites at once**, with each site's results shown as soon as they arrive
+- **Your own libraries**: Calibre's content server, Calibre-Web and other OPDS catalogues
+- **Filter** by language, file type and book type, then narrow the results down further by site, decade, size and more without searching again
+- **Search from a book**: find more by its author, or search for highlighted text
+- **Background downloads** that survive the device sleeping or Wi-Fi dropping out, and are checked so a broken file or web page is never saved as the book
+- **Read now**: open a book as soon as it has downloaded
+- **Helpful errors** that offer the fix: log in, turn on Wi-Fi, use encrypted DNS, update curl or try another site
+- **Works around blocked sites** with mirror lookup, encrypted DNS and proxy support
+- **Offline results**: recent searches are cached
+- **Self-updating**, with a one-tap rollback, and offers a newer curl on Kindles
+- **Works without curl** (e.g. on some Kobos), using KOReader's own HTTP
+
+## Usage
+
+### Searching
+
+Type a title, author or keyword, or tap **Recent** for one of your last 10 searches. **Sites** chooses which sites to search (all of them by default), and on Library Genesis, Internet Archive and Calibre, **Search in** limits the search to titles, authors or ISBNs. Tap **Cancel** to stop a search.
+
+<img width="350" alt="Search box" src="docs/screenshots/03-search-dialog.png" /> <img width="350" alt="Message saying it's searching, with a button to cancel" src="docs/screenshots/04-searching.png" />
+
+Results appear as each site answers, labelled with the site they came from. Sites still searching are listed at the end, and **Load more** fetches further results.
+
+<img width="350" alt="Search results while covers download" src="docs/screenshots/05-search-results-loading-covers.png" /> <img width="350" alt="Search results with covers" src="docs/screenshots/06-search-results.png" /> <img width="350" alt="Searching Internet Archive and Z-Library at once" src="docs/gifs/searching.gif" />
+
+### Narrowing down results
+
+The menu at the top left of the results hides books without searching again:
+
+- **Sites**, **Languages**, **File types**, **Book types**, **Years** and **Sizes**: untick what to hide. Each list shows how many books have each value, and only appears when the results differ.
+- **Downloaded**: hide books you already have, or show only those.
+- **Look through the books found**: show only books whose title, author or file type contains some text. Tapping the page number does the same.
+- **Show all**: undo every filter.
+- **Search again**: change your preferred languages, file types or book types and search again.
+
+Books that arrive later, from a slower site or from **Load more**, follow the same filters. A filter that would hide every book is ignored.
+
+<img width="350" alt="The results menu" src="docs/screenshots/13-search-results-menu.png" /> <img width="350" alt="The decades the books found are from" src="docs/screenshots/14-search-results-years.png" /> <img width="350" alt="Only the books from the decades ticked" src="docs/screenshots/15-search-results-shown.png" />
+
+### Downloading
+
+1. Tap a book. In the download prompt, tap the cover to see it full size, or tap the folder to save it somewhere else, then tap **Download**. If you already have a book with that name, you can overwrite it or open the one you have.
+
+   <img width="350" alt="Download prompt" src="docs/screenshots/07-download-prompt.png" /> <img width="350" alt="Fullscreen cover" src="docs/screenshots/08-download-cover.png" /> <img width="350" alt="Being asked before overwriting a book" src="docs/screenshots/09-download-overwrite.png" />
+
+2. Tap **Hide** to keep downloading in the background, or **Cancel** to stop. Check on hidden downloads from **Kindle Fetch → Downloads**, or by tapping the book again.
+
+   <img width="350" alt="Download progress" src="docs/screenshots/10-download-progress.png" /> <img width="350" alt="Downloading a book, hiding it and reopening it" src="docs/gifs/downloading.gif" />
+
+3. When it's done, tap **Read now**, or **Show folder**, **Collections…** or **Book information**.
+
+   <img width="350" alt="Read now prompt" src="docs/screenshots/11-download-finished.png" /> <img width="350" alt="Reading the downloaded book" src="docs/screenshots/12-reading.png" />
+
+### About each site
+
+- **Library Genesis** is the only site that sorts books into fiction, non-fiction, comics and so on.
+- **Z-Library** needs an account. Tap it in **Sites**, where it says *(log in)*, and enter your email and password. KindleFetch keeps the login key Z-Library gives it, not your password. Accounts have a daily download limit, and KindleFetch tells you when you've reached it.
+
+  <img width="350" alt="Logging in to Z-Library, then searching it and downloading a book" src="docs/gifs/z-library.gif" />
+
+- **Internet Archive** only offers books anyone can download (not borrowable ones). These are mostly older, scanned books whose EPUBs were made by text recognition, so they can contain mistakes. It doesn't report file sizes, so the size shows once the download starts.
+
+  <img width="350" alt="Searching Internet Archive, then downloading a book" src="docs/gifs/internet-archive.gif" />
+
+- **Project Gutenberg** has over 75,000 free public-domain ebooks in EPUB, MOBI and TXT. Its search can't be limited to titles or authors.
+
+### Your own libraries
+
+**Settings → Your Libraries → Add a library…** adds any server with an OPDS catalogue, such as Calibre's content server or Calibre-Web. Enter its address (e.g. `192.168.1.10:8080`), plus a username and password if it needs one. KindleFetch finds the catalogue, adds the library to the top of **Sites**, and asks which one to add if Calibre has several. Tap a library in the settings to rename, edit or remove it.
+
+<img width="350" alt="Your Libraries in the settings" src="docs/screenshots/24-libraries.png" /> <img width="350" alt="Adding a library" src="docs/screenshots/25-library-add.png" /> <img width="350" alt="Books found in a Calibre library" src="docs/screenshots/26-library-search-results.png" />
+
+- **Calibre**: start the server with **Connect/share → Start Content server** (port 8080 by default). Calibre doesn't record books' languages, so they show as *Unknown* when filtering, although your language settings still apply to the search. AZW3 books download as AZW, which KOReader opens.
+- **Calibre-Web** uses port 8083 by default.
+- A library on your home network can't be reached away from home. KindleFetch only mentions this the first time per session.
+
+## Settings
+
+**Search → Kindle Fetch → Settings**
+
+<img width="350" alt="Settings" src="docs/screenshots/16-settings.png" /> <img width="350" alt="Changing the settings" src="docs/gifs/settings.gif" />
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Show Book Covers | Show covers in search results | On |
+| Download Folder | Where books are saved | Home folder, or `/mnt/us/documents` |
+| Z-Library Account | Log in or out | — |
+| Your Libraries | Add, edit or remove your own libraries | — |
+| Preferred Languages | Languages to search in | English |
+| Preferred File Types | Formats to search for: ebooks (EPUB, MOBI, AZW, FB2, PRC), comics (CBR, CBZ), documents (PDF, TXT, RTF, DOC, DOCX, ODT, DJVU), images (JPG, TIF, PDB) and web (CHM, HTM, HTML, HTMLZ) | All |
+| Preferred Book Types | Library Genesis only: fiction, non-fiction, comics, magazines, scientific articles, standards | All |
+| Check for Updates Automatically | Check for plugin and curl updates at most once a day | On |
+| Keep Searches For / Keep Mirrors For | How long search results and site addresses are cached | 14 days / 7 days |
+| Encrypted DNS | Look sites up with Cloudflare's DNS over HTTPS instead of the network's DNS, which may be blocking them. Needs curl 7.62+ | Off |
+| HTTP Proxy | KOReader's HTTP proxy, e.g. `http://proxy.example:8080`, used for everything | Off |
+| Clear Cache | Forget saved searches, mirrors and covers | — |
+| Go back to v… | Roll back to the version before the last update | — |
+
+<img width="350" alt="Choosing the download folder" src="docs/screenshots/18-settings-download-folder.png" /> <img width="350" alt="Preferred languages" src="docs/screenshots/19-settings-languages.png" /> <img width="350" alt="Preferred file types" src="docs/screenshots/20-settings-file-types.png" /> <img width="350" alt="Preferred book types" src="docs/screenshots/21-settings-book-types.png" /> <img width="350" alt="How long searches are kept" src="docs/screenshots/23-settings-cache.png" /> <img width="350" alt="Search results without covers" src="docs/screenshots/17-search-results-without-covers.png" />
+
+If a site has books but none match your languages and file types, KindleFetch says so and offers to open the settings or keep searching. If the site doesn't carry any of your file types at all (Internet Archive only has EPUB, MOBI, PDF, DJVU, TXT, CBZ and CBR), it offers the other sites instead.
+
+<img width="350" alt="Being told that Internet Archive has none of the file types chosen" src="docs/screenshots/22-search-none-chosen.png" />
+
+## Troubleshooting
+
+### Library Genesis can't be found on this network
+
+Many networks and internet providers block Library Genesis. To check, try opening [libgen.li](https://libgen.li) on a phone or computer on the same network. If it doesn't load there either, try:
+
+- **Encrypted DNS** in the settings (KindleFetch offers this when it can't reach any mirror)
+- another network, such as a phone's hotspot
+- a different DNS server on your router, such as 1.1.1.1 or 8.8.8.8
+- a proxy (**HTTP Proxy** in the settings) or VPN
+
+### Your library can't be added or reached
+
+- Make sure the server is running and the e-reader is on the same network.
+- Open its address on a phone or computer, e.g. `http://192.168.1.10:8080`. Calibre shows its address under **Connect/share**.
+- Allow the port through the computer's firewall.
+- If the login is rejected, check it in Calibre's **Preferences → Sharing over the net → User accounts** (or Calibre-Web's users). Calibre can lock a device out for a while after several wrong passwords.
+- HTTPS with a self-signed certificate isn't supported, so use the `http://` address on your home network.
+
+### Updating curl fails
+
+KindleFetch updates curl automatically on Kindles. If that fails, you can install it by hand:
+
+1. On a computer, download [`curl-armhf`](https://r.m-l.cc/https://github.com/moparisthebest/static-curl/releases/download/v8.21.0/curl-armhf) and copy it to the root of the Kindle's USB storage (next to `documents`).
+2. Open a terminal on the Kindle: KOReader's (**Tools → More tools → Terminal emulator**), kterm, or SSH (**Settings → Network → SSH server**).
+3. Check that it runs. It should print `curl 8.21.0`:
+
+   ```sh
+   cp /mnt/us/curl-armhf /tmp/curl && chmod +x /tmp/curl && /tmp/curl --version
+   ```
+
+4. Install it, keeping a backup of the old one, then restart KOReader:
+
+   ```sh
+   mntroot rw
+   [ -f /usr/bin/curl.system.bak ] || cp /usr/bin/curl /usr/bin/curl.system.bak
+   cp /tmp/curl /usr/bin/curl
+   chmod 755 /usr/bin/curl
+   mntroot ro
+   ```
+
+To restore the old curl: `mntroot rw && cp /usr/bin/curl.system.bak /usr/bin/curl && mntroot ro`.
+
+### Anything else
+
+Open **Kindle Fetch → Diagnostics** and tap **Test connection** to see which sites the device can reach. Then **Copy** or **Save** the report (saved as `kindlefetch-diagnostics.txt` in KOReader's folder) and attach it to an [issue](https://r.m-l.cc/https://github.com/william-spongberg/KindleFetch.koplugin/issues). It contains versions, settings and recent logs, but nothing that would give access to your accounts. KOReader's `crash.log` is also useful.
+
+<img width="350" alt="Kindle Fetch's diagnostics" src="docs/screenshots/27-diagnostics.png" />
+
+## Contributing
+
+Contributions are welcome. Open an issue or a pull request. See [DEVELOPMENT.md](DEVELOPMENT.md) for running KindleFetch on your computer, testing, the code layout and releasing.
+
+## Attribution
+
+Forked from [justrals/KindleFetch](https://r.m-l.cc/https://github.com/justrals/KindleFetch), with a focus on ease of use. Anna's Archive isn't supported, as it blocks automated access.
+
+## License
+
+MIT
+
+## Disclaimer
+
+KindleFetch downloads books from third-party sites and your own libraries. Make sure you have the legal right to download any content and respect copyright law where you live. The authors accept no liability for misuse.

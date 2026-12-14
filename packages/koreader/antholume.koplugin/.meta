@@ -1,0 +1,18 @@
+# Antholume plugin for KOReader
+# https://r.m-l.cc/https://github.com/evanreichard/AnthoLume
+# zenpm:auto-scraped
+id=antholume
+name=Antholume
+version=source
+description=Mirror for: https://gitea.va.reichard.io/evan/AnthoLume
+author=evanreichard
+category=media
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/evanreichard/AnthoLume
+stars=14
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/antholume.koplugin/README.md
+readme_hash=551913ffc60d879d9c5ec36d94f6c2c58e8b2029
+source_type=source
+source_url=https://codeload.github.com/evanreichard/AnthoLume/zip/refs/heads/master

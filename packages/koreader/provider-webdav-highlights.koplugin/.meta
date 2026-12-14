@@ -1,0 +1,18 @@
+# Provider Webdav Highlights plugin for KOReader
+# https://r.m-l.cc/https://github.com/fairlygood/provider-webdav-highlights.koplugin
+# zenpm:auto-scraped
+id=provider-webdav-highlights
+name=Provider Webdav Highlights
+version=source
+description=Export KOReader highlights to a WebDAV target
+author=fairlygood
+category=productivity
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/fairlygood/provider-webdav-highlights.koplugin
+stars=29
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/provider-webdav-highlights.koplugin/README.md
+readme_hash=f1d9609b4dff54ccdeb4751538225efca938b50c
+source_type=source
+source_url=https://codeload.github.com/fairlygood/provider-webdav-highlights.koplugin/zip/refs/heads/drafts

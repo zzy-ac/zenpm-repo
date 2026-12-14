@@ -15,10 +15,10 @@ If you discover a security vulnerability in this project **please do not open a 
 
 **To report a vulnerability:**
 
-1. Go to the [Security Advisories](https://github.com/xZenLabs/zen-pm/security/advisories) page on GitHub.
+1. Go to the [Security Advisories](https://r.m-l.cc/https://github.com/xZenLabs/repo/security/advisories) page on GitHub.
 2. Click **"Report a vulnerability"** and fill in the details.
 
-Alternatively, you can reach out directly by opening a [private issue](https://github.com/xZenLabs/zen-pm/issues) and marking it as confidential, or by contacting the maintainer through GitHub.
+Alternatively, you can reach out directly by opening a [private issue](https://r.m-l.cc/https://github.com/xZenLabs/repo/issues) and marking it as confidential, or by contacting the maintainer through GitHub.
 
 Please include:
 
@@ -32,10 +32,10 @@ Reported vulnerabilities will be reviewed and responded to as promptly as possib
 
 ## Scope
 
-This repository is the [Zen Package Manager (ZenPM)](https://github.com/xZenLabs/zen-pm) — a package manager for jailbroken Kindle (and Kobo) devices, built from a local Go HTTP daemon (`zenpm`) and device frontends (Kindle WAF, KOReader plugin). The primary security surface is:   
-- The local HTTP daemon (`internal/server`), which listens on `127.0.0.1:18765` and accepts requests from the on-device frontend
-- Package install/uninstall execution (`internal/pkg`, `internal/launcher`), which runs scripts on the user's device                                                                                                    
-- Manifest signature verification (`internal/repo`), which checks the ed25519 signature on a repository's `manifest.json` before trusting its contents, including the configurable multi-repository trust policy        
-- The on-device installers (`installers/kindle`, `installers/kobo`) and the release/build workflow in `.gith
-ub/`            
-Out-of-scope reports (e.g. vulnerabilities in the package repository content itself, in third-party software distributed through a repository, or in the underlying device OS / jailbreak) should be directed to the appropriate upstream project.    
+This repository is the default package repository for the [Zen Package Manager (ZenPM)](https://r.m-l.cc/https://github.com/xZenLabs/ZenPackageManager). It is served as static content via GitHub Pages and does not run a server, handle authentication, or process external user data. The primary security surface is:
+
+- The package catalog (`manifest.json`), which is signed with an ed25519 key and verified by ZenPM clients before use
+- The per-package `install.sh` / `uninstall.sh` scripts, which run on the user's device when a package is installed or removed
+- The manifest signing and deploy workflow in `.github/`, which signs `manifest.json` on push using a private key stored as a secret
+
+Out-of-scope reports (e.g. vulnerabilities in the ZenPM client itself, in the packaged software distributed through this repository, or in the underlying device OS) should be directed to the appropriate upstream project.

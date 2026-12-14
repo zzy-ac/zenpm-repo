@@ -1,0 +1,18 @@
+# Pocketbookcover plugin for KOReader
+# https://r.m-l.cc/https://github.com/ckilb/pocketbookcover.koplugin
+# zenpm:auto-scraped
+id=pocketbookcover
+name=Pocketbookcover
+version=source
+description=Automatically updates the book cover which is displayed when the Pocketbook device is turned off.
+author=ckilb
+category=utility
+platforms=koreader
+dependencies=
+source=https://r.m-l.cc/https://github.com/ckilb/pocketbookcover.koplugin
+stars=31
+updated_at=2026-12-14T12:01:05Z
+readme_url=packages/koreader/pocketbookcover.koplugin/README.md
+readme_hash=8e4c179eb21fb017b000fbcd387a6f26a42d5d64
+source_type=source
+source_url=https://codeload.github.com/ckilb/pocketbookcover.koplugin/zip/refs/heads/main

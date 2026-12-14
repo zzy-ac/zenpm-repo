@@ -1,0 +1,14 @@
+id=zen-reader
+name=ZenOS Launcher
+version=1.1.0
+description=KOReader no framework launcher for Kindle
+author=ZenLabs
+category=media
+platforms=kindle
+dependencies=
+install_url=packages/kindle/zen-reader/scripts/install.sh
+uninstall_url=packages/kindle/zen-reader/scripts/uninstall.sh
+constraints.abi=hf,sf
+icon_url=packages/kindle/zen-reader/assets/zen-reader.svg
+featured_image=packages/kindle/zen-reader/assets/zen-reader-featured.png
+size=0
