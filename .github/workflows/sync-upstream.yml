@@ -12,6 +12,10 @@ name: Sync upstream and rewrite https links
 on:
   schedule:
     - cron: "0 19 * * *"   # UTC 19:00 = 北京时间 03:00
+  # 只有本文件自身被改动时，push 才触发同步；其它文件改动不触发
+  push:
+    paths:
+      - '.github/workflows/sync-upstream.yml'
   workflow_dispatch:
 
 permissions:
@@ -82,6 +86,9 @@ jobs:
 
           # 全部字面量替换：https://github.com/xZenLabs/zen-pm → https://github.com/zzy-ac/zen-pm
           grep -rIlIZ 'https://github\.com/xZenLabs/zen-pm' . 2>/dev/null > /tmp/files.repo.z || true
+          # 这个目录下的 md 保持上游原样，任何改写都跳过
+          grep -zviE '^\./packages/koreader/zenpm\.koplugin/.*\.md$' /tmp/files.repo.z > /tmp/files.repo.z.f || true
+          mv /tmp/files.repo.z.f /tmp/files.repo.z
           TOTAL=$(tr -cd '\0' < /tmp/files.repo.z | wc -c | tr -d ' ')
           echo "命中文件数：${TOTAL}"
           if [ "$TOTAL" -gt 0 ]; then
@@ -107,6 +114,10 @@ jobs:
             --exclude='*.min.js' \
             --exclude='*.min.css' \
             2>/dev/null > /tmp/files.z || true
+
+          # packages/koreader/zenpm.koplugin 下的 md 保持上游原样：不加前缀
+          grep -zviE '^\./packages/koreader/zenpm\.koplugin/.*\.md$' /tmp/files.z > /tmp/files.z.f || true
+          mv /tmp/files.z.f /tmp/files.z
 
           TOTAL=$(tr -cd '\0' < /tmp/files.z | wc -c | tr -d ' ')
           echo "命中含 github 系链接的文本文件数：${TOTAL}"
@@ -254,6 +265,14 @@ jobs:
 
           if [ -z "$(git status --porcelain)" ]; then
             echo "上游无变化，跳过提交"
+            exit 0
+          fi
+
+          # 改动若只涉及 .github/（例如只有 workflow 文件本身），不提交：
+          # 这种提交会让 Pages 白重建一次，站点内容其实没变
+          NON_WF=$(git status --porcelain | grep -vE '^.{2} \.github/' || true)
+          if [ -z "$NON_WF" ]; then
+            echo "改动仅涉及 .github/，跳过提交（不让 Pages 因 workflow 变更重建）"
             exit 0
           fi
 
