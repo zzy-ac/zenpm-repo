@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
   "repo": {
-    "id": "ZenLabs",
-    "name": "ZenLabs Repo",
-    "url": "https://r.m-l.cc/https://repo.zen-labs.org/",
+    "id": "ZenLabs-mg",
+    "name": "ZenLabs-mg Repo",
+    "url": "zenpm.666551.xyz",
     "icon_url": "https://r.m-l.cc/https://repo.zen-labs.org/favicon.svg"
   },
   "packages": [
