@@ -6,7 +6,7 @@ one interface.
 
 ![ZenPM banner](docs/images/zen_banner_zenpm.png)
 
-[Website](https://zen-labs.org/zen-pm) · [Releases](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/releases) · [Installation guide](docs/installation.md) · [Discord](https://discord.gg/Tv2PhrCPQ8)
+[Website](https://zen-labs.org/zen-pm) · [Releases](https://github.com/xZenLabs/zen-pm/releases) · [Installation guide](docs/installation.md) · [Discord](https://discord.gg/Tv2PhrCPQ8)
 
 ZenPM is available as a standalone Kindle app and as a KOReader plugin. The
 same package model supports KOReader on Kindle, Kobo, Android, Linux, and
@@ -60,7 +60,7 @@ If you have ZenOS, install ZenPM from **Extras > Install ZenPM**.
 
 Otherwise:
 
-Download files from the [latest release](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/releases).
+Download files from the [latest release](https://github.com/xZenLabs/zen-pm/releases).
 Use files from the same release. Beta releases are prereleases; enable **Beta
 updates** in ZenPM only if you want in-app beta updates.
 
@@ -77,7 +77,7 @@ any setup without root access.
 > in a future update.
 
 Most of the Kindle standalone frontend is based on work from the
-[KindleForge project](https://r.m-l.cc/https://github.com/KindleTweaks/KindleForge).
+[KindleForge project](https://github.com/KindleTweaks/KindleForge).
 
 1. Download ZenPM-kindle-standalone-<version>.zip.
 2. Extract it to the Kindle USB-storage root (/mnt/us). It creates
@@ -312,4 +312,4 @@ before testing them.
 
 ZenPM is released under the repository's [GPL-3.0 license](LICENSE). Read
 [CONTRIBUTING.md](CONTRIBUTING.md) before opening a change, and use
-[GitHub Issues](https://r.m-l.cc/https://github.com/zzy-ac/zen-pm/issues) for bugs or ideas.
+[GitHub Issues](https://github.com/xZenLabs/zen-pm/issues) for bugs or ideas.
