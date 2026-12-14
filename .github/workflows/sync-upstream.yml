@@ -1,7 +1,9 @@
 # 放置在 zzy-ac/zen-pm-source 的 main 分支
 # 路径：.github/workflows/sync-upstream.yml
 # 作用：每天把上游 xZenLabs/repo 的全部内容覆盖同步到本仓库，
-#       并把文本文件里的 https:// 改写成 https://r.m-l.cc/https://
+#       把文本文件里的 https:// 改写成 https://r.m-l.cc/https://，
+#       然后补上 .nojekyll（让 Pages 原生托管静态文件），
+#       并把 manifest.json 里的 repo 段改成自建镜像仓库 ZenLabs-mg
 
 name: Sync upstream and rewrite https links
 
@@ -22,6 +24,12 @@ env:
   UPSTREAM_REF: ""                 # 留空 = 自动用上游默认分支；也可写 main / v1.2.3
   PROXY_PREFIX: https://r.m-l.cc/  # 要加的前缀
   SELF_WORKFLOW: sync-upstream.yml # 本文件自己的文件名，改名了这里也要改
+  # manifest.json 里 repo 段要写入的新值（注意 url 故意不带 https://，
+  # 避免被上面的改写规则再套一层前缀）
+  NEW_REPO_ID: ZenLabs-mg
+  NEW_REPO_NAME: ZenLabs-mg Repo
+  NEW_REPO_URL: zenpm.666551.xyz
+  NEW_REPO_ICON: https://r.m-l.cc/https://repo.zen-labs.org/favicon.svg
 
 jobs:
   sync:
@@ -117,6 +125,101 @@ jobs:
           ls -1 .github/workflows
           echo "变更文件数：$(git status --porcelain | wc -l)"
 
+      # 必须放在 rsync --delete 之后：否则上游没有、被清掉的 .nojekyll / manifest.json
+      # 改写会在下一次同步前被覆盖回来
+      - name: Add .nojekyll and patch manifest.json repo block
+        run: |
+          set -euo pipefail
+
+          # 1) GitHub Pages 默认走 Jekyll，会忽略下划线开头的目录/文件；.nojekyll 关掉它
+          : > .nojekyll
+          echo "已生成 .nojekyll（$(wc -c < .nojekyll) 字节）"
+
+          # 2) 改写 manifest.json 的 repo 段：
+          #    id/name/url/icon_url 换成自建镜像仓库，保持文件其余内容与缩进原样
+          python3 - <<'PY'
+          import json, os, re, sys
+
+          NEW = {
+              "id": os.environ["NEW_REPO_ID"],
+              "name": os.environ["NEW_REPO_NAME"],
+              "url": os.environ["NEW_REPO_URL"],
+              "icon_url": os.environ["NEW_REPO_ICON"],
+          }
+
+          def repo_span(text):
+              """定位文本里 "repo": { ... } 这一段的括号范围（不解析整个 JSON）"""
+              m = re.search(r'"repo"\s*:\s*\{', text)
+              if not m:
+                  return None
+              start = text.index('{', m.start())
+              depth = 0
+              for i in range(start, len(text)):
+                  c = text[i]
+                  if c == '{':
+                      depth += 1
+                  elif c == '}':
+                      depth -= 1
+                      if depth == 0:
+                          return start, i + 1
+              return None
+
+          def patch(path):
+              raw = open(path, encoding='utf-8').read()
+              span = repo_span(raw)
+              if span is None:
+                  print('  - %s 没有 repo 对象，跳过' % path)
+                  return False
+              s, e = span
+              block = raw[s:e]
+              missing = []
+              for key, val in NEW.items():
+                  pat = re.compile(r'("%s"\s*:\s*)"[^"]*"' % re.escape(key))
+                  block, n = pat.subn(lambda m: m.group(1) + json.dumps(val, ensure_ascii=False),
+                                      block, count=1)
+                  if n == 0:
+                      missing.append(key)
+              if missing:
+                  print('  ! %s 的 repo 里没有这些字段，未补写：%s' % (path, ', '.join(missing)))
+                  return False
+
+              out = raw[:s] + block + raw[e:]
+              if out == raw:
+                  print('  = %s 已是目标值' % path)
+                  return True
+              open(path, 'w', encoding='utf-8').write(out)
+              try:
+                  json.loads(out)
+                  tag = 'JSON 校验通过'
+              except Exception as ex:
+                  tag = 'JSON 校验失败（请人工确认）：%s' % ex
+              print('  + %s 已更新 repo：[%s] %s / %s / %s（%s）'
+                    % (path, NEW['id'], NEW['name'], NEW['url'], NEW['icon_url'], tag))
+              return True
+
+          # 默认只改根目录 manifest.json；根目录没有时退化为全仓库查找含 repo 段的那几份
+          targets = []
+          if os.path.exists('manifest.json'):
+              targets = ['manifest.json']
+          else:
+              for dp, dn, fn in os.walk('.'):
+                  dn[:] = [d for d in dn if d not in ('.git', 'node_modules')]
+                  for f in fn:
+                      if f == 'manifest.json':
+                          p = os.path.join(dp, f)
+                          if '"repo"' in open(p, encoding='utf-8', errors='ignore').read():
+                              targets.append(p)
+
+          if not targets:
+              print('未找到含 repo 段的 manifest.json，跳过（不影响同步）')
+              sys.exit(0)
+
+          changed = sum(1 for p in targets if patch(p))
+          print('manifest.json：扫描 %d 个，改动 %d 个' % (len(targets), changed))
+          PY
+
+          echo "变更文件数：$(git status --porcelain | wc -l)"
+
       - name: Commit and push
         run: |
           set -euo pipefail
@@ -139,6 +242,12 @@ jobs:
             exit 1
           fi
 
+          # 推送前自检：.nojekyll 必须在，否则 Pages 会退回 Jekyll 模式
+          if ! git ls-tree --name-only HEAD | grep -qx '.nojekyll'; then
+            echo "::error::提交里缺少 .nojekyll"
+            exit 1
+          fi
+
           if ! git push; then
             echo "首次推送失败，rebase 后重试"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
@@ -155,5 +264,6 @@ jobs:
             echo "### 同步结果"
             echo "- 上游：\`${UPSTREAM_REPO}@${REF:-<未解析>}\`"
             echo "- 前缀：\`${PROXY_PREFIX}\`"
+            echo "- 附加：\`.nojekyll\` + manifest.json repo → \`${NEW_REPO_ID}\`（\`${NEW_REPO_URL}\`）"
             echo "- 时间：$(date -u '+%Y-%m-%d %H:%M UTC')"
           } >> "$GITHUB_STEP_SUMMARY"
