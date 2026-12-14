@@ -4,9 +4,9 @@ Explore Tarot, Lenormand, and your personal library directly on your e-reader.
 
 Draw cards, discover their meanings, create readings, save reflections, and organize books about Tarot, astrology, occultism, spirituality, and much more — all within Arcana II.
 
-![Arcana II — Screenshot](https://raw.githubusercontent.com/hluiz2628-blip/tarot.koplugin/main/cap1.png)
+![Arcana II — Screenshot](https://r.m-l.cc/https://raw.githubusercontent.com/hluiz2628-blip/tarot.koplugin/main/cap1.png)
 
-![Arcana II — Demonstration](https://raw.githubusercontent.com/hluiz2628-blip/tarot.koplugin/main/simplescreenrecorder-2026-10-31_00.40.03.gif)
+![Arcana II — Demonstration](https://r.m-l.cc/https://raw.githubusercontent.com/hluiz2628-blip/tarot.koplugin/main/simplescreenrecorder-2026-10-31_00.40.03.gif)
 
 ---
 

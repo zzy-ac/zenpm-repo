@@ -1,6 +1,6 @@
 ## KOReader patches
 
-<a href="https://koreader.rocks"><img src="https://raw.githubusercontent.com/koreader/koreader.github.io/master/koreader-logo.png" alt="KOReader" width="50%"></a>
+<a href="https://koreader.rocks"><img src="https://r.m-l.cc/https://raw.githubusercontent.com/koreader/koreader.github.io/master/koreader-logo.png" alt="KOReader" width="50%"></a>
 
 ### A collection of personal patches for KOReader
 

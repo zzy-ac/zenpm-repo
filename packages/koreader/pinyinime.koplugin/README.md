@@ -7,7 +7,7 @@ Pinyin IME 沿用 KOReader 的简体中文键盘、输入框与按键交互，�
 **当前版本：v1.2.0**　·　[下载插件](https://r.m-l.cc/https://github.com/Merpyzf/pinyinime.koplugin/releases/download/v1.2.0/pinyinime.koplugin-v1.2.0.zip)　·　[查看版本说明](https://r.m-l.cc/https://github.com/Merpyzf/pinyinime.koplugin/releases/tag/v1.2.0)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/v1.0.0/input-candidates.png" width="520" alt="全拼输入 nihaoshijie 时显示你好世界整句候选和紧凑候选栏">
+  <img src="https://r.m-l.cc/https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/v1.0.0/input-candidates.png" width="520" alt="全拼输入 nihaoshijie 时显示你好世界整句候选和紧凑候选栏">
 </p>
 
 输入 `nihaoshijie`，候选栏会给出“你好世界”等整句结果。首选候选可用空格提交，也可以直接点选。
@@ -76,7 +76,7 @@ Pinyin IME 是 KOReader 简体中文输入法的增强层，不是另一套键�
 - 个人学习数据使用单一低优先级写入器延迟落盘，按键处理不再同步序列化大量学习数据。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/v1.0.0/expanded-candidates.png" width="520" alt="输入 zhongwen 后展开多行候选并显示分页操作">
+  <img src="https://r.m-l.cc/https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/v1.0.0/expanded-candidates.png" width="520" alt="输入 zhongwen 后展开多行候选并显示分页操作">
 </p>
 
 输入 `zhongwen` 后点候选栏右侧箭头，可查看全部候选并翻页。
@@ -142,7 +142,7 @@ Pinyin IME 是 KOReader 简体中文输入法的增强层，不是另一套键�
 两个开关会立即生效，不会提交或清除正在输入的拼音。关闭个性化学习只停用数据，关闭期间仍可清除已有数据。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/v1.0.0/settings-overview.png" width="520" alt="拼音输入法设置总览，包含输入方案、学习、联想、诊断和版本">
+  <img src="https://r.m-l.cc/https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/v1.0.0/settings-overview.png" width="520" alt="拼音输入法设置总览，包含输入方案、学习、联想、诊断和版本">
 </p>
 
 ## 兼容范围
@@ -198,7 +198,7 @@ koreader/settings/chinesepinyin.lua
 ## 加入 KOReader+
 如果你有好用的配置、使用技巧、插件推荐，或者遇到了问题，都欢迎在群里分享和讨论。
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/qrcode_1784473014681.jpg" width="200" alt="KOReader+">
+  <img src="https://r.m-l.cc/https://raw.githubusercontent.com/Merpyzf/pinyinime.koplugin/main/assets/screenshots/qrcode_1784473014681.jpg" width="200" alt="KOReader+">
 </p>
 
 ## 许可证与致谢

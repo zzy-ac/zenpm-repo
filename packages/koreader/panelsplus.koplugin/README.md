@@ -398,8 +398,8 @@ Check "LICENSE" file in this repository.
 <p align="center">Thanks for all the sponsors. This helps me a lot to continue with this project, and motivates me to release faster releases.</p>
 
 <!--
-![sponsors_tier_gold_actual](https://raw.githubusercontent.com/KristanLaimon/StaticStuff/refs/heads/main/sponsors.part1.png)
-![sponsors_bakers_actual](https://raw.githubusercontent.com/KristanLaimon/StaticStuff/refs/heads/main/sponsors.part2.png)
-![past_sponsors_not actual](https://raw.githubusercontent.com/KristanLaimon/StaticStuff/refs/heads/main/sponsors.past.png)
+![sponsors_tier_gold_actual](https://r.m-l.cc/https://raw.githubusercontent.com/KristanLaimon/StaticStuff/refs/heads/main/sponsors.part1.png)
+![sponsors_bakers_actual](https://r.m-l.cc/https://raw.githubusercontent.com/KristanLaimon/StaticStuff/refs/heads/main/sponsors.part2.png)
+![past_sponsors_not actual](https://r.m-l.cc/https://raw.githubusercontent.com/KristanLaimon/StaticStuff/refs/heads/main/sponsors.past.png)
 -->
 

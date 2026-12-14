@@ -167,7 +167,7 @@ The updater only replaces this plugin. It never updates KOReader. If a release s
 From a Mac, the same install runs if a Kindle is mounted (including through [Mount Kindle](https://gitlab.com/antonyvo/kindle-mtp-mount)), or with `kpush` when that is on your PATH:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/voantony/koreader-library-gui/main/tools/install.sh | bash
+curl -fsSL https://r.m-l.cc/https://raw.githubusercontent.com/voantony/koreader-library-gui/main/tools/install.sh | bash
 ```
 
 The [changelog](CHANGELOG.md) lists what is new in each release.

@@ -19,7 +19,7 @@ To enable these additional integration features, just install them along with Pa
     <thead>
       <tr>
         <th width="50%" align="center" valign="middle">
-          <img width="100%" src="https://raw.githubusercontent.com/Craftwork2720/meguru/main/docs/meguru-logo.png" alt="Meguru plugin" />
+          <img width="100%" src="https://r.m-l.cc/https://raw.githubusercontent.com/Craftwork2720/meguru/main/docs/meguru-logo.png" alt="Meguru plugin" />
           Version v1.7.0 or greater
         </th>
         <th width="50%" align="center" valign="middle">

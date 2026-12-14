@@ -49,7 +49,7 @@ Add decorative borders, corners, dividers, strips, and figures to your reading p
 
 ### Black & White
 
-![Marginalia 1](https://raw.githubusercontent.com/rmmr111/Marginalia.Koplugin/main/Screenshots/Marginalia1.png)
+![Marginalia 1](https://r.m-l.cc/https://raw.githubusercontent.com/rmmr111/Marginalia.Koplugin/main/Screenshots/Marginalia1.png)
 ## Features
 
 - Choose ornaments from the Gallery and add them to a book.

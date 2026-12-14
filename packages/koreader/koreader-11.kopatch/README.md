@@ -1,5 +1,5 @@
 
-**All those patches work well together on** <sub>[<img src="https://raw.githubusercontent.com/koreader/koreader.github.io/master/koreader-logo.png" style="width:8%; height:auto;">](https://r.m-l.cc/https://github.com/koreader/koreader)</sub>
+**All those patches work well together on** <sub>[<img src="https://r.m-l.cc/https://raw.githubusercontent.com/koreader/koreader.github.io/master/koreader-logo.png" style="width:8%; height:auto;">](https://r.m-l.cc/https://github.com/koreader/koreader)</sub>
 
 ### [🞂 How to install a user patch ?](https://koreader.rocks/user_guide/#L2-userpatches)
 

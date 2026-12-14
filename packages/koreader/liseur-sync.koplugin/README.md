@@ -78,7 +78,7 @@ For CrossPoint, the Devices page provides a pairing code for positions, an OPDS 
 The installer works with Docker and rootless Podman. It starts the server and helps create the first account.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/chmouel/liseur-sync/main/scripts/install.sh | bash
+curl -fsSL https://r.m-l.cc/https://raw.githubusercontent.com/chmouel/liseur-sync/main/scripts/install.sh | bash
 ```
 
 Or use Docker Compose:

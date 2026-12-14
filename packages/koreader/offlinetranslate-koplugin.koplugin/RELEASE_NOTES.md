@@ -101,7 +101,7 @@ Unpack `offlinetranslate.koplugin-0.4.1.zip` into KOReader's `plugins/` director
 
 Single words are underlined too now, on the same terms as translated phrases: look one up in a dictionary twice and it gets the same faint dotted underline wherever it turns up again, in every book.
 
-<img src="https://raw.githubusercontent.com/fundacja-reborn/offlinetranslate-koplugin/v0.4.0/docs/screenshots/marked-words.png" alt="A page of Three Men in a Boat on an e-ink screen with seven faint dotted underlines" width="380">
+<img src="https://r.m-l.cc/https://raw.githubusercontent.com/fundacja-reborn/offlinetranslate-koplugin/v0.4.0/docs/screenshots/marked-words.png" alt="A page of Three Men in a Boat on an e-ink screen with seven faint dotted underlines" width="380">
 
 ## Words you looked up
 

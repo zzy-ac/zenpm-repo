@@ -15,7 +15,7 @@
 - A phone-style battery meter in the dashboard footer. The footer is now split in a T shape, with **Close** on the left and the battery icon on the right. The icon fills in 8 steps and shows a lightning bolt while charging. The percentage sits beside it in the same font as **Close**, and a **Charge** warning appears below 15% when the Kindle isn't charging.
 - The battery level is read on the existing once-a-minute clock update, so the meter adds no extra drain.
 
-![Battery meter at 56%, 100% charging, and 10% with the Charge warning](https://raw.githubusercontent.com/JohnBumstead/kindle-dashboard/v1.1.0/docs/images/battery-meter.png)
+![Battery meter at 56%, 100% charging, and 10% with the Charge warning](https://r.m-l.cc/https://raw.githubusercontent.com/JohnBumstead/kindle-dashboard/v1.1.0/docs/images/battery-meter.png)
 
 # v1.0.1 · 2026-11-18
 

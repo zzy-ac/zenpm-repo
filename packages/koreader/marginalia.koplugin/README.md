@@ -7,11 +7,11 @@ Marginalia is a KOReader plugin for adding decorative artwork to ebooks without 
 ## Screenshots
 
 ### Black & White
-![Marginalia 1](https://raw.githubusercontent.com/rmmr111/Marginalia.Koplugin/main/Screenshots/Marginalia1.png)
+![Marginalia 1](https://r.m-l.cc/https://raw.githubusercontent.com/rmmr111/Marginalia.Koplugin/main/Screenshots/Marginalia1.png)
 
 
 ### Color E-Ink
-![Marginalia Color - Gallery](https://raw.githubusercontent.com/rmmr111/Marginalia.Koplugin/main/Screenshots/marginalia%20color1.png)
+![Marginalia Color - Gallery](https://r.m-l.cc/https://raw.githubusercontent.com/rmmr111/Marginalia.Koplugin/main/Screenshots/marginalia%20color1.png)
 
 ## Features
 

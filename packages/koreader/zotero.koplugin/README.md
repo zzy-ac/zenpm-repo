@@ -5,7 +5,7 @@ This addon for [KOReader](https://r.m-l.cc/https://github.com/koreader/koreader)
 > [!NOTE]
 > **Beta version**! Please report bugs, pull requests are welcome.
 
-<div align="center"><img width="600" alt="Screenshot of this plugin displaying a list of papers alongside a search button" src="https://raw.githubusercontent.com/stelzch/screencasts/main/zotero-koplugin-screenshot.png"></div>
+<div align="center"><img width="600" alt="Screenshot of this plugin displaying a list of papers alongside a search button" src="https://r.m-l.cc/https://raw.githubusercontent.com/stelzch/screencasts/main/zotero-koplugin-screenshot.png"></div>
 
 ## Features
 * Synchronize via Web API

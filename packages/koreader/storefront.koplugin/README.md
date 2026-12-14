@@ -10,7 +10,7 @@ Discover, install, and update community-created KOReader plugins, user patches, 
 
 Storefront surfaces a curated list of plugins and patches from GitHub with filtering, sorting, and install flows designed to feel native on e-ink hardware.
 
-![Storefront Plugins](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/plugin_list.png)
+![Storefront Plugins](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/plugin_list.png)
 
 ## Key Capabilities
 
@@ -29,23 +29,23 @@ Storefront surfaces a curated list of plugins and patches from GitHub with filte
 
 | Plugins Browser | Screensavers Browser |
 | :---: | :---: |
-| ![Plugins Browser](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/plugin_list.png) | ![Screensavers Browser](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/screensavers.png) |
+| ![Plugins Browser](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/plugin_list.png) | ![Screensavers Browser](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/screensavers.png) |
 
 | Screensaver Filter & Sort | Screensaver Settings |
 | :---: | :---: |
-| ![Screensaver Filter](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/screensaver_filter.png) | ![Screensaver Settings](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/screensaver_settings.png) |
+| ![Screensaver Filter](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/screensaver_filter.png) | ![Screensaver Settings](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/screensaver_settings.png) |
 
 | Patches Browser | Fonts Browser |
 | :---: | :---: |
-| ![Patches Browser](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/patches_list.png) | ![Fonts Browser](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/fonts_list.png) |
+| ![Patches Browser](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/patches_list.png) | ![Fonts Browser](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/fonts_list.png) |
 
 | Plugin Detail & README | Check Updates |
 | :---: | :---: |
-| ![Plugin Detail](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/plugin_detail.png) | ![Updates](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/update.png) |
+| ![Plugin Detail](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/plugin_detail.png) | ![Updates](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/update.png) |
 
 | Installed Items | Versions Tab |
 | :---: | :---: |
-| ![Installed Plugins](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/installed.png) | ![Versions](https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/versions.png) |
+| ![Installed Plugins](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/installed.png) | ![Versions](https://r.m-l.cc/https://raw.githubusercontent.com/wiki/ultimatejimmy/storefront.koplugin/img/versions.png) |
 
 ## Documentation
 

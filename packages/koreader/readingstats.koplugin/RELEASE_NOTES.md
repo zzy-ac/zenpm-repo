@@ -10,7 +10,7 @@
 >  readingstats.koplugin.zip —— 纯插件包，解压后把 readingstats.koplugin/ 整个目录放进 KOReader 的 plugins/ 目录，重启即可。
 
 新版阅读热力图：
-<img src="https://raw.githubusercontent.com/seaneasysaid/readingstats.koplugin/main/docs/screenshots/03-heatmap-26w-thumb.png" width="400" alt="阅读热力图">
+<img src="https://r.m-l.cc/https://raw.githubusercontent.com/seaneasysaid/readingstats.koplugin/main/docs/screenshots/03-heatmap-26w-thumb.png" width="400" alt="阅读热力图">
 
 # v1.0.7 · 2026-12-06
 
@@ -22,7 +22,7 @@
 - readingstats.koplugin.zip —— 纯插件包，解压后把 readingstats.koplugin/ 整个目录放进 KOReader 的 plugins/ 目录，重启即可。
 
 新版阅读热力图：
-<img src="https://raw.githubusercontent.com/seaneasysaid/readingstats.koplugin/main/docs/screenshots/03-heatmap-26w-thumb.png" width="400" alt="阅读热力图">
+<img src="https://r.m-l.cc/https://raw.githubusercontent.com/seaneasysaid/readingstats.koplugin/main/docs/screenshots/03-heatmap-26w-thumb.png" width="400" alt="阅读热力图">
 
 # v1.0.6 · 2026-12-01
 
