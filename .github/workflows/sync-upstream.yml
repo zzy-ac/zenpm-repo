@@ -74,6 +74,22 @@ jobs:
           git clone --depth 1 --branch "$REF" \
             "https://github.com/${UPSTREAM_REPO}.git" /tmp/upstream
 
+      # 放在反代改写之前：先换 owner，后面的步骤再把地址包上反代前缀
+      - name: Rewrite zen-pm repo owner
+        run: |
+          set -euo pipefail
+          cd /tmp/upstream
+
+          # 全部字面量替换：https://github.com/xZenLabs/zen-pm → https://github.com/zzy-ac/zen-pm
+          grep -rIlIZ 'https://github\.com/xZenLabs/zen-pm' . 2>/dev/null > /tmp/files.repo.z || true
+          TOTAL=$(tr -cd '\0' < /tmp/files.repo.z | wc -c | tr -d ' ')
+          echo "命中文件数：${TOTAL}"
+          if [ "$TOTAL" -gt 0 ]; then
+            xargs -0 -r perl -i -pe \
+              's{https://github\.com/xZenLabs/zen-pm}{https://github.com/zzy-ac/zen-pm}g' \
+              < /tmp/files.repo.z
+          fi
+
       - name: Rewrite github host links
         run: |
           set -euo pipefail
