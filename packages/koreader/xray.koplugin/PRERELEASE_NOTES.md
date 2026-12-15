@@ -1,3 +1,28 @@
+# 26.12.14-beta3 · 2026-12-14
+
+## 26.12.14-beta3
+
+**Fixes**
+- **Wrong words underlined.** If a character was known as "His Majesty" or "Little one", every "His" or "one" in the book got underlined too. The plugin now only underlines the full alias, and ignores titles, pronouns, numbers and lowercase words when it breaks a name into parts. The same goes for the highlighting in *Find Mentions*.
+- **Underlines inside longer words.** "one" is no longer underlined in "anyone", and a short name is no longer underlined inside a longer one.
+- Your underlines will be rebuilt once the next time you open each book, so the old stray ones clear up on their own. (#184)
+
+**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.14-beta2...26.12.14-beta3
+
+# 26.12.14-beta2 · 2026-12-14
+
+## 26.12.14-beta2
+
+A quick follow-up to 26.12.14-beta, again thanks to **Lactorn**, whose pull requests helped me spot these.
+
+### Find Mentions
+
+- **Jumps are accurate in books with no table of contents.** In these books, many mentions opened a page or so away from the name. They now land on the right page.
+- **Much faster in books with a single chapter entry.** Some books list the whole text as one chapter, and finding mentions in them could take minutes on an e-reader. It now takes a few seconds.
+- *One thing to expect:* mention lists you've already opened will refresh themselves once, the next time you open them. After that they open right away again.
+
+**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.14-beta...26.12.14-beta2
+
 # 26.12.14-beta · 2026-12-14
 
 ## 26.12.14-beta
@@ -58,49 +83,3 @@ Thanks to @Pepe-PL for the idea behind the summaries.
 - The AI may reword your edit as the story develops.
 
 **Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.5-beta...26.12.10-beta
-
-# 26.12.5-beta · 2026-12-05
-
-## Edit and delete X-Ray entries
-
-You can now fix the AI when it gets something wrong.
-
-- **Edit** descriptions, roles, status, occupation and gender. Your change applies from the page you're on, so earlier pages stay as they were.
-- **Delete** entries you don't want. Updates won't add them back, and you can restore them from *Maintenance > Deleted Entries*.
-- **Undo** your edits any time with the restore button on the edit screen.
-- A new full-page editor, with *Page up* and *Page down* for long descriptions.
-
-## Fixes
-
-- Long popups no longer run off the screen.
-- Enter and the D-pad centre button now work in popups and cards.
-- Touch devices no longer show a highlight until you use the arrow keys.
-
-## Good to know (beta)
-
-- If X-Ray had already read ahead, later pages show your edited text until it learns something new.
-- Names, aliases and timeline events can't be edited yet.
-- *Rebuild X-Ray Data* removes your edits. Deletions are kept.
-
-**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.4-beta...26.12.5-beta
-
-# 26.12.4-beta · 2026-12-04
-
-## 26.12.4-beta
-
-### Fixed
-- **No more long freezes after an X-Ray update.** On older e-ink devices, KOReader could stop responding for 10 to 30 seconds while new results were being added, especially in long books. Button presses made during that time would then all fire at once. ([#180](https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/issues/180))
-
-### What's changed behind the scenes
-- Figuring out where each *new* character, place or term first appears now happens **in the background**, so you can keep reading while it works.
-- Entries you already have keep their existing spoiler position, with no need to search the book again.
-
-### Good to know
-- For a short while after an update, a brand new name might show up a little before its first actual mention. This corrects itself once the background step finishes.
-- If your device is low on memory or you close the book early, the correction waits until your next X-Ray update.
-
-**This is a beta.** If you still see freezes, or names showing up too early, please [open an issue](https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/issues) and include your device and a log.
-
-Thanks to **@tramch** for the detailed report and timings.
-
-**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.1-beta...26.12.4-beta
