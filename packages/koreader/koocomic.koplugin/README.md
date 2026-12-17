@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/ui-preview/koocomic-v0.4.5.jpg" alt="KooComic·可漫 v0.4.5，离线续读、关书回书架和双线路更新" width="100%">
+  <img src="assets/ui-preview/koocomic-v0.4.6.jpg" alt="KooComic·可漫 v0.4.6，离线续读、关书回书架和双线路更新" width="100%">
 </p>
 
 # KooComic·可漫
@@ -17,6 +17,14 @@ KooComic·可漫由 Jackchen 独立开发和维护，依照 KOOBONE 提供的 AP
 本插件不是 KOOBONE 官方客户端。插件的界面、功能、发布与后续维护由本项目独立负责；KOOBONE 名称用于说明所连接的服务与接口来源。
 
 > ⭐ 如果 Koo可漫对你有帮助，欢迎为项目点亮一个 **Star**。你的支持能帮助更多 KOReader 用户发现它，也能让我们知道这个插件值得继续维护。想及时收到新版通知，可以选择 GitHub 的 **Watch → Custom → Releases**，或在插件内使用版本检查。
+
+## v0.4.6 · 账号和设置弹窗新增关闭按钮
+
+[下载 v0.4.6 安装包](https://r.m-l.cc/https://github.com/jackchensky/KooComic/releases/download/v0.4.6/koocomic.koplugin-v0.4.6.zip) · [更新说明](https://r.m-l.cc/https://github.com/jackchensky/KooComic/releases/tag/v0.4.6)
+
+从书架底部打开「账号」或「设置」后，点右上角的 **×** 即可关闭弹窗，无需滚动到底部。原有的「关闭」按钮仍然可用。部分旧版 KOReader 的设置弹窗保留原样。
+
+**支持直接在线升级。** v0.4.6 包含 [v0.4.5.1 手动补丁](https://r.m-l.cc/https://github.com/jackchensky/KooComic/releases/tag/v0.4.5.1) 的全部修复。使用 v0.4.5 或 v0.4.5.1 的用户均可打开「Koo可漫 → 设置 → 检查更新」，确认安装后完整重启 KOReader。无需先安装手动补丁。
 
 ## v0.4.5 · 带着漫画离线出门
 
@@ -80,7 +88,7 @@ v0.4.2 不只是登录修复，而是从认证、书架到本地文件管理的�
 
 ### 手动安装
 
-1. 从 [Releases](https://r.m-l.cc/https://github.com/jackchensky/KooComic/releases/latest) 下载最新版 ZIP。
+1. 从 [Releases](https://r.m-l.cc/https://github.com/jackchensky/KooComic/releases) 下载所需版本的插件 ZIP。
 2. 解压后，将整个 `koocomic.koplugin` 文件夹复制到 `koreader/plugins/`。
 3. 完全重启 KOReader，然后打开 `工具 → Koo可漫`。
 
