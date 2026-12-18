@@ -1,3 +1,59 @@
+# v2.5.0 · 2026-12-18
+
+**Map Sleep Screen**
+- New setting under Whereabouts → Settings, off until you turn it on. When the device sleeps, it shows the book's map with its places up to your page, and a strip below with the cover, title, chapter, "Chapter 14 of 40", how far you are and a progress bar.
+- It is always the whole book's map, and never shows places further on, even with Spoiler Guard off. A book with no places yet gets a plain map.
+- Nothing is sent: it only uses places already found. On power off or restart, for a book you've excluded from sleep screens, or if anything goes wrong, KOReader's own sleep screen is shown.
+- On a Kindle with ads, Amazon shows its own sleep screen instead.
+
+**Please know**
+- Tested on a Kindle Paperwhite 4 and in KOReader on a computer.
+- The chapter count is the entries of the book's own table of contents, so title and contents pages count too.
+- There is no new map to download.
+- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
+
+# v2.4.2 · 2026-12-18
+
+**The map**
+- Where the whole world is narrower than the screen, a place that shows twice, such as Yokohama at both edges, is named only once, nearest the middle. The other copy is a small dot.
+
+**Also new since 2.4.0** (2.4.1)
+- A ship named after a place, a person with a title such as "Lord Albemarle", or an ocean that Gemini puts far inland is no longer put on the map. This works on new scans; a book scanned before keeps its places until you scan it again, or you can remove a wrong place yourself: tap it, then Edit → Remove from This Book.
+
+**Please know**
+- This version was tested in KOReader on a computer, with made-up answers in place of Gemini's. It has not been tried on an e-reader or with a real scan yet.
+- There is no new map to download.
+- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
+
+# v2.4.1 · 2026-12-18
+
+**Fewer wrong places**
+- A ship named after a place, such as the steamer *China* in Around the World in Eighty Days, is no longer put on the map as that place.
+- A person with a title, such as "Lord Albemarle", is no longer put on the map. Places like "Lord Howe Island" still are.
+- An ocean or sea that Gemini puts far inland is left off the map, and an ocean is never matched to a town or county of the same name, such as Atlantic County.
+
+**Please know**
+- These checks work on new scans. A book scanned before keeps its places until you scan it again, or you can remove a wrong place yourself: tap it, then Edit → Remove from This Book.
+- This version was tested in KOReader on a computer, with made-up answers in place of Gemini's. It has not been tried on an e-reader or with a real scan yet.
+- There is no new map to download.
+- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
+
+# v2.4.0 · 2026-12-18
+
+**Opening the map**
+- New setting **Map Opens On**: Default, Page, Chapter or Book. Default works as before: the map opens on the page, or on the chapter or the whole book when there is nothing to show. Page, Chapter or Book always opens on that view.
+- On a page or in a chapter that names no places, the map now shows the last place mentioned even when it was in an earlier chapter. Before, it only looked back ten pages and otherwise went to another view.
+
+**Places**
+- **Change Symbol**: a place shown with the square Other symbol can be given another one, such as City or Town. Edit the place and choose Change Symbol. Only Other places can be changed, and your choice is kept if you scan again.
+- A name that comes straight after a dash or a curly quote, such as "across town—Miller Flats", is no longer missed. Names followed by Flats, Heights, Meadows, Butte, Ridge or Hollow are now taken as places.
+
+**Please know**
+- This version was tested in KOReader on a computer, with made-up answers in place of Gemini's. It has not been tried on an e-reader or with a real scan yet.
+- A place that was missed before comes back after a new scan of its chapter: open the chapter and choose More Scans → Scan Chapter.
+- There is no new map to download.
+- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
+
 # v2.3.0 · 2026-12-17
 
 **Scanning**
@@ -25,62 +81,4 @@
 - This version was tested in KOReader on a computer, with made-up answers in place of Gemini's. It has not been tried on an e-reader or with a real scan yet.
 - Books you have already scanned keep their places. To look for a missing place again, open its chapter and choose More Scans → Scan Chapter.
 - There is no new map to download.
-- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
-
-# v2.2.2 · 2026-12-16
-
-**Missing places**
-- Towns that a book calls by a shortened name are easier to find. If the book says "East Glacier", a scan now offers Gemini East Glacier Park Village in Montana. Before, it offered only "Glacier", a town in Washington state.
-
-**Please know**
-- Books you have already scanned keep their old results. To look for a missing place again, open its chapter and choose This Book → Scan This Chapter.
-- Gemini can still miss a place. You can add one yourself: select its name in the book and choose Show on Map.
-- This change was tested in KOReader on a computer, not yet on an e-reader.
-- There is no new map to download.
-- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
-
-# v2.2.1 · 2026-12-16
-
-**Missing places**
-- Places that Gemini had found could be left off the map without a word. That no longer happens when:
-  - the book prints the name in capitals, as in a chapter heading;
-  - Gemini gives a longer name than the book does, such as "East Glacier Park" or "Browning, Montana" where the book says "East Glacier" or "Browning".
-- With Spoiler Guard on, a place now shows from the page that first names it. Before, it could stay hidden until a later mention.
-
-**Please know**
-- Books you have already scanned keep their old results. To bring back a missing place, open its chapter and choose This Book → Scan This Chapter, or scan the whole book again.
-- These fixes were tested in KOReader on a computer, not yet on an e-reader.
-- There is no new map to download.
-- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
-
-# v2.2.0 · 2026-12-16
-
-**Map screen**
-- The symbols under the map, and their words, are bigger and easier to read. The line under the map takes extra height only when the symbols need two rows.
-- **A scale**, in kilometres and miles, on the world map. Turn it off under Settings → Scale.
-- Places whose spot is approximate have a dashed ring and a smaller symbol, so guesses look like guesses.
-- On a page that names no places, a small card says which place was mentioned last, and goes by itself. Turn it off under Settings → Last Place Mentioned.
-- **Page**, **Chapter** and **Book** can always be tapped, also when there are no places to show.
-
-**List of Places**
-- Opened from the map, it starts on the same view as the map: page, chapter or book.
-
-**Please know**
-- Tried on a Kindle Paperwhite 4 and tested in KOReader on a computer. Not tested on Kobo or Android.
-- There is no new map to download, and no need to scan your books again.
-- To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.
-
-# v2.1.0 · 2026-12-16
-
-**World map**
-- Every country now has a name on the world map, in bold capitals, so countries and cities are easy to tell apart. When the map is zoomed far out, a small country with no room for its name appears once you zoom in.
-- **Fade Map**, a new switch beside Places, makes the map paler so the book's places stand out. Countries with one of the places shown keep their names in black. It is off until you turn it on, and you can remove the switch under Settings → Fade Map Switch. Books' own maps are never faded.
-
-**Map screen**
-- The line with the switches and symbols is bigger and easier to tap.
-- Capitals, cities and towns have the same lettering; the symbols tell them apart. Bold Place Names in Settings makes all the book's places bold.
-
-**Please know**
-- The new map features were used on a Kindle Paperwhite 4. The final 2.1.0 build was tested in KOReader on a computer.
-- There is no new map to download, and no need to scan your books again.
 - To update, replace the whole `whereabouts.koplugin` folder. Your map, API key and scanned books are kept.

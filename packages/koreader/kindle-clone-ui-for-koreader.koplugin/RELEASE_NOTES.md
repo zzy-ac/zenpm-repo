@@ -1,3 +1,18 @@
+# v1.2.4 · 2026-12-17
+
+  [kindle-clone-ui.koplugin.zip](https://r.m-l.cc/https://github.com/user-attachments/files/36522707/kindle-clone-ui.koplugin.zip)
+
+- Updated default styles and themes:
+  - Increased the left and right margins of the 'Tiny' theme.
+  - Added a third option, "Partial", to the embedded style toggle, preserving basic formatting like centered text, bold, and italics.
+  - Adjusted existing theme presets and preview icons.
+  - Added a Large theme preset.
+  - Added a smaller font size option and refined font size increments.
+  - Preserved the most recently used custom theme when switching between themes.
+  - Increased the saved custom theme limit from 3 to 30.
+  - Added swipe navigation and a scrollbar to the Themes tab.
+- Removed the 'Books folder creation prompt' when the home folder is already named Books.
+
 # v1.2.3 · 2026-12-08
 
 - Fixed a bug: the screen would freeze when unlocking rotation via the top quick panel menu
