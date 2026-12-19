@@ -1,3 +1,15 @@
+# v1.22.2 · 2026-12-19
+
+Bug fix release.
+
+- Fixed: on e-ink devices (Kobo Color and friends), the stream dialog stopped responding to touch while the model was still answering - the Stop button and every other tap were ignored until the reply finished, even though the waiting animation kept ticking. The waiting spinner now repaints only the small status row and ticks once a second on e-ink, and streamed text is flushed less often, so KOReader gets back to reading input between repaints. Noticeable with long selections, where the wait is long enough to see it.
+
+# v1.22.1 · 2026-12-19
+
+Bug fix release.
+
+- Fixed: on a fresh install with no configuration.lua, adding the first provider from the menu showed "No provider set up yet" even though the provider was saved. The plugin now sets up the AI runtime right away, so the new provider works without restarting KOReader.
+
 # v1.22 · 2026-11-23
 
 ## v1.22
@@ -84,120 +96,3 @@ metadata by default.
 ### Upgrade notes
 
 - If you are updating from v1.18 or earlier and an OTA download failed with an error such as `attempt to compare number with string`, the cause was an interrupted network transfer, just try again until the download finished. This is fixed from v1.19 onward. Use the current release to update.
-
-# v1.19 · 2026-10-09
-
-## v1.19
-
-This release centers on the result viewer: text layout controls, custom
-fonts, file manager integration, and a reorganized settings menu.
-
-### Result viewer
-
-- The result viewer is now a chat transcript: user turns and answers share
-  one scrollable conversation. Bubbles size by turn length: one-liners keep
-  a compact shape, long selections take the full page, and caption-only
-  action labels hug the right edge instead of reading as a wide empty box.
-- Recursive queries: select text in any answer and run another prompt on it;
-  viewers stack so each follow-up keeps its own context. The acted-on
-  selection can move out of the caption into its own muted band above the
-  question (Response Settings > Show Highlighted Text), so the original is
-  easy to compare with the follow-up answer.
-- Turns show book identity (title/author) in the bubble; minimalist mode
-  keeps only the answer actions for a quieter layout.
-- Streaming dialog shows a reasoning/answer status row, and the reasoning
-  switch now applies to turns already on screen.
-- Mixed-direction replies render per block (code stays LTR), and a Response
-  Font picker lists installed KOReader fonts and registers the choice with
-  MuPDF.
-
-### Settings menu
-
-- Response Settings is reorganized around display: a Text Appearance submenu
-  groups Text Size, Text Direction (Auto/RTL/LTR), and Response Font; the
-  old RTL checkbox in the language dialog is gone.
-- New Minimalist Mode master switch shows the answer alone and takes over
-  Reasoning Text and Follow-up Questions while active.
-- New Show Highlighted Text switch gives the acted-on selection its own
-  block above the question.
-- Dictionary settings gain Auto Add Word to Vocabulary Builder.
-
-### File browser
-
-- Book Info (AI) and Recap (AI) run directly from the file manager
-  long-press menu on unopened books (FileManager, History, Collections,
-  File Searcher), no need to open the book first.
-
-### Dictionary and Vocabulary Builder
-
-- Dictionary lookups can auto-add to the Vocabulary Builder; the builder
-  button is always offered and a failed auto-add is reported on both paths.
-
-### Safety
-
-- An unrecognized web-search key now fails closed instead of silently
-  enabling search; each search tool stores only the credential it declares.
-
-### Fixes
-
-- Default prompts include KOReader context.
-- Web search is preserved on feature follow-ups.
-- Recap reads last-read time from history (with sidecar mtime fallback)
-  instead of unreliable file atime.
-- Model picker no longer shows a false selection after paging; the staged
-  pick survives page changes.
-- API connection tests use a larger token budget so reasoning models return
-  a usable answer.
-- Text direction label refreshes without closing the options menu.
-- Search keyword line is flush left.
-
-### l10n
-
-- The localization pipeline no longer ships wrong-language or misplaced
-  strings (some locales carried text in the wrong language); wordless
-  markup-only templates are out of the msgids. Catalogues refreshed in this
-  cycle.
-
-# v1.18 · 2026-09-23
-
-#### Highlights
-More places inside KOReader where AI is one tap away:
-- File Manager long-press: Book Info (AI) and Recap (AI)
-- Book Description Translate
-- Smarter AI Dictionary with configurable output
-- Notebook and result viewers with a consistent reading experience
-
-#### What's New
-
-**More KOReader Entry Points**
-- **File Manager long-press** — run Book Info (AI) and Recap (AI) without opening the book.
-- **Book Description Translate** — translate the book blurb directly from the description popup.
-- **Smarter Translate routing** — short selections ask once (Translate / Dictionary / Cancel) and remember your choice; long selections always translate.
-
-**AI Dictionary, Less Clutter**
-- Output sections are now configurable with Concise / Standard / Full presets, defaulting to a shorter Standard set. Concise mode additionally favors brevity over book-awareness.
-
-**Result Viewer and Notebook Viewer**
-- **Result viewer (ChatGPTViewer)** — two-row buttons with paging Find, plus Vocabulary Builder and Annotate actions.
-- **Notebook viewer** — notebooks open in a TextViewer-based Markdown viewer with table support.
-- Both viewers now share the same CSS, so AI answers and saved notes read the same.
-
-**AI Notes (formerly General Notebooks)**
-- Renamed to **AI Notes** to distinguish them from KOReader's built-in reading notes.
-- By default a single conversation log (`ai_notes.md`): AI answers and quick notes are appended to it, with optional auto-save per conversation.
-- **Multiple AI Notes** — enable it in AI Notes Settings to create several notes and choose which one is active.
-- Book notes save to per-book files (`<AI Notes folder>/<book>.md`) inside your AI Notes folder, which is configurable in Settings and auto-created on write.
-
-**Provider & Model Polish**
-- Model picker and provider forms are testable in place, with explicit confirmation and clearer failure reports.
-- API errors surface the provider's own message with HTTP status; connection-test output no longer leaks request bodies.
-
-#### Improvements & Fixes
-- Highlight menu: stale menus close after add/remove, selection stays alive for Annotate.
-- Anthropic models support built-in web search.
-- Reasoning (model thinking) renders dimmed above the answer and only when enabled.
-- Streaming title shows the request origin; provider/model identity is frozen per request.
-- Dictionary popup entries moved into Dictionary Settings; KOReader Tweaks renamed to Other Settings.
-
-#### Translations
-All languages refreshed with the new dictionary, viewer, and notebook strings.
