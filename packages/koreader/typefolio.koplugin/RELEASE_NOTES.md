@@ -1,3 +1,41 @@
+# v3.9.0 · 2026-12-20
+
+# Release v3.9.0
+
+## What's Changed / 变更说明
+
+### 中文 (Simplified Chinese)
+- **游戏式新手引导**：新增首次安装 / 首次升级到本版本时触发的交互式引导（`settings/onboarding.lua`），包含趣味「文笺高手/小白」问答与连点彩蛋、改动后预览教学、6 张分步技能卡片（支持跳过与上下翻卡）、EPUB 对话样式批量处理引导（包含当前书，重命名为「书名-作者.epub」，支持原书隐藏 / 不变 / 删除三选一，完成后一键重开）与开局风格推荐；在「使用指南」新增「重新体验新手引导」入口，并统一弹窗栈管理防叠层卡死。
+- **开启即检测与对话菜单精简**：开启对话样式（勾选项、子菜单开关、选对话字体）或打开已开启对话样式的未标注新书时，自动检测是否支持并统一弹出「导出规范命名『书名-作者.epub』到当前文件夹」的三选一弹窗（原书隐藏 / 不变 / 删除）；对话子菜单移除冗余的副本生成/导出/覆盖入口，仅保留 **修复对话**、**批量处理文件夹内的图书** 与 **清理对话副本缓存**（历史 `.tf_dlg.epub` 副本保留 **返回原书**）。
+- **批量设置记忆**：新手引导与修复对话的选择自动写入 `typefolio_batch_settings`，后续新增书籍可直接在批量菜单增量处理（已标注图书自动跳过）。
+- **对话字体分页预览弹窗**：对话字体选择改用自定义分页弹窗（`settings/font_picker_dialog.lua`），按当前页懒加载字体并用字体本身渲染预览，支持自动定位当前字体页、滑动/翻页键翻页与加载失败回退。
+- **双语与文档同步**：抽取内置预设共用辅助函数，完成 `zh_CN` / `en` 双语 1:1 对齐并更新 `README.md`。
+
+### English
+- **Game-style First-run Onboarding**: Added an interactive onboarding wizard (`settings/onboarding.lua`) triggered once on fresh install or first upgrade to this version (`typefolio_onboarding_version`), featuring a pro/newbie Easter egg, live preview tutorial, 6 step-by-step skill cards (with back/next/skip), guided EPUB dialogue batch tagging (includes the open book, renames to `Title-Author.epub`, offers hide / keep / delete original, and reopens the book), and a starter preset picker. Added **Replay beginner guide** under **Help / user guide** with centralized modal stack cleanup.
+- **Auto-detect on Enable & Simplified Dialogue Menu**: Turning on dialogue styling (checkbox, submenu toggle, or font picker) or opening an untagged EPUB with dialogue styling enabled now auto-checks support and prompts to export `Title-Author.epub` into the current folder (hide / keep / delete original). Removed redundant generate/export/overwrite entries from the dialogue submenu, leaving **Fix dialogue**, **Batch process folder**, and **Clear dialogue copy cache** (**Return to original book** remains for legacy `.tf_dlg.epub` copies).
+- **Remembered Batch Preferences**: Onboarding and fix-dialogue choices sync to `typefolio_batch_settings` for effortless incremental batch processing of newly imported books (already-tagged EPUBs are skipped automatically).
+- **Paginated Dialogue Font Picker**: Replaced the dialogue font list with a custom paginated dialog (`settings/font_picker_dialog.lua`) that lazy-loads fonts per page, renders each name in its own typeface, jumps to the active font page, supports swipe/page-turn keys, and falls back gracefully on load failure.
+- **i18n & Docs**: Extracted shared built-in preset helpers, kept `zh_CN` and `en` locales in 1:1 parity, and updated `README.md`.
+
+# v3.8.0 · 2026-12-20
+
+# Release v3.8.0
+
+## What's Changed / 变更说明
+
+### 中文 (Simplified Chinese)
+- **对话底色彩色模式与中心对称高度**：保留默认灰阶，新增 10 档面向彩墨屏调校的荧光笔底色（暖黄、琥珀橙、薄荷绿、青碧、天蓝、靛蓝、樱粉、珊瑚红、淡紫、羊皮纸）及自定义 `#RGB` / `#RRGGBB` 十六进制色号；新增 `20%–120%` 底色高度调节（默认 `100%`）。横排在 `100%` 时继续由 CSS 原生绘制零额外开销；自定义高度由 `Painter` 以文本行中线上下对称绘制（支持跨行对话，彩色优先 `multiplyRectRGB` 正片叠底保持文字锐利）；竖排沿列水平中线左右对称缩放并保持列内连续。
+- **预设校验与解析统一**：`.typefolio.json` 预设导入/导出同步支持校验 `tint_color` 与 `tint_height`；抽取共享函数 `TextNodes.extractDialogueSpans`（支持嵌套 `<span>`），统一横竖排对话标签解析。
+- **对话字体显示中文名**：修复 `fontlist` 模块引入路径并懒加载字体元数据，对话字体列表及父菜单当前项支持优先显示中文字体中文名（即使 KOReader 全局语言为英文而插件为 `zh_CN` 仍生效）；实际保存值保持 crengine 内部字体名，重名项自动附加内部名消歧。
+- **文档与多语言**：同步更新中英双语语言包、应用内帮助说明与 `README.md`。
+
+### English
+- **Dialogue tint color mode & center-symmetric height**: Keeps default grayscale and adds 10 color e-ink highlighter presets (Warm yellow, Amber orange, Mint green, Soft teal, Sky blue, Soft indigo, Blush pink, Coral red, Lavender, Parchment) plus custom `#RGB` / `#RRGGBB` hex colors, alongside adjustable tint height (`20%–120%`, default `100%`). At `100%` height, horizontal mode uses native CSS `background-color` with zero page-turn overhead; custom heights are painted symmetrically around the line center by `Painter` (multi-line spans supported, using `multiplyRectRGB` for crisp text on colored tints). Vertical mode scales tint width symmetrically along the column centerline continuously.
+- **Preset validation & shared span parsing**: `.typefolio.json` presets now validate `tint_color` and `tint_height`; extracted shared `TextNodes.extractDialogueSpans` (with nested `<span>` support) for both horizontal and vertical rendering.
+- **Localized Chinese dialogue font names**: Fixed the `fontlist` require path and lazily loaded font metadata so the dialogue font picker and summary row display localized Chinese font names (including when Type Folio is set to `zh_CN` under an English KOReader UI). Internal crengine font family names continue to be persisted, and duplicate display names are disambiguated automatically.
+- **Docs & i18n**: Updated bilingual locales, in-app help text, and `README.md`.
+
 # v3.7.0 · 2026-12-17
 
 # Release v3.7.0
@@ -131,51 +169,3 @@
 1. 下载 Release 压缩包解压得到 `typefolio.koplugin` 文件夹。
 2. 将其完整复制到阅读设备的 KOReader 插件目录（例如 `koreader/plugins/typefolio.koplugin`）。
 3. 重启 KOReader 即可体验全新特性。
-
-# v3.1.0 · 2026-08-30
-
-# Release v3.1.0
-
-## What's Changed / 变更说明
-
-### 中文 (Simplified Chinese)
-- **自定义底部页脚与状态栏**：新增基于 ViewModule 与 Blitbuffer 的独立绘制页脚，突破原生 ReaderFooter 限制，支持两端对齐、居中、古典页码与微型阅读进度条。
-- **9 组精选设备与状态栏预设**：涵盖 Kindle、Kobo、Kobo 双端、掌阅、汉王、文石、微信读书、极简纯页码与现代全功能风格。
-- **丰富插槽类型与分割线**：支持 12h/24h 时钟、章节名、书名、作者、动态电池图标与电量、组合进度、预计剩余时间、普通/古典页码、实线/虚线/点线/微型进度条等。
-- **原生状态栏智能联动**：支持在插件内一键切换隐藏/显示 KOReader 原生顶部与底部状态栏，避免双重状态栏重叠。
-- **菜单交互优化**：新增改动后实时预览机制（无缝接管层），优化关闭文档时的常驻窗口清理。
-- **规范与工程化完善**：新增根目录 AGPL-3.0 LICENSE 文件，完善测试用例与打包过滤规则。
-
-### English
-- **Custom Bottom Footer & Status Bar**: Added standalone ViewModule and Blitbuffer rendering for footers, supporting justified/centered text, classical page numbering, and micro progress bars.
-- **9 Curated Device & Status Bar Presets**: Includes Kindle, Kobo, Kobo Dual, iReader, Hanvon, BOOX, WeChat Read, Minimalist, and Modern layouts.
-- **Rich Slot Items & Dividers**: Supports 12h/24h clocks, chapter title, book title, author, dynamic battery icons, combined progress, estimated reading time, classical page numbers, and custom divider lines/progress bars.
-- **Native Status Bar Integration**: Seamlessly toggle native KOReader top/bottom status bars directly within the plugin to prevent overlap.
-- **Menu Preview & Lifecycle Enhancements**: Added full-screen live preview with touch dismissal and improved window cleanup on document close.
-- **Packaging & Compliance**: Added root AGPL-3.0 LICENSE file, expanded test specifications, and improved build packaging filters.
-
-# v3.0.5 · 2026-08-17
-
-# Release v3.0.5
-
-## What's Changed / 变更说明
-
-### 中文 (Simplified Chinese)
-- **内置预设保护**：修复套用内置预设（如研读笔记）时静默关闭对话高亮、强调点与跳过引用块绘制器的问题。现在仅覆盖预设声明的字段，读者已调好的绘制器与个性化设置完整保留。
-- **预设导入导出健壮性**：修复首字下沉倍数（`drop_caps.scale`）因浮点数被整数规则误拒导致无法跨设备导入的缺陷；补充标题边框居中与章节分页规则；加入显式 NaN 防护。
-- **排版体检可视化标记**：修复体检问题标记画笔空转的问题。开启后可直接在页面上高亮标出「首字下沉首段全角空格」与「未开启跳过时的居中段落」。
-- **跨页段落对话精准着色**：修复从上一页跨页续接的段落因偏移叠加导致引号着色错位的问题；改用语义索引清洗后的文本基准，彻底杜绝着色漂移。
-- **对话高亮引擎与性能优化**：段落引号扫描改为单次执行多处共用；优化整句连续引号的快速着色通道；明确「有引号即高亮」的判定原则，真机实测对话召回率达 100%。
-- **全页 HTML 预检与引用块跳过**：统一整页与逐行引用判定规则；引入整页结构化 HTML 预检机制，普通页面翻页原生调用开销降低约 95%，且对旧版 KOReader 自动兼容降级。
-- **工程化与自动化测试**：新增 6 项针对预设套用、编解码校验、体检标记、跨页对话着色的自动化回归测试；提供标准的 Python 自动化打包脚本。
-
----
-
-### English
-- **Built-in Presets Protection**: Fixed an issue where applying built-in presets (e.g. Study Notes) inadvertently disabled dialogue highlights, emphasis marks, and blockquote skip painters. Presets now clone the current configuration and only override explicitly defined fields.
-- **Preset Import/Export Robustness**: Fixed drop caps scale (`drop_caps.scale`) float rejection during import; added missing validation rules for centered heading borders and chapter page breaks; added explicit NaN guards.
-- **Visual Health Check Markings**: Fixed non-rendering health check findings overlay. Visual markers now accurately flag leading full-width spaces under drop caps and unskipped centered paragraphs on the visible page.
-- **Cross-page Dialogue Alignment**: Fixed highlighting offsets on paragraphs continued from previous pages caused by overlapping coordinate baselines; now references sanitized semantic index text.
-- **Dialogue Highlighting Optimization**: Quote scanning is now performed once per paragraph; optimized fast-path rendering for single contiguous quotes; standardized full quote recall policy (100% recall on tested books).
-- **Full-page HTML Precheck & Blockquote Skipping**: Unified page-level and line-level blockquote tag matching; introduced full-page HTML precheck to reduce native engine calls by ~95% on non-quote pages with graceful fallback for older KOReader versions.
-- **Testing & Packaging**: Added 6 automated regression specs covering preset application, codec schemas, health check diagnostics, and dialogue offsets; included automated Python packaging script.
