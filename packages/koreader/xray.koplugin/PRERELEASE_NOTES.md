@@ -1,3 +1,24 @@
+# 26.12.21-beta2 · 2026-12-21
+
+## 26.12.21-beta2
+
+### Fixed
+- **Reasoning models on OpenRouter should no longer run out of room before they answer.** Your *AI Model Reasoning Effort* setting wasn't being passed along, so some models (like Muse Ember 1.1) could use up their whole limit thinking and features like the Timeline summary would fail.
+
+To use this, turn on **Is Reasoning Model** for your custom API slot. If you haven't picked a reasoning effort, it now uses *Medium*. If you still run into the limit, try *Low*.
+
+
+**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.21-beta...26.12.21-beta2
+
+# 26.12.21-beta · 2026-12-21
+
+## 26.12.21-beta
+
+### Fixed
+- **Editing entries no longer crashes KOReader.** Tapping the *Edit* or *Delete* icon on a character, location or timeline event could close KOReader completely, mainly when "Flash buttons and menu items" was turned on. Those icons now work normally.
+
+**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.18-beta3...26.12.21-beta
+
 # 26.12.18-beta3 · 2026-12-19
 
 **Timeline and summary fixes (beta)**
@@ -39,39 +60,3 @@
 - Your underlines will be rebuilt once the next time you open each book, so the old stray ones clear up on their own. (#184)
 
 **Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.14-beta2...26.12.14-beta3
-
-# 26.12.14-beta2 · 2026-12-14
-
-## 26.12.14-beta2
-
-A quick follow-up to 26.12.14-beta, again thanks to **Lactorn**, whose pull requests helped me spot these.
-
-### Find Mentions
-
-- **Jumps are accurate in books with no table of contents.** In these books, many mentions opened a page or so away from the name. They now land on the right page.
-- **Much faster in books with a single chapter entry.** Some books list the whole text as one chapter, and finding mentions in them could take minutes on an e-reader. It now takes a few seconds.
-- *One thing to expect:* mention lists you've already opened will refresh themselves once, the next time you open them. After that they open right away again.
-
-**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.14-beta...26.12.14-beta2
-
-# 26.12.14-beta · 2026-12-14
-
-## 26.12.14-beta
-
-Two fixes this time, both from detailed reports by **Lactorn**. Thank you!
-
-### Find Mentions
-
-- **Jumps now land on the right page.** Mention pages used to be worked out by guesswork, and in the books I tested, up to half were a page off. Pages now come from the book itself, so a jump takes you to the page where the name actually is. Last chapters are handled properly too.
-- **Pages stay right when you change the font or margins.** Saved mentions are re-scanned after a layout change instead of pointing at the wrong pages.
-- **The on-page highlight is much faster, and shows up later in the book.** Before, highlighting could stall for a few seconds on an e-reader. It also never highlighted names past the first few hundred appearances in a book.
-- **KOReader's own Back button works after a jump.** Closing the return bar with the X no longer loses your place. This covers jumps from Images & Maps too.
-- **No more freezing while it scans.** Mentions are now scanned in the background, the same way entity underlines are, so you can keep reading.
-- *Anthologies:* mentions on a story's first page are no longer skipped.
-
-### Entity underlines
-
-- **Underlines no longer rescan the whole book every time you open it.** The saved underlines were being thrown away on every open, which meant roughly 30 seconds of work on an e-reader each time. They're now kept, and existing saved underlines carry over.
-- **The progress bar for underline and unit scans now actually moves** while a manual scan runs. It used to sit still until the scan finished.
-
-**Full Changelog**: https://r.m-l.cc/https://github.com/ultimatejimmy/xray.koplugin/compare/26.12.10-beta2...26.12.14-beta

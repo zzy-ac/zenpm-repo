@@ -1,3 +1,30 @@
+# v1.10.1 · 2026-12-21
+
+## Fixes
+
+- **ZenOS panel view crash:** opening panel view with ZenOS 4.4.2 could fail with a `switchToImageNum` nil error. The viewer is now created directly, so ZenOS's popup can't replace it.
+- **Two-finger tap:** the gesture zone is installed as soon as the book opens, instead of waiting for the reader-ready event.
+- **Panels+:** the *Panel view* setting (a Meguru view or `panels+`) now applies regardless of which plugin loads first.
+- **FloatDict conflict:** the zip reader isolates its zlib symbols, fixing the `inflateInit2_` error when both plugins are enabled.
+
+## Changes
+
+- **Meguru's own bottom menu:** the bottom gesture opens Meguru's menu (four tabs and info) instead of KOReader's config dialog. Under ZenOS, *Reader controls* no longer lists MuPDF-only options that Meguru can't use.
+
+Thanks to @joaoa-casagrande for the detailed report (#21).
+
+# v1.10.0 · 2026-12-20
+
+## Maki support
+
+Meguru now streams from [Maki](https://r.m-l.cc/https://github.com/OrbitMPGH/Maki) over OPDS alongside Kavita, Suwayomi and Komga.
+
+- Books opened from a series feed keep their series: folder, cover and **Open next/previous in series** work.
+- `On deck` / `Recent` entries resolve their series when Maki's Komga-compatible API is enabled; otherwise they open standalone.
+- With **Track reading progress from OPDS** on, Maki records progress from the OPDS page fetches, so reading in Meguru shows up in Maki.
+
+Thanks to @264-bit for the request and details (#20).
+
 # v1.9.1 · 2026-12-18
 
 # v1.9.1
@@ -58,15 +85,3 @@ The Info button now shows your reading progress, and panel detection is more rel
 - Panels+ now appears in the Panel view row whenever both plugins open on the same gesture, not only on long-press. If both are set to the two-finger tap, the row's current choice decides which one opens.
 
 **Full Changelog**: https://r.m-l.cc/https://github.com/Craftwork2720/meguru/compare/v1.8.11...v1.8.13
-
-# v1.8.12 · 2026-12-10
-
-This release's notes are included in [v1.8.13](https://r.m-l.cc/https://github.com/Craftwork2720/meguru/releases/tag/v1.8.13), together with a follow-up fix.
-
-# v1.8.11 · 2026-12-03
-
-## Fixed
-
-- CBZ books now send the series number from ComicInfo.xml to KOReader, so the library can be sorted by series and volume. Books scanned before this update need "Extract and cache book information" with Refresh.
-
-**Full Changelog**: https://r.m-l.cc/https://github.com/Craftwork2720/meguru/compare/v1.8.10...v1.8.11
