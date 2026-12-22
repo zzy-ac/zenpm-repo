@@ -18,11 +18,11 @@ Interact with AI language models while reading. Ask questions, get translations,
   - **Translation**: Instantly translate highlighted text to any language.
   - **Quick Actions**: One-click buttons for common tasks like summarizing, simplifying, or explaining.
   - **Dictionary**: Get book-aware explanations — meaning, synonyms, and usage in the current book. (thanks to [plateaukao](https://r.m-l.cc/https://github.com/plateaukao))
-  - **Term X-Ray**: Explain a highlighted word or phrase using its earlier mentions in the book. (thanks to [Michael Kucek](https://r.m-l.cc/https://github.com/michael-kucek))
+  - **Term X-Ray**: Explain a highlighted word or phrase by searching relevant passages in the book. (thanks to [Michael Kucek](https://r.m-l.cc/https://github.com/michael-kucek))
 - **Notebook & Quick Notes**: Save AI conversations and quick notes as Markdown, either to the book's notebook or to a general notebook — with optional auto-save and multiple general notebooks to organize your logs.
 - **Highlight Menu Presets**: Pin built-in prompts to the highlight popup for one-tap access (configurable).
 - **Book Insights** (whole-book features, no highlight needed):
-  - **Book Summary & Recs**: Summary, author biography, historical context, and similar book recommendations.
+  - **Book Profile**: Summary, author biography, historical context, and similar book recommendations.
   - **X-Ray**: A spoiler-free guide to characters, places, themes, and timeline up to your progress.
   - **Recap**: Catch up on a book you haven't opened for a while. (thanks to [jbhul](https://r.m-l.cc/https://github.com/jbhul))
   - **Highlight & Note Analysis**: Analysis of your highlights and notes from the book.
