@@ -1,7 +1,7 @@
 # Smart Webtoon Scroll for KOReader
 
 <p align="center">
-  <img src="Immagine%20ChatGPT%2030%20set%202026,%2010_43_24.png" alt="Smart Webtoon Scroll v0.2.7.24 overview" width="100%">
+  <img src="Immagine%20ChatGPT%2030%20set%202026,%2010_43_24.png" alt="Smart Webtoon Scroll overview" width="100%">
 </p>
 
 A lightweight KOReader plugin designed for **vertical webtoons stored as CBZ/CBR files**.
@@ -16,7 +16,7 @@ See how Smart Webtoon Scroll keeps panels and dialogue together while navigating
 
 ## Current version
 
-**0.2.7.24 — Adaptive Full-Screen Background**
+**0.3.2 — Single panel side crop**
 
 This is the current recommended stable build.
 
@@ -72,6 +72,8 @@ koreader/
 - Previous Smart Screen
 - Scroll settings
 - Reset at current CBZ image
+- Visual debug
+- Crop empty sides of single panels
 
 ## Settings
 
@@ -86,16 +88,19 @@ The compact settings window includes controls for:
 | Max Fit reduction (%) | Maximum reduction allowed by Fit-to-Height |
 | Preload pages | Number of upcoming pages prepared in advance |
 | Sidebar width (%) | Total symmetric side space, adjustable from 1–20% |
+| Top margin (px) | Blank space kept above artwork after a jump |
 
-## What's new in v0.2.7.24
+## What's new in v0.3.2
 
-- Full-viewport adaptive black/white background.
-- Symmetric configurable Sidebar for wider displays.
-- Configurable render preload.
-- Improved next/previous chapter navigation.
-- Returning to a previous chapter now opens its last Smart Screen.
-- Compact and scrollable settings interface.
-- Cleaner handling of chapter boundaries while keeping normal scrolling lightweight.
+- When a single whole panel is on screen, its empty sides are cropped to enlarge it (up to 18%, on by default).
+- Visual debug shows the crop box, or why no crop was applied.
+
+## What's new in v0.3.1
+
+- Fixed: thin artwork at the top of a panel (balloon tips, hair) could be cut off.
+- Previous now returns to the exact screen you came from, including its Fit.
+- New **Visual debug** menu option: separators found, next jump and Fit state.
+- New **Top margin (px)** setting (default 3).
 
 ## Notes
 
@@ -107,4 +112,4 @@ Smart Webtoon Scroll grew from experiments with continuous webtoon reading in KO
 
 ## Status
 
-`0.2.7.24` is the current recommended stable build.
+`0.3.2` is the current recommended stable build.
